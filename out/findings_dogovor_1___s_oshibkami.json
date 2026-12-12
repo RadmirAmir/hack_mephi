@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / С ошибками",
-  "generated_at": "2026-12-12T20:58:26+00:00",
+  "generated_at": "2026-12-12T21:03:52+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -76,8 +76,8 @@
       "medium": 3
     },
     "checks_passed": 15,
-    "checks_skipped": 3,
-    "checks_total": 30,
+    "checks_skipped": 4,
+    "checks_total": 31,
     "warnings": []
   },
   "findings": [
@@ -906,6 +906,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": ""
+    },
+    {
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "subject": "Структура отчёта и ТЗ",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Структура ТЗ или оглавления не распознана"
     },
     {
       "check_id": "C27_PRIMARY_PRESENT",

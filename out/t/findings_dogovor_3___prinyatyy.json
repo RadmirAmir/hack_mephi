@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / Принятый",
-  "generated_at": "2026-12-12T20:55:51+00:00",
+  "generated_at": "2026-12-12T21:01:56+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -59,9 +59,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 10,
+    "checks_passed": 11,
     "checks_skipped": 20,
-    "checks_total": 30,
+    "checks_total": 31,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -239,6 +239,14 @@
     {
       "check_id": "C32_REPORT_IMAGES",
       "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "subject": "Структура отчёта и ТЗ",
       "status": "ok",
       "findings": 0,
       "note": "",

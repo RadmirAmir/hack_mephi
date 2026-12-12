@@ -89,6 +89,17 @@ def _finding_text(finding: dict) -> str:
     return " ".join(parts)
 
 
+def _finding_parts(finding: dict) -> list[str]:
+    """Части замечания для сравнения: заголовок, объяснение, цитаты.
+
+    Сравнивать склеенный текст неверно: длинное объяснение размывает
+    совпадение, и точное по смыслу замечание не засчитывается.
+    """
+    parts = [finding.get("title", ""), finding.get("explanation", "")]
+    parts.extend(evidence.get("quote", "") for evidence in finding.get("evidence", []))
+    return [part for part in parts if part]
+
+
 def _finding_roles(finding: dict) -> set[str]:
     return {e.get("role", "") for e in finding.get("evidence", [])}
 
@@ -117,7 +128,9 @@ def match_gold(report_payload: dict, gold: GoldSet, contract: str, threshold: fl
         for finding_index, finding in enumerate(findings):
             if roles and not (roles & _finding_roles(finding)):
                 continue
-            score = _overlap(item.text, _finding_text(finding))
+            score = max(
+                (_overlap(item.text, part) for part in _finding_parts(finding)), default=0.0
+            )
             if item.page and item.page in _finding_pages(finding):
                 score += 0.15
             if score > 0:

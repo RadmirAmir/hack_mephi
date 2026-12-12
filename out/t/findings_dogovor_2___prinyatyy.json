@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 2 / Принятый",
-  "generated_at": "2026-12-12T20:55:50+00:00",
+  "generated_at": "2026-12-12T21:01:55+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 13,
+    "checks_passed": 14,
     "checks_skipped": 17,
-    "checks_total": 30,
+    "checks_total": 31,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -258,6 +258,14 @@
       "skipped_reason": ""
     },
     {
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "subject": "Структура отчёта и ТЗ",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
       "check_id": "C27_PRIMARY_PRESENT",
       "subject": "Наличие первичных документов",
       "status": "skipped",
@@ -306,12 +314,12 @@
       "skipped_reason": "Бухгалтерская справка не найдена"
     },
     {
-      "check_id": "check_purpose_invoice",
-      "subject": "",
+      "check_id": "C34_PURPOSE_INVOICE",
+      "subject": "Счёт в назначении платежа",
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Ошибка выполнения проверки: name 'prepare' is not defined"
+      "skipped_reason": "В назначении платежей нет ссылок на счета"
     },
     {
       "check_id": "C26_SCREENSHOT_DATES",

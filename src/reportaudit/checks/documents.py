@@ -248,9 +248,84 @@ def check_report_images(ctx: AuditContext) -> CheckResult:
     return result
 
 
+def check_content_structure(ctx: AuditContext) -> CheckResult:
+    """Содержание отчёта повторяет нумерацию и последовательность пунктов ТЗ.
+
+    Требование п. 4.3.1 Регламента. Проверка опирается на два независимых
+    признака: совпадение номеров разделов с пунктами ТЗ и совпадение их
+    названий. Замечание выдаётся, только если не сходится ни то, ни другое,
+    иначе отчёт, организованный по услугам калькуляции, ложно считался бы
+    несоответствующим.
+    """
+    from ..extract.structure import toc_sections, tz_sections
+    from ..norm.ru import content_tokens
+
+    result = CheckResult(check_id="C35_CONTENT_STRUCTURE", subject="Структура отчёта и ТЗ")
+    if ctx.contract is None or ctx.content_doc is None:
+        result.skipped_reason = "Нужны договор с ТЗ и содержательный отчёт"
+        return result
+
+    tz = tz_sections(ctx.contract)
+    toc = toc_sections(ctx.content_doc)
+    if len(tz) < 3 or len(toc) < 3:
+        result.skipped_reason = "Структура ТЗ или оглавления не распознана"
+        return result
+
+    by_number = {section.number: section for section in tz}
+
+    def overlap(left: str, right: str) -> float:
+        a = set(content_tokens(left))
+        b = set(content_tokens(right))
+        return len(a & b) / len(a | b) if a and b else 0.0
+
+    number_hits = 0
+    title_scores: list[float] = []
+    for entry in toc:
+        best = max(tz, key=lambda section: overlap(entry.title, section.title))
+        score = overlap(entry.title, best.title)
+        title_scores.append(score)
+        if entry.number in by_number and score >= 0.3:
+            number_hits += 1
+        elif entry.number == best.number and score >= 0.3:
+            number_hits += 1
+
+    numbering_ratio = number_hits / len(toc)
+    mean_title = sum(title_scores) / len(title_scores)
+    if numbering_ratio >= 0.5 or mean_title >= 0.25:
+        result.ok = True
+        return result
+
+    result.findings.append(
+        Finding(
+            check_id=result.check_id,
+            category="structure",
+            title="Содержание отчёта не повторяет нумерацию и последовательность пунктов ТЗ",
+            explanation=(
+                f"По п. 4.3.1 Регламента подготовки отчётной документации содержание отчёта "
+                f"должно в точности соответствовать последовательности пунктов Технического "
+                f"задания и повторять их нумерацию. В оглавлении отчёта — "
+                f"{', '.join('п. ' + entry.number for entry in toc[:8])}, а в ТЗ таких пунктов "
+                f"нет или их названия не совпадают."
+            ),
+            severity="medium",
+            confidence=0.75,
+            evidence=[_evidence(ctx.content_doc, toc[0].title, "оглавление отчёта")],
+            values={
+                "report_toc": [entry.number for entry in toc],
+                "tz_sections": [section.number for section in tz][:20],
+                "numbering_match": round(numbering_ratio, 2),
+                "title_similarity": round(mean_title, 2),
+            },
+        )
+    )
+    result.ok = False
+    return result
+
+
 ALL_DOCUMENT_CHECKS = (
     check_report_titles,
     check_act_header,
     check_invoice_date,
     check_report_images,
+    check_content_structure,
 )

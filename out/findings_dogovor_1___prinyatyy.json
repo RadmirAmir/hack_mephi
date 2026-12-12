@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / Принятый",
-  "generated_at": "2026-12-12T20:58:25+00:00",
+  "generated_at": "2026-12-12T21:03:52+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 25,
+    "checks_passed": 26,
     "checks_skipped": 5,
-    "checks_total": 30,
+    "checks_total": 31,
     "warnings": []
   },
   "findings": [],
@@ -250,6 +250,14 @@
     {
       "check_id": "C32_REPORT_IMAGES",
       "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "subject": "Структура отчёта и ТЗ",
       "status": "ok",
       "findings": 0,
       "note": "",

@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 2 / С ошибками",
-  "generated_at": "2026-12-12T20:58:28+00:00",
+  "generated_at": "2026-12-12T21:03:54+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -61,14 +61,14 @@
     "invoice_amount": null
   },
   "summary": {
-    "findings": 4,
+    "findings": 5,
     "by_severity": {
       "high": 1,
-      "medium": 3
+      "medium": 4
     },
     "checks_passed": 8,
     "checks_skipped": 19,
-    "checks_total": 30,
+    "checks_total": 31,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -131,6 +131,63 @@
     },
     {
       "id": "F-003",
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "category": "structure",
+      "category_label": "Структура документа",
+      "title": "Содержание отчёта не повторяет нумерацию и последовательность пунктов ТЗ",
+      "severity": "medium",
+      "severity_label": "Средняя",
+      "confidence": 0.75,
+      "explanation": "По п. 4.3.1 Регламента подготовки отчётной документации содержание отчёта должно в точности соответствовать последовательности пунктов Технического задания и повторять их нумерацию. В оглавлении отчёта — п. 1, п. 2, п. 3, п. 4, п. 5, а в ТЗ таких пунктов нет или их названия не совпадают.",
+      "recommendation": "manual_review",
+      "values": {
+        "report_toc": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "tz_sections": [
+          "1",
+          "1.1",
+          "1.2",
+          "1.3",
+          "2",
+          "3",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5",
+          "3.6",
+          "3.7",
+          "3.8",
+          "3.9",
+          "3.10",
+          "4",
+          "4.1",
+          "4.2",
+          "4.3"
+        ],
+        "numbering_match": 0.0,
+        "title_similarity": 0.0
+      },
+      "evidence": [
+        {
+          "doc_id": "Содержательный отчет",
+          "doc_name": "Содержательный отчет.pdf",
+          "role": "content_report",
+          "page": 1,
+          "quote": "Аудит контура lkmec-db01p  3",
+          "bbox": null,
+          "label": "оглавление отчёта"
+        }
+      ],
+      "rule_version": "0.1.0"
+    },
+    {
+      "id": "F-004",
       "check_id": "C23_REPORT_TITLE",
       "category": "structure",
       "category_label": "Структура документа",
@@ -160,7 +217,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-004",
+      "id": "F-005",
       "check_id": "C23_REPORT_TITLE",
       "category": "structure",
       "category_label": "Структура документа",
@@ -361,6 +418,14 @@
     {
       "check_id": "C32_REPORT_IMAGES",
       "subject": "Фотоматериалы в отчёте",
+      "status": "issues",
+      "findings": 1,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "subject": "Структура отчёта и ТЗ",
       "status": "issues",
       "findings": 1,
       "note": "",

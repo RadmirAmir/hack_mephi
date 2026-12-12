@@ -34,6 +34,23 @@ class Section:
         return self.number.count(".") + 1
 
 
+_JUNK_TITLES = ("конфиденциально", "декабря", "января", "февраля", "марта", "апреля",
+                "мая", "июня", "июля", "августа", "сентября", "октября", "ноября")
+
+
+def _good_title(title: str) -> bool:
+    """Отсеять колонтитулы и даты, попавшие в разбор пунктов."""
+    if not title or len(title) < 8:
+        return False
+    low = normalize(title)
+    if any(low.startswith(junk) for junk in _JUNK_TITLES):
+        return False
+    if re.fullmatch(r"[\d\s.,]+", title):
+        return False
+    words = [w for w in re.findall(r"[А-Яа-яA-Za-z]{2,}", title)]
+    return len(words) >= 2
+
+
 def _clean_title(text: str) -> str:
     title = prepare(text).strip()
     title = re.sub(r"^[\d.\s]+", "", title)
@@ -41,17 +58,28 @@ def _clean_title(text: str) -> str:
 
 
 def tz_pages(contract: Document) -> list[int]:
-    """Страницы Приложения № 1 (Техническое задание)."""
+    """Страницы Приложения № 1 (Техническое задание).
+
+    Начало — страница, в шапке которой «Приложение № 1 к Договору» и
+    «Техническое задание»; конец — следующее приложение договора.
+    """
     started = False
     pages: list[int] = []
     for page in contract.pages:
-        head = normalize(page.text[:400])
+        head = normalize(prepare(page.text[:300]))
         if not started:
-            if _TZ_TITLE_RE.search(head) and (_APPENDIX1_RE.search(head) or "техническое задание" in head):
+            # Начало приложения — только в шапке страницы, а не в ссылке
+            # посреди текста договора.
+            is_start = (
+                re.search(r"^(?:\d{1,3}\s+)?конфиденциально\s+приложение\s*№\s*1\s*к\s*договору", head)
+                is not None
+                or re.search(r"^приложение\s*№\s*1\s*к\s*договору", head) is not None
+            ) and re.search(r"техническ\w*\s+задани", head) is not None
+            if is_start:
                 started = True
                 pages.append(page.number)
             continue
-        if _APPENDIX2_RE.search(head) or "регламент подготовки" in head:
+        if re.search(r"приложение\s*№\s*[2-9]\s*к\s*договору", head):
             break
         pages.append(page.number)
     return pages
@@ -76,7 +104,7 @@ def tz_sections(contract: Document, max_level: int = 2) -> list[Section]:
             if number.count(".") + 1 > max_level:
                 continue
             title = _clean_title(rest)
-            if not title or not re.search(r"[А-Яа-яA-Za-z]{3,}", title):
+            if not _good_title(title):
                 continue
             key = f"{number}|{normalize(title)[:40]}"
             if key in seen:
