@@ -27,7 +27,7 @@ from ..extract.primary import (
 )
 from ..findings import CheckResult, Evidence, Finding, money
 from ..model import Document
-from ..norm.ru import normalize
+from ..norm.ru import normalize, prepare
 
 TOLERANCE = Decimal("0.01")
 
@@ -349,10 +349,124 @@ def check_explanatory_amount(ctx: AuditContext) -> CheckResult:
     return result
 
 
+_NOTE_DATE_RE = re.compile(r"бух\.?\s*справк\w*\s*от\s*([\d.]{8,10})", re.IGNORECASE)
+_PURPOSE_INVOICE_RE = re.compile(r"сч[её]т?\s*\.?\s*№\s*([\w\-/]{3,})", re.IGNORECASE)
+
+
+def check_note_date(ctx: AuditContext) -> CheckResult:
+    """Дата бухгалтерской справки в таблице совпадает с самой справкой."""
+    result = CheckResult(check_id="C33_NOTE_DATE", subject="Реквизиты бухгалтерской справки")
+    notes = _docs_of(ctx, ACCOUNTING_NOTE)
+    if not notes or ctx.fin is None:
+        result.skipped_reason = "Бухгалтерская справка не найдена"
+        return result
+    note = next((n for n in notes if n.doc_date is not None), None)
+    if note is None:
+        result.skipped_reason = "Дата бухгалтерской справки не определена"
+        return result
+
+    checked = 0
+    from ..norm.dates import parse_date
+
+    # Одна и та же справка указывается в нескольких строках: замечание
+    # агрегируется, иначе один дефект превращается в шесть находок.
+    mismatches: dict = {}
+    for row in ctx.fin.rows:
+        match = _NOTE_DATE_RE.search(row.docs or "")
+        if not match:
+            continue
+        declared = parse_date(match.group(1))
+        if declared is None:
+            continue
+        checked += 1
+        if declared == note.doc_date:
+            continue
+        mismatches.setdefault(declared, []).append(row.number)
+
+    for declared, rows in mismatches.items():
+        result.findings.append(
+            Finding(
+                check_id=result.check_id,
+                category="id_mismatch",
+                title="В реквизитах строк указана неверная дата бухгалтерской справки",
+                explanation=(
+                    f"В реквизитах строк {', '.join(rows)} указано «Бух. справка от "
+                    f"{declared:%d.%m.%Y}», а приложенная бухгалтерская справка "
+                    f"(стр. {note.page}) датирована {note.doc_date:%d.%m.%Y}."
+                ),
+                severity="medium",
+                confidence=0.7,
+                evidence=[_ev(ctx.fin_doc, note, "бухгалтерская справка")],
+                values={
+                    "rows": rows,
+                    "declared_date": declared.isoformat(),
+                    "document_date": note.doc_date.isoformat(),
+                },
+            )
+        )
+    if checked == 0:
+        result.skipped_reason = "В таблице нет ссылок на бухгалтерскую справку"
+        return result
+    result.ok = not result.findings
+    return result
+
+
+def check_purpose_invoice(ctx: AuditContext) -> CheckResult:
+    """Счёт из назначения платежа действительно есть в комплекте."""
+    result = CheckResult(check_id="C34_PURPOSE_INVOICE", subject="Счёт в назначении платежа")
+    orders = _docs_of(ctx, PAYMENT_ORDER)
+    if not orders or ctx.fin_doc is None:
+        result.skipped_reason = "Платёжные поручения не найдены"
+        return result
+
+    # Все номера документов, которые вообще встречаются в отчёте.
+    known: set[str] = set()
+    for doc in (ctx.primary or []):
+        if doc.number:
+            known.add(re.sub(r"[^0-9A-Za-zА-Яа-я]", "", doc.number).lstrip("0"))
+    text = normalize(ctx.fin_doc.text)
+    for match in re.finditer(r"№\s*([\w\-/]{3,})", prepare(ctx.fin_doc.text)):
+        known.add(re.sub(r"[^0-9A-Za-zА-Яа-я]", "", match.group(1)).lstrip("0"))
+
+    checked = 0
+    for order in orders:
+        purpose = order.purpose or ""
+        match = _PURPOSE_INVOICE_RE.search(purpose)
+        if not match:
+            continue
+        checked += 1
+        number = re.sub(r"[^0-9A-Za-zА-Яа-я]", "", match.group(1)).lstrip("0")
+        if number in known:
+            continue
+        result.findings.append(
+            Finding(
+                check_id=result.check_id,
+                category="unconfirmed",
+                title=f"В назначении платежа указан счёт № {match.group(1)}, которого нет в отчёте",
+                explanation=(
+                    f"Платёжное поручение № {order.number} (стр. {order.page}) содержит ссылку "
+                    f"на счёт № {match.group(1)}, но такой счёт к отчёту не приложен. "
+                    f"Расход нельзя проверить без первичного документа."
+                ),
+                severity="medium",
+                confidence=0.6,
+                evidence=[_ev(ctx.fin_doc, order, "платёжное поручение")],
+                values={"payment_order": order.number, "invoice": match.group(1)},
+            )
+        )
+    if checked == 0:
+        result.skipped_reason = "В назначении платежей нет ссылок на счета"
+        return result
+    result.ok = not result.findings
+    return result
+
+
 ALL_PRIMARY_CHECKS = (
     check_primary_present,
     check_primary_amount,
     check_timesheet_period,
     check_primary_references,
     check_explanatory_amount,
+    check_note_date,
+    check_purpose_invoice,
 )

@@ -1,7 +1,7 @@
 [
   {
     "package_id": "Договор 1 / Принятый",
-    "generated_at": "2026-12-12T20:53:39+00:00",
+    "generated_at": "2026-12-12T20:58:25+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -73,9 +73,9 @@
     "summary": {
       "findings": 0,
       "by_severity": {},
-      "checks_passed": 23,
+      "checks_passed": 25,
       "checks_skipped": 5,
-      "checks_total": 28,
+      "checks_total": 30,
       "warnings": []
     },
     "findings": [],
@@ -297,18 +297,34 @@
         "skipped_reason": ""
       },
       {
-        "check_id": "C26_SCREENSHOT_DATES",
-        "subject": "Даты на изображениях",
+        "check_id": "C33_NOTE_DATE",
+        "subject": "Реквизиты бухгалтерской справки",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "C34_PURPOSE_INVOICE",
+        "subject": "Счёт в назначении платежа",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Локальная VLM не подключена"
+        "skipped_reason": "В назначении платежей нет ссылок на счета"
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
       }
     ]
   },
   {
     "package_id": "Договор 1 / С ошибками",
-    "generated_at": "2026-12-12T20:53:39+00:00",
+    "generated_at": "2026-12-12T20:58:26+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -378,14 +394,14 @@
       "invoice_amount": "612816.94"
     },
     "summary": {
-      "findings": 12,
+      "findings": 15,
       "by_severity": {
-        "high": 10,
-        "medium": 2
+        "high": 12,
+        "medium": 3
       },
       "checks_passed": 15,
       "checks_skipped": 3,
-      "checks_total": 28,
+      "checks_total": 30,
       "warnings": []
     },
     "findings": [
@@ -826,6 +842,85 @@
       },
       {
         "id": "F-011",
+        "check_id": "C26_SCREENSHOT_DATES",
+        "category": "period_mismatch",
+        "category_label": "Несоответствие периода",
+        "title": "На изображении указан период вне отчётного (стр. 3)",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.65,
+        "explanation": "Отчётный период документа «Содержательный отчет ноябрь.pdf» — ноябрь 2025. На изображении на стр. 3 видно: даты 01.10.2025, 31.10.2025; период октябрь 2025. Материалы отчёта должны подтверждать работы отчётного периода.",
+        "recommendation": "manual_review",
+        "values": {
+          "report_period": {
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "ноябрь 2025"
+          },
+          "found_dates": [
+            "01.10.2025",
+            "31.10.2025"
+          ],
+          "found_months": [
+            "октябрь 2025"
+          ]
+        },
+        "evidence": [
+          {
+            "doc_id": "Содержательный отчет ноябрь",
+            "doc_name": "Содержательный отчет ноябрь.pdf",
+            "role": "content_report",
+            "page": 3,
+            "quote": "даты 01.10.2025, 31.10.2025; период октябрь 2025",
+            "bbox": null,
+            "label": "изображение на странице"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-012",
+        "check_id": "C26_SCREENSHOT_DATES",
+        "category": "period_mismatch",
+        "category_label": "Несоответствие периода",
+        "title": "На изображении указан период вне отчётного (стр. 4)",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.65,
+        "explanation": "Отчётный период документа «Содержательный отчет ноябрь.pdf» — ноябрь 2025. На изображении на стр. 4 видно: период декабрь 2025. Материалы отчёта должны подтверждать работы отчётного периода.",
+        "recommendation": "manual_review",
+        "values": {
+          "report_period": {
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "ноябрь 2025"
+          },
+          "found_dates": [
+            "10.11",
+            "15/12",
+            "12/12"
+          ],
+          "found_months": [
+            "ноябрь 2025",
+            "декабрь 2025",
+            "декабрь 2025"
+          ]
+        },
+        "evidence": [
+          {
+            "doc_id": "Содержательный отчет ноябрь",
+            "doc_name": "Содержательный отчет ноябрь.pdf",
+            "role": "content_report",
+            "page": 4,
+            "quote": "период декабрь 2025",
+            "bbox": null,
+            "label": "изображение на странице"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-013",
         "check_id": "C12_FIN_POSITIONS",
         "category": "structure",
         "category_label": "Структура документа",
@@ -886,7 +981,48 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-012",
+        "id": "F-014",
+        "check_id": "C33_NOTE_DATE",
+        "category": "id_mismatch",
+        "category_label": "Расхождение реквизитов",
+        "title": "В реквизитах строк указана неверная дата бухгалтерской справки",
+        "severity": "medium",
+        "severity_label": "Средняя",
+        "confidence": 0.7,
+        "explanation": "В реквизитах строк 2, 3, 4, 5, 6, 7 указано «Бух. справка от 28.11.2025», а приложенная бухгалтерская справка (стр. 5) датирована 15.12.2025.",
+        "recommendation": "manual_review",
+        "values": {
+          "rows": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "declared_date": "2025-11-28",
+          "document_date": "2025-12-15"
+        },
+        "evidence": [
+          {
+            "doc_id": "Финансовый отчет_CRM за ноябрь",
+            "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+            "role": "financial_report",
+            "page": 5,
+            "quote": "Дата: 15.12.2025 г. В АНО \"МЭЦ\" Бухгалтерская справка по Заявке №4 к договору К25-174 от 11.07.2025 Данной справкой сообщаем следующее. К зачету по ФОТ сотрудников, работающих в ООО \"Е-Промо\" и заняты",
+            "bbox": [
+              70.8,
+              117.5,
+              165.3,
+              133.6
+            ],
+            "label": "бухгалтерская справка"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-015",
         "check_id": "C31_EXPLANATORY",
         "category": "amount_mismatch",
         "category_label": "Расхождение сумм",
@@ -1136,18 +1272,34 @@
         "skipped_reason": ""
       },
       {
-        "check_id": "C26_SCREENSHOT_DATES",
-        "subject": "Даты на изображениях",
+        "check_id": "C33_NOTE_DATE",
+        "subject": "Реквизиты бухгалтерской справки",
+        "status": "issues",
+        "findings": 1,
+        "note": "",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "C34_PURPOSE_INVOICE",
+        "subject": "Счёт в назначении платежа",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Локальная VLM не подключена"
+        "skipped_reason": "В назначении платежей нет ссылок на счета"
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "issues",
+        "findings": 2,
+        "note": "",
+        "skipped_reason": ""
       }
     ]
   },
   {
     "package_id": "Договор 2 / Принятый",
-    "generated_at": "2026-12-12T20:53:41+00:00",
+    "generated_at": "2026-12-12T20:58:28+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1220,8 +1372,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 13,
-      "checks_skipped": 15,
-      "checks_total": 28,
+      "checks_skipped": 17,
+      "checks_total": 30,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -1445,18 +1597,34 @@
         "skipped_reason": "Пояснительное письмо не найдено"
       },
       {
+        "check_id": "C33_NOTE_DATE",
+        "subject": "Реквизиты бухгалтерской справки",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Бухгалтерская справка не найдена"
+      },
+      {
+        "check_id": "C34_PURPOSE_INVOICE",
+        "subject": "Счёт в назначении платежа",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "В назначении платежей нет ссылок на счета"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Локальная VLM не подключена"
+        "skipped_reason": "Страницы с изображениями не обработаны"
       }
     ]
   },
   {
     "package_id": "Договор 2 / С ошибками",
-    "generated_at": "2026-12-12T20:53:41+00:00",
+    "generated_at": "2026-12-12T20:58:28+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1523,8 +1691,8 @@
         "medium": 3
       },
       "checks_passed": 8,
-      "checks_skipped": 17,
-      "checks_total": 28,
+      "checks_skipped": 19,
+      "checks_total": 30,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -1863,18 +2031,34 @@
         "skipped_reason": "Пояснительное письмо не найдено"
       },
       {
+        "check_id": "C33_NOTE_DATE",
+        "subject": "Реквизиты бухгалтерской справки",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Бухгалтерская справка не найдена"
+      },
+      {
+        "check_id": "C34_PURPOSE_INVOICE",
+        "subject": "Счёт в назначении платежа",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "В назначении платежей нет ссылок на счета"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Локальная VLM не подключена"
+        "skipped_reason": "Страницы с изображениями не обработаны"
       }
     ]
   },
   {
     "package_id": "Договор 3 / Принятый",
-    "generated_at": "2026-12-12T20:53:42+00:00",
+    "generated_at": "2026-12-12T20:58:29+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1934,8 +2118,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 10,
-      "checks_skipped": 18,
-      "checks_total": 28,
+      "checks_skipped": 20,
+      "checks_total": 30,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -2159,18 +2343,34 @@
         "skipped_reason": "Пояснительное письмо не найдено"
       },
       {
+        "check_id": "C33_NOTE_DATE",
+        "subject": "Реквизиты бухгалтерской справки",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Бухгалтерская справка не найдена"
+      },
+      {
+        "check_id": "C34_PURPOSE_INVOICE",
+        "subject": "Счёт в назначении платежа",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Платёжные поручения не найдены"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Локальная VLM не подключена"
+        "skipped_reason": "Отчётный период не определён"
       }
     ]
   },
   {
     "package_id": "Договор 3 / С ошибками",
-    "generated_at": "2026-12-12T20:53:42+00:00",
+    "generated_at": "2026-12-12T20:58:29+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2232,8 +2432,8 @@
         "medium": 1
       },
       "checks_passed": 7,
-      "checks_skipped": 20,
-      "checks_total": 28,
+      "checks_skipped": 22,
+      "checks_total": 30,
       "warnings": [
         "Акт/УПД не содержит таблицы позиций",
         "Финансовая таблица не разобрана"
@@ -2484,12 +2684,28 @@
         "skipped_reason": "Пояснительное письмо не найдено"
       },
       {
+        "check_id": "C33_NOTE_DATE",
+        "subject": "Реквизиты бухгалтерской справки",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Бухгалтерская справка не найдена"
+      },
+      {
+        "check_id": "C34_PURPOSE_INVOICE",
+        "subject": "Счёт в назначении платежа",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Платёжные поручения не найдены"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Локальная VLM не подключена"
+        "skipped_reason": "Отчётный период не определён"
       }
     ]
   }

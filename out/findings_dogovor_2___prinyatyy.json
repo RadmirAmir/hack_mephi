@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 2 / Принятый",
-  "generated_at": "2026-12-12T20:53:41+00:00",
+  "generated_at": "2026-12-12T20:58:28+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -73,8 +73,8 @@
     "findings": 0,
     "by_severity": {},
     "checks_passed": 13,
-    "checks_skipped": 15,
-    "checks_total": 28,
+    "checks_skipped": 17,
+    "checks_total": 30,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -298,12 +298,28 @@
       "skipped_reason": "Пояснительное письмо не найдено"
     },
     {
+      "check_id": "C33_NOTE_DATE",
+      "subject": "Реквизиты бухгалтерской справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Бухгалтерская справка не найдена"
+    },
+    {
+      "check_id": "C34_PURPOSE_INVOICE",
+      "subject": "Счёт в назначении платежа",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "В назначении платежей нет ссылок на счета"
+    },
+    {
       "check_id": "C26_SCREENSHOT_DATES",
       "subject": "Даты на изображениях",
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Локальная VLM не подключена"
+      "skipped_reason": "Страницы с изображениями не обработаны"
     }
   ]
 }

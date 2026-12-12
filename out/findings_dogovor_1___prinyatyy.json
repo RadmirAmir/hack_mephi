@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / Принятый",
-  "generated_at": "2026-12-12T20:53:39+00:00",
+  "generated_at": "2026-12-12T20:58:25+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 23,
+    "checks_passed": 25,
     "checks_skipped": 5,
-    "checks_total": 28,
+    "checks_total": 30,
     "warnings": []
   },
   "findings": [],
@@ -296,12 +296,28 @@
       "skipped_reason": ""
     },
     {
-      "check_id": "C26_SCREENSHOT_DATES",
-      "subject": "Даты на изображениях",
+      "check_id": "C33_NOTE_DATE",
+      "subject": "Реквизиты бухгалтерской справки",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C34_PURPOSE_INVOICE",
+      "subject": "Счёт в назначении платежа",
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Локальная VLM не подключена"
+      "skipped_reason": "В назначении платежей нет ссылок на счета"
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     }
   ]
 }

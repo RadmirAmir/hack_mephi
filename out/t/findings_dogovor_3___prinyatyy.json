@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / Принятый",
-  "generated_at": "2026-12-12T20:51:12+00:00",
+  "generated_at": "2026-12-12T20:55:51+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -59,9 +59,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 9,
-    "checks_skipped": 18,
-    "checks_total": 27,
+    "checks_passed": 10,
+    "checks_skipped": 20,
+    "checks_total": 30,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -237,6 +237,14 @@
       "skipped_reason": "Дата счёта не извлечена"
     },
     {
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
       "check_id": "C27_PRIMARY_PRESENT",
       "subject": "Наличие первичных документов",
       "status": "skipped",
@@ -275,6 +283,22 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Пояснительное письмо не найдено"
+    },
+    {
+      "check_id": "C33_NOTE_DATE",
+      "subject": "Реквизиты бухгалтерской справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Бухгалтерская справка не найдена"
+    },
+    {
+      "check_id": "C34_PURPOSE_INVOICE",
+      "subject": "Счёт в назначении платежа",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Платёжные поручения не найдены"
     },
     {
       "check_id": "C26_SCREENSHOT_DATES",

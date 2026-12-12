@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 2 / Принятый",
-  "generated_at": "2026-12-12T20:51:47+00:00",
+  "generated_at": "2026-12-12T20:55:50+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 12,
-    "checks_skipped": 15,
-    "checks_total": 27,
+    "checks_passed": 13,
+    "checks_skipped": 17,
+    "checks_total": 30,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -250,6 +250,14 @@
       "skipped_reason": ""
     },
     {
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
       "check_id": "C27_PRIMARY_PRESENT",
       "subject": "Наличие первичных документов",
       "status": "skipped",
@@ -288,6 +296,22 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Пояснительное письмо не найдено"
+    },
+    {
+      "check_id": "C33_NOTE_DATE",
+      "subject": "Реквизиты бухгалтерской справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Бухгалтерская справка не найдена"
+    },
+    {
+      "check_id": "check_purpose_invoice",
+      "subject": "",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Ошибка выполнения проверки: name 'prepare' is not defined"
     },
     {
       "check_id": "C26_SCREENSHOT_DATES",

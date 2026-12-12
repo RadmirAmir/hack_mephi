@@ -140,8 +140,11 @@ _HEAD_PATTERNS = (
     (UPD, r"универсальн\w*\s+передаточн|счет-?фактура\s*(?:и|№)"),
     (ACT, r"акт\s+сдачи-?приемки\s*(?:№|n[оo°]?)"),
     (ACT, r"акт\s+сдачи-?приемки"),
-    (INVOICE_OFFER, r"счет-?оферт\w*\s*№"),
+    # Счёт на оплату идёт раньше счёт-оферты: последняя упоминается в нём
+    # как основание, и поиск по шапке иначе выбирает неверный тип.
     (INVOICE, r"счет\s+на\s+оплату\s*(?:№|n[оo°]?)"),
+    (INVOICE, r"внимание\s+оплата\s+данного\s+счета"),
+    (INVOICE_OFFER, r"счет-?оферт\w*\s*№"),
     (CALCULATION_SHEET, r"по\s+указанной\s+заявке\s+был\s+произведен\s+расчет|расчет\s+стоимости"),
 )
 
@@ -212,6 +215,12 @@ def _fill(doc: PrimaryDoc, text: str) -> None:
                 doc.number = match.group(1)
                 if len(match.groups()) > 1 and match.group(2):
                     doc.doc_date = parse_date(match.group(2))
+        if doc.kind == INVOICE and not doc.number:
+            # Номер счёта встречается в теле документа, а не в шапке страницы.
+            body = re.search(r"счет\s+на\s+оплату\s*(?:№|n[оo°]?)\s*([\w\-/]+)\s*от\s*([\d.]{8,10})", text, re.IGNORECASE)
+            if body:
+                doc.number = body.group(1)
+                doc.doc_date = parse_date(body.group(2))
     elif doc.kind == ACCOUNTING_NOTE:
         match = _APPLICATION_RE.search(text)
         if match:
