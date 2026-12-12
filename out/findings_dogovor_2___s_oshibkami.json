@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 2 / С ошибками",
-  "generated_at": "2026-12-12T14:30:08+00:00",
+  "generated_at": "2026-12-12T20:53:41+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -61,13 +61,14 @@
     "invoice_amount": null
   },
   "summary": {
-    "findings": 3,
+    "findings": 4,
     "by_severity": {
+      "high": 1,
       "medium": 3
     },
     "checks_passed": 8,
-    "checks_skipped": 12,
-    "checks_total": 22,
+    "checks_skipped": 17,
+    "checks_total": 28,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -75,6 +76,34 @@
   "findings": [
     {
       "id": "F-001",
+      "check_id": "C32_REPORT_IMAGES",
+      "category": "structure",
+      "category_label": "Структура документа",
+      "title": "В содержательном отчёте отсутствуют фотоматериалы и подтверждающие изображения",
+      "severity": "high",
+      "severity_label": "Высокая",
+      "confidence": 0.7,
+      "explanation": "По п. 4.4 Регламента подготовки отчётной документации основная часть содержательного отчёта содержит данные и фотоматериалы, отражающие исполнение услуг. В отчёте «Содержательный отчет.pdf» (9 стр.) изображений нет ни на одной странице.",
+      "recommendation": "manual_review",
+      "values": {
+        "pages": 9,
+        "images": 0
+      },
+      "evidence": [
+        {
+          "doc_id": "Содержательный отчет",
+          "doc_name": "Содержательный отчет.pdf",
+          "role": "content_report",
+          "page": 1,
+          "quote": "Содержательный отчёт",
+          "bbox": null,
+          "label": "титульный лист"
+        }
+      ],
+      "rule_version": "0.1.0"
+    },
+    {
+      "id": "F-002",
       "check_id": "C24_ACT_HEADER",
       "category": "structure",
       "category_label": "Структура документа",
@@ -101,7 +130,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-002",
+      "id": "F-003",
       "check_id": "C23_REPORT_TITLE",
       "category": "structure",
       "category_label": "Структура документа",
@@ -131,7 +160,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-003",
+      "id": "F-004",
       "check_id": "C23_REPORT_TITLE",
       "category": "structure",
       "category_label": "Структура документа",
@@ -330,12 +359,60 @@
       "skipped_reason": "Дата счёта не извлечена"
     },
     {
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
+      "status": "issues",
+      "findings": 1,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C27_PRIMARY_PRESENT",
+      "subject": "Наличие первичных документов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+    },
+    {
+      "check_id": "C28_PRIMARY_AMOUNT",
+      "subject": "Сверка сумм таблицы и первички",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+    },
+    {
+      "check_id": "C29_TIMESHEET_PERIOD",
+      "subject": "Табель: отчётный период",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Табели не найдены"
+    },
+    {
+      "check_id": "C30_PRIMARY_REFS",
+      "subject": "Реквизиты приложенных счетов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+    },
+    {
+      "check_id": "C31_EXPLANATORY",
+      "subject": "Пояснительное письмо",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Пояснительное письмо не найдено"
+    },
+    {
       "check_id": "C26_SCREENSHOT_DATES",
       "subject": "Даты на изображениях",
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Страницы с изображениями не обработаны"
+      "skipped_reason": "Локальная VLM не подключена"
     }
   ]
 }

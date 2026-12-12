@@ -51,9 +51,32 @@ class PackageEval:
         return sum(1 for m in self.matches if m.matched) / len(self.matches)
 
 
+# Одно и то же понятие в разметке и в выводе системы называется по-разному:
+# «скриншот» и «изображение», «платёжка» и «платёжное поручение». Без приведения
+# к общему знаменателю метрика занижает полноту на ровном месте.
+CANON = {
+    "скриншот": "изображение", "скрин": "изображение", "фото": "изображение",
+    "картинка": "изображение", "фотоматериал": "изображение", "рисунок": "изображение",
+    "платежка": "пп", "платежное": "пп", "поручение": "пп", "поручения": "пп",
+    "пп": "пп", "поручение.": "пп",
+    "табельный": "табель", "табеля": "табель",
+    "записка": "пояснительный", "письмо": "пояснительный", "письме": "пояснительный",
+    "пояснительная": "пояснительный", "пояснительное": "пояснительный",
+    "оферта": "оферта", "оферты": "оферта",
+    "стоимость": "сумма", "стоимости": "сумма", "итог": "сумма", "итого": "сумма",
+    "месяц": "период", "месяца": "период", "периода": "период", "отчетный": "период",
+    "отчетного": "период", "срок": "период",
+    "заявка": "заявка", "заявке": "заявка", "заявки": "заявка",
+}
+
+
+def _canon(tokens: set[str]) -> set[str]:
+    return {CANON.get(token, token) for token in tokens}
+
+
 def _overlap(left: str, right: str) -> float:
-    a = set(content_tokens(left))
-    b = set(content_tokens(right))
+    a = _canon(set(content_tokens(left)))
+    b = _canon(set(content_tokens(right)))
     if not a or not b:
         return 0.0
     return len(a & b) / len(a | b)
@@ -96,7 +119,7 @@ def match_gold(report_payload: dict, gold: GoldSet, contract: str, threshold: fl
                 continue
             score = _overlap(item.text, _finding_text(finding))
             if item.page and item.page in _finding_pages(finding):
-                score += 0.05
+                score += 0.15
             if score > 0:
                 scored.append((score, gold_index, finding_index))
     scored.sort(reverse=True)

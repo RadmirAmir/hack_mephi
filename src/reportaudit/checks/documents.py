@@ -211,4 +211,46 @@ def check_invoice_date(ctx: AuditContext) -> CheckResult:
     return result
 
 
-ALL_DOCUMENT_CHECKS = (check_report_titles, check_act_header, check_invoice_date)
+def check_report_images(ctx: AuditContext) -> CheckResult:
+    """Содержательный отчёт содержит фотоматериалы (п. 4.4 Регламента)."""
+    result = CheckResult(check_id="C32_REPORT_IMAGES", subject="Фотоматериалы в отчёте")
+    doc = ctx.content_doc
+    if doc is None:
+        result.skipped_reason = "Содержательный отчёт отсутствует"
+        return result
+    if doc.page_count < 4:
+        result.skipped_reason = "Отчёт слишком короткий для оценки"
+        return result
+
+    images = sum(page.image_count for page in doc.pages)
+    if images > 0:
+        result.ok = True
+        return result
+
+    result.findings.append(
+        Finding(
+            check_id=result.check_id,
+            category="structure",
+            title="В содержательном отчёте отсутствуют фотоматериалы и подтверждающие изображения",
+            explanation=(
+                f"По п. 4.4 Регламента подготовки отчётной документации основная часть "
+                f"содержательного отчёта содержит данные и фотоматериалы, отражающие "
+                f"исполнение услуг. В отчёте «{doc.name}» ({doc.page_count} стр.) "
+                f"изображений нет ни на одной странице."
+            ),
+            severity="high",
+            confidence=0.7,
+            evidence=[_evidence(doc, "Содержательный отчёт", "титульный лист")],
+            values={"pages": doc.page_count, "images": images},
+        )
+    )
+    result.ok = False
+    return result
+
+
+ALL_DOCUMENT_CHECKS = (
+    check_report_titles,
+    check_act_header,
+    check_invoice_date,
+    check_report_images,
+)

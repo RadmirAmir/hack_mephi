@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / Принятый",
-  "generated_at": "2026-12-12T14:30:05+00:00",
+  "generated_at": "2026-12-12T20:53:39+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 19,
-    "checks_skipped": 3,
-    "checks_total": 22,
+    "checks_passed": 23,
+    "checks_skipped": 5,
+    "checks_total": 28,
     "warnings": []
   },
   "findings": [],
@@ -248,12 +248,60 @@
       "skipped_reason": "Дата счёта не извлечена"
     },
     {
-      "check_id": "C26_SCREENSHOT_DATES",
-      "subject": "Даты на изображениях",
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
       "status": "ok",
       "findings": 0,
       "note": "",
       "skipped_reason": ""
+    },
+    {
+      "check_id": "C27_PRIMARY_PRESENT",
+      "subject": "Наличие первичных документов",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C28_PRIMARY_AMOUNT",
+      "subject": "Сверка сумм таблицы и первички",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C29_TIMESHEET_PERIOD",
+      "subject": "Табель: отчётный период",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C30_PRIMARY_REFS",
+      "subject": "Реквизиты приложенных счетов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Счета-оферты не распознаны"
+    },
+    {
+      "check_id": "C31_EXPLANATORY",
+      "subject": "Пояснительное письмо",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Локальная VLM не подключена"
     }
   ]
 }

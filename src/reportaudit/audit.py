@@ -31,6 +31,7 @@ class AuditContext:
     act: ActData | None = None
     fin_doc: Document | None = None
     fin: FinTable | None = None
+    primary: list | None = None
     inv_doc: Document | None = None
     inv: Invoice | None = None
     content_doc: Document | None = None
@@ -65,6 +66,12 @@ def build_context(package: Package, vision: object | None = None) -> AuditContex
     if fin_doc is not None:
         ctx.fin_doc = fin_doc
         ctx.fin = extract_fin_table(fin_doc)
+        try:
+            from .extract.primary import extract_primary
+
+            ctx.primary = extract_primary(fin_doc)
+        except Exception:
+            ctx.primary = []
 
     inv_doc = package.first("invoice")
     if inv_doc is not None:

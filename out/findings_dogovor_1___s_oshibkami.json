@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / С ошибками",
-  "generated_at": "2026-12-12T14:30:06+00:00",
+  "generated_at": "2026-12-12T20:53:39+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -70,14 +70,14 @@
     "invoice_amount": "612816.94"
   },
   "summary": {
-    "findings": 11,
+    "findings": 12,
     "by_severity": {
       "high": 10,
-      "medium": 1
+      "medium": 2
     },
-    "checks_passed": 12,
-    "checks_skipped": 2,
-    "checks_total": 22,
+    "checks_passed": 15,
+    "checks_skipped": 3,
+    "checks_total": 28,
     "warnings": []
   },
   "findings": [
@@ -357,6 +357,95 @@
     },
     {
       "id": "F-007",
+      "check_id": "C28_PRIMARY_AMOUNT",
+      "category": "amount_mismatch",
+      "category_label": "Расхождение сумм",
+      "title": "Сумма в строке 1 не совпадает с приложенным документом (акт сдачи-приёмки № 10937)",
+      "severity": "high",
+      "severity_label": "Высокая",
+      "confidence": 0.8,
+      "explanation": "В строке 1 фактических затрат указано 175 000,00 ₽, а в приложенном документе «акт сдачи-приёмки № 10937 от 30.11.2025» — 180 000,00 ₽. Разница 5 000,00 ₽.",
+      "recommendation": "manual_review",
+      "values": {
+        "row": "1",
+        "table_amount": "175000.00",
+        "document_amount": "180000.00"
+      },
+      "evidence": [
+        {
+          "doc_id": "Финансовый отчет_CRM за ноябрь",
+          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+          "role": "financial_report",
+          "page": 2,
+          "quote": "1 | Ежемесячная оплата сервиса рассылок | месяц | 1 | 250000,00 | Счет-оферта № БПСС-004377 от 03.07.25, с\\ф № 10983 от 30.11.25, Акт № 10937 от 30.11.25, счет №11095 от 30.11.25, п\\п , 2309 от 21.11.25 | 175000,00 | 5 | MindBox",
+          "bbox": [
+            62.4,
+            155.4,
+            756.4,
+            236.8
+          ],
+          "label": "строка 1"
+        },
+        {
+          "doc_id": "Финансовый отчет_CRM за ноябрь",
+          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+          "role": "financial_report",
+          "page": 10,
+          "quote": "Акт сдачи-приемки № 10937 от 30.11.2025 Исправление № - от - ООО \"Майндбокс\" выполнил, ООО \"Е-ПРОМО\" принял следующие работы (услуги) Основания передачи (сдачи) Договор №Счет-оферта № БПСС-004377 от 0",
+          "bbox": [
+            173.9,
+            30.7,
+            421.1,
+            42.7
+          ],
+          "label": "акт сдачи-приёмки № 10937"
+        }
+      ],
+      "rule_version": "0.1.0"
+    },
+    {
+      "id": "F-008",
+      "check_id": "C29_TIMESHEET_PERIOD",
+      "category": "period_mismatch",
+      "category_label": "Несоответствие периода",
+      "title": "Табель учёта рабочего времени оформлен за другой период",
+      "severity": "high",
+      "severity_label": "Высокая",
+      "confidence": 0.8,
+      "explanation": "В финансовом отчёте за ноябрь 2025 приложен табель за 01.10.2025–31.10.2025 (стр. 3). Табель должен подтверждать затраты отчётного периода.",
+      "recommendation": "manual_review",
+      "values": {
+        "report_period": {
+          "start": "2025-11-01",
+          "end": "2025-11-30",
+          "label": "ноябрь 2025"
+        },
+        "timesheet_period": {
+          "start": "2025-10-01",
+          "end": "2025-10-31",
+          "label": "01.10.2025–31.10.2025"
+        }
+      },
+      "evidence": [
+        {
+          "doc_id": "Финансовый отчет_CRM за ноябрь",
+          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+          "role": "financial_report",
+          "page": 3,
+          "quote": "Унифицированная форма № Т-13 Утверждена Постановлением Госкомстата России от 5 января 2004 г. № 1 Код Форма по ОКУД 0301008 Общество с ограниченной ответственностью \"Е-Промо\" по ОКПО 89873821 наименов",
+          "bbox": [
+            670.6,
+            30.3,
+            804.9,
+            39.6
+          ],
+          "label": "табель учёта рабочего времени"
+        }
+      ],
+      "rule_version": "0.1.0"
+    },
+    {
+      "id": "F-009",
       "check_id": "C18_ATTACHED_PERIOD",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -392,7 +481,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-008",
+      "id": "F-010",
       "check_id": "C18_ATTACHED_PERIOD",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -423,85 +512,6 @@
           "quote": "за сентябрь-\nоктябрь 2025",
           "bbox": null,
           "label": "стр. 15"
-        }
-      ],
-      "rule_version": "0.1.0"
-    },
-    {
-      "id": "F-009",
-      "check_id": "C26_SCREENSHOT_DATES",
-      "category": "period_mismatch",
-      "category_label": "Несоответствие периода",
-      "title": "На изображении указан период вне отчётного (стр. 3)",
-      "severity": "high",
-      "severity_label": "Высокая",
-      "confidence": 0.65,
-      "explanation": "Отчётный период документа «Содержательный отчет ноябрь.pdf» — ноябрь 2025. На изображении на стр. 3 видно: даты 01.10.2025, 31.10.2025; период октябрь 2025. Материалы отчёта должны подтверждать работы отчётного периода.",
-      "recommendation": "manual_review",
-      "values": {
-        "report_period": {
-          "start": "2025-11-01",
-          "end": "2025-11-30",
-          "label": "ноябрь 2025"
-        },
-        "found_dates": [
-          "01.10.2025",
-          "31.10.2025"
-        ],
-        "found_months": [
-          "октябрь 2025"
-        ]
-      },
-      "evidence": [
-        {
-          "doc_id": "Содержательный отчет ноябрь",
-          "doc_name": "Содержательный отчет ноябрь.pdf",
-          "role": "content_report",
-          "page": 3,
-          "quote": "даты 01.10.2025, 31.10.2025; период октябрь 2025",
-          "bbox": null,
-          "label": "изображение на странице"
-        }
-      ],
-      "rule_version": "0.1.0"
-    },
-    {
-      "id": "F-010",
-      "check_id": "C26_SCREENSHOT_DATES",
-      "category": "period_mismatch",
-      "category_label": "Несоответствие периода",
-      "title": "На изображении указан период вне отчётного (стр. 4)",
-      "severity": "high",
-      "severity_label": "Высокая",
-      "confidence": 0.65,
-      "explanation": "Отчётный период документа «Содержательный отчет ноябрь.pdf» — ноябрь 2025. На изображении на стр. 4 видно: период декабрь 2025. Материалы отчёта должны подтверждать работы отчётного периода.",
-      "recommendation": "manual_review",
-      "values": {
-        "report_period": {
-          "start": "2025-11-01",
-          "end": "2025-11-30",
-          "label": "ноябрь 2025"
-        },
-        "found_dates": [
-          "10.11",
-          "15/12",
-          "12/12"
-        ],
-        "found_months": [
-          "ноябрь 2025",
-          "декабрь 2025",
-          "декабрь 2025"
-        ]
-      },
-      "evidence": [
-        {
-          "doc_id": "Содержательный отчет ноябрь",
-          "doc_name": "Содержательный отчет ноябрь.pdf",
-          "role": "content_report",
-          "page": 4,
-          "quote": "период декабрь 2025",
-          "bbox": null,
-          "label": "изображение на странице"
         }
       ],
       "rule_version": "0.1.0"
@@ -563,6 +573,38 @@
             570.9
           ],
           "label": "финансовая таблица"
+        }
+      ],
+      "rule_version": "0.1.0"
+    },
+    {
+      "id": "F-012",
+      "check_id": "C31_EXPLANATORY",
+      "category": "amount_mismatch",
+      "category_label": "Расхождение сумм",
+      "title": "Сумма в пояснительном письме не соответствует финансовой таблице",
+      "severity": "medium",
+      "severity_label": "Средняя",
+      "confidence": 0.6,
+      "explanation": "В пояснительном письме указана сумма 176 716,94 ₽, а в финансовой таблице такой суммы нет. Пояснения должны относиться к фактическим затратам отчётного периода.",
+      "recommendation": "manual_review",
+      "values": {
+        "letter_amount": "176716.94"
+      },
+      "evidence": [
+        {
+          "doc_id": "Финансовый отчет_CRM за ноябрь",
+          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+          "role": "financial_report",
+          "page": 16,
+          "quote": "Исх. № 93 в АНО \"МЭЦ\" Дата: 15.12.2025 Пояснительное письмо В Договоре № К25-174 на оказание услуг по CRM-маркетингу от 11.07.2025 заключенном между АНО \"МЭЦ\" и ООО \"Е-Промо\" указано, что цена за один",
+          "bbox": [
+            84.9,
+            99.3,
+            547.1,
+            114.2
+          ],
+          "label": "пояснительное письмо"
         }
       ],
       "rule_version": "0.1.0"
@@ -738,12 +780,60 @@
       "skipped_reason": ""
     },
     {
-      "check_id": "C26_SCREENSHOT_DATES",
-      "subject": "Даты на изображениях",
-      "status": "issues",
-      "findings": 2,
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
       "note": "",
       "skipped_reason": ""
+    },
+    {
+      "check_id": "C27_PRIMARY_PRESENT",
+      "subject": "Наличие первичных документов",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C28_PRIMARY_AMOUNT",
+      "subject": "Сверка сумм таблицы и первички",
+      "status": "issues",
+      "findings": 1,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C29_TIMESHEET_PERIOD",
+      "subject": "Табель: отчётный период",
+      "status": "issues",
+      "findings": 1,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C30_PRIMARY_REFS",
+      "subject": "Реквизиты приложенных счетов",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C31_EXPLANATORY",
+      "subject": "Пояснительное письмо",
+      "status": "issues",
+      "findings": 1,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Локальная VLM не подключена"
     }
   ]
 }

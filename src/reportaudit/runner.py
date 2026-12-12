@@ -12,9 +12,16 @@ from .audit import AuditContext, build_context
 from .checks.attachments import ALL_ATTACHMENT_CHECKS
 from .checks.core import ALL_CHECKS
 from .checks.documents import ALL_DOCUMENT_CHECKS
+from .checks.primary import ALL_PRIMARY_CHECKS
 from .checks.vision import ALL_VISION_CHECKS
 
-ALL_CHECKS = ALL_CHECKS + ALL_ATTACHMENT_CHECKS + ALL_DOCUMENT_CHECKS + ALL_VISION_CHECKS
+ALL_CHECKS = (
+    ALL_CHECKS
+    + ALL_ATTACHMENT_CHECKS
+    + ALL_DOCUMENT_CHECKS
+    + ALL_PRIMARY_CHECKS
+    + ALL_VISION_CHECKS
+)
 from .findings import SEVERITY_LABEL, CheckResult, Finding
 from .model import Package
 

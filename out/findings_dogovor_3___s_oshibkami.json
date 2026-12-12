@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / С ошибками",
-  "generated_at": "2026-12-12T14:30:09+00:00",
+  "generated_at": "2026-12-12T20:53:42+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -61,9 +61,9 @@
     "by_severity": {
       "medium": 1
     },
-    "checks_passed": 6,
-    "checks_skipped": 15,
-    "checks_total": 22,
+    "checks_passed": 7,
+    "checks_skipped": 20,
+    "checks_total": 28,
     "warnings": [
       "Акт/УПД не содержит таблицы позиций",
       "Финансовая таблица не разобрана"
@@ -266,12 +266,60 @@
       "skipped_reason": "Дата счёта не извлечена"
     },
     {
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C27_PRIMARY_PRESENT",
+      "subject": "Наличие первичных документов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+    },
+    {
+      "check_id": "C28_PRIMARY_AMOUNT",
+      "subject": "Сверка сумм таблицы и первички",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+    },
+    {
+      "check_id": "C29_TIMESHEET_PERIOD",
+      "subject": "Табель: отчётный период",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Табели не найдены"
+    },
+    {
+      "check_id": "C30_PRIMARY_REFS",
+      "subject": "Реквизиты приложенных счетов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+    },
+    {
+      "check_id": "C31_EXPLANATORY",
+      "subject": "Пояснительное письмо",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Пояснительное письмо не найдено"
+    },
+    {
       "check_id": "C26_SCREENSHOT_DATES",
       "subject": "Даты на изображениях",
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Отчётный период не определён"
+      "skipped_reason": "Локальная VLM не подключена"
     }
   ]
 }
