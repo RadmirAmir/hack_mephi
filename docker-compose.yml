@@ -1,0 +1,17 @@
+services:
+  audit:
+    build: .
+    image: reportaudit:latest
+    volumes:
+      - ./data:/app/data:ro
+      - ./out:/app/out
+    command: ["analyze", "data/raw", "--out", "out"]
+
+  evaluate:
+    build: .
+    image: reportaudit:latest
+    profiles: ["eval"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./out:/app/out
+    command: ["evaluate", "data/raw", "data/raw/Комментарии по договорам.docx", "--out", "out"]

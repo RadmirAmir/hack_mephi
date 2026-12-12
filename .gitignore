@@ -1,0 +1,14 @@
+# Служебные файлы
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Временные артефакты прогонов
+out_docker/
+
+# Исходный архив с данными (распакованная копия лежит в data/raw)
+drive-download-*.zip
