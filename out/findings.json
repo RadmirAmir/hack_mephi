@@ -1,7 +1,7 @@
 [
   {
     "package_id": "Договор 1 / Принятый",
-    "generated_at": "2026-12-12T21:03:52+00:00",
+    "generated_at": "2026-12-12T23:55:18+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -73,8 +73,8 @@
     "summary": {
       "findings": 0,
       "by_severity": {},
-      "checks_passed": 26,
-      "checks_skipped": 5,
+      "checks_passed": 25,
+      "checks_skipped": 6,
       "checks_total": 31,
       "warnings": []
     },
@@ -275,10 +275,10 @@
       {
         "check_id": "C28_PRIMARY_AMOUNT",
         "subject": "Сверка сумм таблицы и первички",
-        "status": "ok",
+        "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": ""
+        "skipped_reason": "Не удалось связать строки таблицы с документами"
       },
       {
         "check_id": "C29_TIMESHEET_PERIOD",
@@ -332,7 +332,7 @@
   },
   {
     "package_id": "Договор 1 / С ошибками",
-    "generated_at": "2026-12-12T21:03:52+00:00",
+    "generated_at": "2026-12-12T23:55:19+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -402,13 +402,13 @@
       "invoice_amount": "612816.94"
     },
     "summary": {
-      "findings": 15,
+      "findings": 14,
       "by_severity": {
-        "high": 12,
+        "high": 11,
         "medium": 3
       },
       "checks_passed": 15,
-      "checks_skipped": 4,
+      "checks_skipped": 5,
       "checks_total": 31,
       "warnings": []
     },
@@ -689,54 +689,6 @@
       },
       {
         "id": "F-007",
-        "check_id": "C28_PRIMARY_AMOUNT",
-        "category": "amount_mismatch",
-        "category_label": "Расхождение сумм",
-        "title": "Сумма в строке 1 не совпадает с приложенным документом (акт сдачи-приёмки № 10937)",
-        "severity": "high",
-        "severity_label": "Высокая",
-        "confidence": 0.8,
-        "explanation": "В строке 1 фактических затрат указано 175 000,00 ₽, а в приложенном документе «акт сдачи-приёмки № 10937 от 30.11.2025» — 180 000,00 ₽. Разница 5 000,00 ₽.",
-        "recommendation": "manual_review",
-        "values": {
-          "row": "1",
-          "table_amount": "175000.00",
-          "document_amount": "180000.00"
-        },
-        "evidence": [
-          {
-            "doc_id": "Финансовый отчет_CRM за ноябрь",
-            "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
-            "role": "financial_report",
-            "page": 2,
-            "quote": "1 | Ежемесячная оплата сервиса рассылок | месяц | 1 | 250000,00 | Счет-оферта № БПСС-004377 от 03.07.25, с\\ф № 10983 от 30.11.25, Акт № 10937 от 30.11.25, счет №11095 от 30.11.25, п\\п , 2309 от 21.11.25 | 175000,00 | 5 | MindBox",
-            "bbox": [
-              62.4,
-              155.4,
-              756.4,
-              236.8
-            ],
-            "label": "строка 1"
-          },
-          {
-            "doc_id": "Финансовый отчет_CRM за ноябрь",
-            "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
-            "role": "financial_report",
-            "page": 10,
-            "quote": "Акт сдачи-приемки № 10937 от 30.11.2025 Исправление № - от - ООО \"Майндбокс\" выполнил, ООО \"Е-ПРОМО\" принял следующие работы (услуги) Основания передачи (сдачи) Договор №Счет-оферта № БПСС-004377 от 0",
-            "bbox": [
-              173.9,
-              30.7,
-              421.1,
-              42.7
-            ],
-            "label": "акт сдачи-приёмки № 10937"
-          }
-        ],
-        "rule_version": "0.1.0"
-      },
-      {
-        "id": "F-008",
         "check_id": "C29_TIMESHEET_PERIOD",
         "category": "period_mismatch",
         "category_label": "Несоответствие периода",
@@ -777,7 +729,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-009",
+        "id": "F-008",
         "check_id": "C18_ATTACHED_PERIOD",
         "category": "period_mismatch",
         "category_label": "Несоответствие периода",
@@ -813,7 +765,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-010",
+        "id": "F-009",
         "check_id": "C18_ATTACHED_PERIOD",
         "category": "period_mismatch",
         "category_label": "Несоответствие периода",
@@ -849,7 +801,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-011",
+        "id": "F-010",
         "check_id": "C26_SCREENSHOT_DATES",
         "category": "period_mismatch",
         "category_label": "Несоответствие периода",
@@ -887,7 +839,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-012",
+        "id": "F-011",
         "check_id": "C26_SCREENSHOT_DATES",
         "category": "period_mismatch",
         "category_label": "Несоответствие периода",
@@ -928,7 +880,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-013",
+        "id": "F-012",
         "check_id": "C12_FIN_POSITIONS",
         "category": "structure",
         "category_label": "Структура документа",
@@ -989,7 +941,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-014",
+        "id": "F-013",
         "check_id": "C33_NOTE_DATE",
         "category": "id_mismatch",
         "category_label": "Расхождение реквизитов",
@@ -1030,7 +982,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-015",
+        "id": "F-014",
         "check_id": "C31_EXPLANATORY",
         "category": "amount_mismatch",
         "category_label": "Расхождение сумм",
@@ -1258,10 +1210,10 @@
       {
         "check_id": "C28_PRIMARY_AMOUNT",
         "subject": "Сверка сумм таблицы и первички",
-        "status": "issues",
-        "findings": 1,
+        "status": "skipped",
+        "findings": 0,
         "note": "",
-        "skipped_reason": ""
+        "skipped_reason": "Не удалось связать строки таблицы с документами"
       },
       {
         "check_id": "C29_TIMESHEET_PERIOD",
@@ -1315,7 +1267,7 @@
   },
   {
     "package_id": "Договор 2 / Принятый",
-    "generated_at": "2026-12-12T21:03:54+00:00",
+    "generated_at": "2026-12-12T23:55:20+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1648,7 +1600,7 @@
   },
   {
     "package_id": "Договор 2 / С ошибками",
-    "generated_at": "2026-12-12T21:03:54+00:00",
+    "generated_at": "2026-12-12T23:55:20+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2147,7 +2099,7 @@
   },
   {
     "package_id": "Договор 3 / Принятый",
-    "generated_at": "2026-12-12T21:03:55+00:00",
+    "generated_at": "2026-12-12T23:55:21+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2467,7 +2419,7 @@
   },
   {
     "package_id": "Договор 3 / С ошибками",
-    "generated_at": "2026-12-12T21:03:55+00:00",
+    "generated_at": "2026-12-12T23:55:21+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
