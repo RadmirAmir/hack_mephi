@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / Принятый",
-  "generated_at": "2026-12-12T10:43:02+00:00",
+  "generated_at": "2026-12-12T14:30:05+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 18,
+    "checks_passed": 19,
     "checks_skipped": 3,
-    "checks_total": 21,
+    "checks_total": 22,
     "warnings": []
   },
   "findings": [],
@@ -246,6 +246,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Дата счёта не извлечена"
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     }
   ]
 }

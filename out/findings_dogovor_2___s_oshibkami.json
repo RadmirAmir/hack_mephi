@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 2 / С ошибками",
-  "generated_at": "2026-12-12T10:43:04+00:00",
+  "generated_at": "2026-12-12T14:30:08+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -66,8 +66,8 @@
       "medium": 3
     },
     "checks_passed": 8,
-    "checks_skipped": 11,
-    "checks_total": 21,
+    "checks_skipped": 12,
+    "checks_total": 22,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -328,6 +328,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Дата счёта не извлечена"
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Страницы с изображениями не обработаны"
     }
   ]
 }

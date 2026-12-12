@@ -126,15 +126,19 @@ def match_gold(report_payload: dict, gold: GoldSet, contract: str, threshold: fl
     return result
 
 
-def run_evaluation(root: str, gold_path: str, out_dir: str = "out") -> dict:
-    """Полный прогон: аудит всех комплектов + сопоставление с эталоном."""
+def run_evaluation(root: str, gold_path: str, out_dir: str = "out", vision=None) -> dict:
+    """Полный прогон: аудит всех комплектов + сопоставление с эталоном.
+
+    `vision` — необязательная сессия локальной VLM: с ней включаются
+    проверки изображений, и метрики считаются для полного конвейера.
+    """
     gold = load_gold(gold_path)
     packages, reference = discover(root)
     payloads: list[dict] = []
     evaluations: list[PackageEval] = []
 
     for package in packages:
-        report = run_audit(package)
+        report = run_audit(package, vision=vision)
         payload = report.to_dict()
         payloads.append(payload)
         contract = package.meta.get("contract_dir", "")

@@ -91,6 +91,23 @@ def _print_report(report: AuditReport) -> None:
     print(f"ИТОГО: {len(report.findings)} замечаний ({report.severity_summary()})")
 
 
+def _vision_session(args: argparse.Namespace):
+    """Сессия локальной VLM, если она запрошена и доступна."""
+    if not getattr(args, "vlm", False):
+        return None
+    from .checks.vision import VisionSession
+    from .llm.vlm import LocalVLM
+
+    model = getattr(args, "vlm_model", None)
+    vlm = LocalVLM(model_dir=model) if model else LocalVLM()
+    if not vlm.available:
+        print(f"VLM недоступна: веса не найдены ({vlm.model_dir}); проверки изображений будут пропущены")
+        return None
+    session = VisionSession(vlm, max_pages=getattr(args, "vlm_pages", 40))
+    print(f"VLM: {vlm.model_dir}, страниц за прогон: {session.max_pages}")
+    return session
+
+
 def cmd_analyze(args: argparse.Namespace) -> int:
     packages = _pick_packages(args.path, args.package)
     if not packages:
@@ -99,8 +116,9 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     os.makedirs(args.out, exist_ok=True)
     all_results = []
     renderer = FragmentRenderer()
+    vision = _vision_session(args)
     for package in packages:
-        report = run_audit(package)
+        report = run_audit(package, vision=vision)
         _print_report(report)
         payload = report.to_dict()
         all_results.append(payload)
@@ -126,7 +144,8 @@ def cmd_analyze(args: argparse.Namespace) -> int:
 
 def cmd_find(args: argparse.Namespace) -> int:
     package = _single_package(args.path)
-    report = run_audit(package)
+    vision = _vision_session(args)
+    report = run_audit(package, vision=vision)
     _print_report(report)
     if args.json:
         print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
@@ -136,7 +155,13 @@ def cmd_find(args: argparse.Namespace) -> int:
 def cmd_evaluate(args: argparse.Namespace) -> int:
     from .eval.runner import print_metrics, run_evaluation
 
-    metrics = run_evaluation(args.path, args.gold, args.out)
+    vision = _vision_session(args)
+    metrics = run_evaluation(args.path, args.gold, args.out, vision=vision)
+    if vision is not None:
+        vision.save()
+        print(f"VLM обработала страниц: {vision.processed}")
+        if vision.skipped_budget:
+            print("Лимит страниц исчерпан: часть проверок изображений пропущена")
     print_metrics(metrics)
     return 0
 
@@ -175,6 +200,16 @@ def render_combined(results: list[dict], renderer=None) -> str:
     return render_html_from_dicts(results, renderer)
 
 
+def _add_vision_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--vlm",
+        action="store_true",
+        help="читать скриншоты и сканы локальной VLM (проверка дат на изображениях)",
+    )
+    parser.add_argument("--vlm-model", default=None, help="каталог с весами VLM")
+    parser.add_argument("--vlm-pages", type=int, default=40, help="сколько страниц обработать за прогон")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="reportaudit",
@@ -187,17 +222,20 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--out", default="out", help="каталог для результатов")
     analyze.add_argument("--package", default=None, help="фильтр по имени комплекта")
     analyze.add_argument("--no-html", dest="html", action="store_false", help="не формировать HTML")
+    _add_vision_args(analyze)
     analyze.set_defaults(func=cmd_analyze)
 
     find = subparsers.add_parser("find", help="проверить один комплект или файл")
     find.add_argument("path")
     find.add_argument("--json", action="store_true", help="напечатать JSON")
+    _add_vision_args(find)
     find.set_defaults(func=cmd_find)
 
     evaluate = subparsers.add_parser("evaluate", help="оценить качество на эталонной разметке")
     evaluate.add_argument("path", help="корень с комплектами")
     evaluate.add_argument("gold", help="docx с эталонной разметкой")
     evaluate.add_argument("--out", default="out", help="каталог для результатов")
+    _add_vision_args(evaluate)
     evaluate.set_defaults(func=cmd_evaluate)
 
     listing = subparsers.add_parser("list", help="показать найденные комплекты")

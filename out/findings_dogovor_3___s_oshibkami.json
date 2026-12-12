@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / С ошибками",
-  "generated_at": "2026-12-12T10:43:05+00:00",
+  "generated_at": "2026-12-12T14:30:09+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -62,8 +62,8 @@
       "medium": 1
     },
     "checks_passed": 6,
-    "checks_skipped": 14,
-    "checks_total": 21,
+    "checks_skipped": 15,
+    "checks_total": 22,
     "warnings": [
       "Акт/УПД не содержит таблицы позиций",
       "Финансовая таблица не разобрана"
@@ -264,6 +264,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Дата счёта не извлечена"
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Отчётный период не определён"
     }
   ]
 }

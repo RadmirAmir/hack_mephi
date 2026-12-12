@@ -37,12 +37,13 @@ class AuditContext:
     contract_number: str = ""
     contract_price: object | None = None
     period: Period | None = None
+    vision: object | None = None
     warnings: list[str] = field(default_factory=list)
 
 
-def build_context(package: Package) -> AuditContext:
+def build_context(package: Package, vision: object | None = None) -> AuditContext:
     """Извлечь всё, что нужно для проверок, из документов комплекта."""
-    ctx = AuditContext(package=package)
+    ctx = AuditContext(package=package, vision=vision)
 
     ctx.contract = package.first("contract")
     if ctx.contract is not None:

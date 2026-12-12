@@ -1,4 +1,5 @@
 services:
+  # Основной сценарий: без VLM. Работает на любом ноутбуке, быстро.
   audit:
     build: .
     image: reportaudit:latest
@@ -6,6 +7,22 @@ services:
       - ./data:/app/data:ro
       - ./out:/app/out
     command: ["analyze", "data/raw", "--out", "out"]
+
+  # Тот же аудит плюс проверка изображений локальной VLM.
+  # Требует скачанные веса в ./models (например, Qwen2.5-VL-3B).
+  audit-vlm:
+    build:
+      context: .
+      dockerfile: Dockerfile.vlm
+    image: reportaudit:vlm
+    profiles: ["vlm"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./out:/app/out
+      - ./.models:/app/models:ro
+    environment:
+      REPORTAUDIT_VLM_MODEL: /app/models/Qwen2.5-VL-3B
+    command: ["analyze", "data/raw", "--out", "out", "--vlm", "--vlm-pages", "40"]
 
   evaluate:
     build: .

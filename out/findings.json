@@ -1,7 +1,7 @@
 [
   {
     "package_id": "Договор 1 / Принятый",
-    "generated_at": "2026-12-12T10:43:13+00:00",
+    "generated_at": "2026-12-12T14:30:05+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -73,9 +73,9 @@
     "summary": {
       "findings": 0,
       "by_severity": {},
-      "checks_passed": 18,
+      "checks_passed": 19,
       "checks_skipped": 3,
-      "checks_total": 21,
+      "checks_total": 22,
       "warnings": []
     },
     "findings": [],
@@ -247,12 +247,20 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Дата счёта не извлечена"
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
       }
     ]
   },
   {
     "package_id": "Договор 1 / С ошибками",
-    "generated_at": "2026-12-12T10:43:13+00:00",
+    "generated_at": "2026-12-12T14:30:06+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -322,14 +330,14 @@
       "invoice_amount": "612816.94"
     },
     "summary": {
-      "findings": 9,
+      "findings": 11,
       "by_severity": {
-        "high": 8,
+        "high": 10,
         "medium": 1
       },
       "checks_passed": 12,
       "checks_skipped": 2,
-      "checks_total": 21,
+      "checks_total": 22,
       "warnings": []
     },
     "findings": [
@@ -681,6 +689,85 @@
       },
       {
         "id": "F-009",
+        "check_id": "C26_SCREENSHOT_DATES",
+        "category": "period_mismatch",
+        "category_label": "Несоответствие периода",
+        "title": "На изображении указан период вне отчётного (стр. 3)",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.65,
+        "explanation": "Отчётный период документа «Содержательный отчет ноябрь.pdf» — ноябрь 2025. На изображении на стр. 3 видно: даты 01.10.2025, 31.10.2025; период октябрь 2025. Материалы отчёта должны подтверждать работы отчётного периода.",
+        "recommendation": "manual_review",
+        "values": {
+          "report_period": {
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "ноябрь 2025"
+          },
+          "found_dates": [
+            "01.10.2025",
+            "31.10.2025"
+          ],
+          "found_months": [
+            "октябрь 2025"
+          ]
+        },
+        "evidence": [
+          {
+            "doc_id": "Содержательный отчет ноябрь",
+            "doc_name": "Содержательный отчет ноябрь.pdf",
+            "role": "content_report",
+            "page": 3,
+            "quote": "даты 01.10.2025, 31.10.2025; период октябрь 2025",
+            "bbox": null,
+            "label": "изображение на странице"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-010",
+        "check_id": "C26_SCREENSHOT_DATES",
+        "category": "period_mismatch",
+        "category_label": "Несоответствие периода",
+        "title": "На изображении указан период вне отчётного (стр. 4)",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.65,
+        "explanation": "Отчётный период документа «Содержательный отчет ноябрь.pdf» — ноябрь 2025. На изображении на стр. 4 видно: период декабрь 2025. Материалы отчёта должны подтверждать работы отчётного периода.",
+        "recommendation": "manual_review",
+        "values": {
+          "report_period": {
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "ноябрь 2025"
+          },
+          "found_dates": [
+            "10.11",
+            "15/12",
+            "12/12"
+          ],
+          "found_months": [
+            "ноябрь 2025",
+            "декабрь 2025",
+            "декабрь 2025"
+          ]
+        },
+        "evidence": [
+          {
+            "doc_id": "Содержательный отчет ноябрь",
+            "doc_name": "Содержательный отчет ноябрь.pdf",
+            "role": "content_report",
+            "page": 4,
+            "quote": "период декабрь 2025",
+            "bbox": null,
+            "label": "изображение на странице"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-011",
         "check_id": "C12_FIN_POSITIONS",
         "category": "structure",
         "category_label": "Структура документа",
@@ -909,12 +996,20 @@
         "findings": 0,
         "note": "",
         "skipped_reason": ""
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "issues",
+        "findings": 2,
+        "note": "",
+        "skipped_reason": ""
       }
     ]
   },
   {
     "package_id": "Договор 2 / Принятый",
-    "generated_at": "2026-12-12T10:43:14+00:00",
+    "generated_at": "2026-12-12T14:30:08+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -987,8 +1082,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 12,
-      "checks_skipped": 9,
-      "checks_total": 21,
+      "checks_skipped": 10,
+      "checks_total": 22,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -1162,12 +1257,20 @@
         "findings": 0,
         "note": "",
         "skipped_reason": ""
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Страницы с изображениями не обработаны"
       }
     ]
   },
   {
     "package_id": "Договор 2 / С ошибками",
-    "generated_at": "2026-12-12T10:43:14+00:00",
+    "generated_at": "2026-12-12T14:30:08+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1233,8 +1336,8 @@
         "medium": 3
       },
       "checks_passed": 8,
-      "checks_skipped": 11,
-      "checks_total": 21,
+      "checks_skipped": 12,
+      "checks_total": 22,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -1495,12 +1598,20 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Дата счёта не извлечена"
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Страницы с изображениями не обработаны"
       }
     ]
   },
   {
     "package_id": "Договор 3 / Принятый",
-    "generated_at": "2026-12-12T10:43:14+00:00",
+    "generated_at": "2026-12-12T14:30:09+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1560,8 +1671,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 9,
-      "checks_skipped": 12,
-      "checks_total": 21,
+      "checks_skipped": 13,
+      "checks_total": 22,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -1735,12 +1846,20 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Дата счёта не извлечена"
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Отчётный период не определён"
       }
     ]
   },
   {
     "package_id": "Договор 3 / С ошибками",
-    "generated_at": "2026-12-12T10:43:14+00:00",
+    "generated_at": "2026-12-12T14:30:09+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1802,8 +1921,8 @@
         "medium": 1
       },
       "checks_passed": 6,
-      "checks_skipped": 14,
-      "checks_total": 21,
+      "checks_skipped": 15,
+      "checks_total": 22,
       "warnings": [
         "Акт/УПД не содержит таблицы позиций",
         "Финансовая таблица не разобрана"
@@ -2004,6 +2123,14 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Дата счёта не извлечена"
+      },
+      {
+        "check_id": "C26_SCREENSHOT_DATES",
+        "subject": "Даты на изображениях",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Отчётный период не определён"
       }
     ]
   }
