@@ -1,7 +1,7 @@
 [
   {
     "package_id": "Договор 1 / Принятый",
-    "generated_at": "2026-12-13T10:39:56+00:00",
+    "generated_at": "2026-12-13T10:42:34+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -74,8 +74,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 27,
-      "checks_skipped": 5,
-      "checks_total": 32,
+      "checks_skipped": 6,
+      "checks_total": 33,
       "warnings": []
     },
     "findings": [],
@@ -183,6 +183,14 @@
         "findings": 0,
         "note": "",
         "skipped_reason": ""
+      },
+      {
+        "check_id": "C40_ACT_NAMES",
+        "subject": "Состав услуг в акте и калькуляции",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Таблица акта разобрана — работают построчные сверки"
       },
       {
         "check_id": "C18_ATTACHED_PERIOD",
@@ -340,7 +348,7 @@
   },
   {
     "package_id": "Договор 1 / С ошибками",
-    "generated_at": "2026-12-13T10:39:57+00:00",
+    "generated_at": "2026-12-13T10:42:35+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -416,8 +424,8 @@
         "medium": 3
       },
       "checks_passed": 16,
-      "checks_skipped": 4,
-      "checks_total": 32,
+      "checks_skipped": 5,
+      "checks_total": 33,
       "warnings": []
     },
     "findings": [
@@ -1161,6 +1169,14 @@
         "skipped_reason": ""
       },
       {
+        "check_id": "C40_ACT_NAMES",
+        "subject": "Состав услуг в акте и калькуляции",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Таблица акта разобрана — работают построчные сверки"
+      },
+      {
         "check_id": "C18_ATTACHED_PERIOD",
         "subject": "Вложения: период первичных документов",
         "status": "issues",
@@ -1316,7 +1332,7 @@
   },
   {
     "package_id": "Договор 2 / Принятый",
-    "generated_at": "2026-12-13T10:40:00+00:00",
+    "generated_at": "2026-12-13T10:42:41+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1389,8 +1405,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 15,
-      "checks_skipped": 17,
-      "checks_total": 32,
+      "checks_skipped": 18,
+      "checks_total": 33,
       "warnings": []
     },
     "findings": [],
@@ -1498,6 +1514,14 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Не удалось сопоставить позиции акта и калькуляции"
+      },
+      {
+        "check_id": "C40_ACT_NAMES",
+        "subject": "Состав услуг в акте и калькуляции",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "В калькуляции мало позиций для сравнения"
       },
       {
         "check_id": "C18_ATTACHED_PERIOD",
@@ -1655,7 +1679,7 @@
   },
   {
     "package_id": "Договор 2 / С ошибками",
-    "generated_at": "2026-12-13T10:40:00+00:00",
+    "generated_at": "2026-12-13T10:42:41+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1722,8 +1746,8 @@
         "medium": 4
       },
       "checks_passed": 9,
-      "checks_skipped": 19,
-      "checks_total": 32,
+      "checks_skipped": 20,
+      "checks_total": 33,
       "warnings": []
     },
     "findings": [
@@ -2005,6 +2029,14 @@
         "skipped_reason": "Не удалось сопоставить позиции акта и калькуляции"
       },
       {
+        "check_id": "C40_ACT_NAMES",
+        "subject": "Состав услуг в акте и калькуляции",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "В калькуляции мало позиций для сравнения"
+      },
+      {
         "check_id": "C18_ATTACHED_PERIOD",
         "subject": "Вложения: период первичных документов",
         "status": "skipped",
@@ -2160,7 +2192,7 @@
   },
   {
     "package_id": "Договор 3 / Принятый",
-    "generated_at": "2026-12-13T10:40:01+00:00",
+    "generated_at": "2026-12-13T10:42:44+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2220,8 +2252,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 11,
-      "checks_skipped": 21,
-      "checks_total": 32,
+      "checks_skipped": 22,
+      "checks_total": 33,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -2331,6 +2363,14 @@
         "findings": 0,
         "note": "",
         "skipped_reason": ""
+      },
+      {
+        "check_id": "C40_ACT_NAMES",
+        "subject": "Состав услуг в акте и калькуляции",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Таблица акта разобрана — работают построчные сверки"
       },
       {
         "check_id": "C18_ATTACHED_PERIOD",
@@ -2488,7 +2528,7 @@
   },
   {
     "package_id": "Договор 3 / С ошибками",
-    "generated_at": "2026-12-13T10:40:01+00:00",
+    "generated_at": "2026-12-13T10:42:44+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2545,13 +2585,14 @@
       "invoice_amount": null
     },
     "summary": {
-      "findings": 1,
+      "findings": 2,
       "by_severity": {
+        "high": 1,
         "medium": 1
       },
       "checks_passed": 8,
       "checks_skipped": 23,
-      "checks_total": 32,
+      "checks_total": 33,
       "warnings": [
         "Акт/УПД не содержит таблицы позиций",
         "Финансовая таблица не разобрана"
@@ -2560,6 +2601,39 @@
     "findings": [
       {
         "id": "F-001",
+        "check_id": "C40_ACT_NAMES",
+        "category": "content",
+        "category_label": "Содержательное расхождение",
+        "title": "Состав услуг в акте/УПД не соответствует калькуляции",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.65,
+        "explanation": "В калькуляции 5 позиций, а в документе «УПД.pdf» ни одна из них не воспроизводится: наименования услуг, единицы измерения и количество не совпадают с калькуляцией (Приложение № 2 к договору).",
+        "recommendation": "manual_review",
+        "values": {
+          "calc_positions": 5,
+          "matched": 0
+        },
+        "evidence": [
+          {
+            "doc_id": "УПД",
+            "doc_name": "УПД.pdf",
+            "role": "upd",
+            "page": 1,
+            "quote": "имущественных прав (документ об оказании услуг) № 70 от 20.05.2026",
+            "bbox": [
+              321.7,
+              293.6,
+              597.0,
+              303.7
+            ],
+            "label": "документ о приёмке"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-002",
         "check_id": "C22_CURRENCY_RATE",
         "category": "unconfirmed",
         "category_label": "Неподтверждённые расходы",
@@ -2688,6 +2762,14 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Нужны акт и калькуляция"
+      },
+      {
+        "check_id": "C40_ACT_NAMES",
+        "subject": "Состав услуг в акте и калькуляции",
+        "status": "issues",
+        "findings": 1,
+        "note": "",
+        "skipped_reason": ""
       },
       {
         "check_id": "C18_ATTACHED_PERIOD",

@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / Принятый",
-  "generated_at": "2026-12-13T10:40:01+00:00",
+  "generated_at": "2026-12-13T10:42:44+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -60,8 +60,8 @@
     "findings": 0,
     "by_severity": {},
     "checks_passed": 11,
-    "checks_skipped": 21,
-    "checks_total": 32,
+    "checks_skipped": 22,
+    "checks_total": 33,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -171,6 +171,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": ""
+    },
+    {
+      "check_id": "C40_ACT_NAMES",
+      "subject": "Состав услуг в акте и калькуляции",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Таблица акта разобрана — работают построчные сверки"
     },
     {
       "check_id": "C18_ATTACHED_PERIOD",

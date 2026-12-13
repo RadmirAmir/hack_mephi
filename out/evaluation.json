@@ -1,11 +1,11 @@
 {
   "gold_items": 35,
   "evaluated_gold_items": 35,
-  "recall": 0.571,
-  "recall_found": 20,
-  "findings_total_errors": 21,
+  "recall": 0.6,
+  "recall_found": 21,
+  "findings_total_errors": 22,
   "findings_total_accepted": 0,
-  "precision_proxy": 0.952,
+  "precision_proxy": 0.955,
   "packages": [
     {
       "package": "Договор 1 / Принятый",
@@ -114,13 +114,12 @@
     {
       "package": "Договор 3 / С ошибками",
       "variant": "errors",
-      "findings": 1,
+      "findings": 2,
       "gold": 4,
-      "found": 1,
-      "recall": 0.25,
+      "found": 2,
+      "recall": 0.5,
       "unmatched_findings": [],
       "missed": [
-        "Договор 3 / upd / без стр.: наименование услуг, единицы измерения, количество и суммы \nне соответс",
         "Договор 3 / content_report / с.16: с. 16, рисунок 29, второе фото – неверно указана дата оказания услуги ",
         "Договор 3 / financial_report / с.3: в нарушение п. 5.3.2 Регламента подготовки отчетной документации (Прил"
       ]
@@ -592,9 +591,9 @@
     {
       "package": "Договор 3 / С ошибками",
       "gold": "Договор 3 / upd / без стр.: наименование услуг, единицы измерения, количество и суммы \nне соответс",
-      "matched": false,
-      "finding": "",
-      "score": 0.0
+      "matched": true,
+      "finding": "F-001",
+      "score": 0.333
     },
     {
       "package": "Договор 3 / С ошибками",
@@ -614,7 +613,7 @@
       "package": "Договор 3 / С ошибками",
       "gold": "Договор 3 / financial_report / с.13: отсутствует курс валют, по которому произведен пересчет \nв рубли",
       "matched": true,
-      "finding": "F-001",
+      "finding": "F-002",
       "score": 0.182
     }
   ]

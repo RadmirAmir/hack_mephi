@@ -870,6 +870,61 @@ def check_act_vs_calc(ctx: AuditContext) -> CheckResult:
     return result
 
 
+def check_act_names_vs_calc(ctx: AuditContext) -> CheckResult:
+    """Состав услуг в акте/УПД соответствует калькуляции.
+
+    Применяется только к документам, таблица которых не разобралась: там
+    состав приходится восстанавливать по тексту. Если таблица разобрана,
+    работают построчные сверки, и счёт позиций может законно отличаться
+    (акт за месяц против калькуляции на весь срок).
+    """
+    result = CheckResult(check_id="C40_ACT_NAMES", subject="Состав услуг в акте и калькуляции")
+    if ctx.calc is None or ctx.act_doc is None:
+        result.skipped_reason = "Нужны калькуляция и акт/УПД"
+        return result
+    if ctx.act is not None and len(ctx.act.items) >= 2:
+        result.skipped_reason = "Таблица акта разобрана — работают построчные сверки"
+        return result
+
+    calc_names = [item.name for item in ctx.calc.items if item.name and len(item.name) > 8]
+    if len(calc_names) < 3:
+        result.skipped_reason = "В калькуляции мало позиций для сравнения"
+        return result
+
+    act_text = normalize(ctx.act_doc.text)
+    matched = sum(1 for name in calc_names if _name_overlap(name, act_text) > 0.0 and _text_contains(act_text, name))
+    if matched >= 2:
+        result.ok = True
+        return result
+
+    result.findings.append(
+        Finding(
+            check_id=result.check_id,
+            category="content",
+            title="Состав услуг в акте/УПД не соответствует калькуляции",
+            explanation=(
+                f"В калькуляции {len(calc_names)} позиций, а в документе «{ctx.act_doc.name}» "
+                f"ни одна из них не воспроизводится: наименования услуг, единицы измерения "
+                f"и количество не совпадают с калькуляцией (Приложение № 2 к договору)."
+            ),
+            severity="high",
+            confidence=0.65,
+            evidence=[_ev(ctx.act_doc, _first_anchor(ctx.act_doc, "услуг"), "документ о приёмке")],
+            values={"calc_positions": len(calc_names), "matched": matched},
+        )
+    )
+    result.ok = False
+    return result
+
+
+def _text_contains(haystack: str, phrase: str) -> bool:
+    """Встречаются ли в тексте все значимые слова наименования."""
+    tokens = [t for t in content_tokens(phrase) if len(t) > 3]
+    if not tokens:
+        return False
+    return all(token in haystack for token in tokens)
+
+
 ALL_CHECKS = (
     check_calc_row_arithmetic,
     check_calc_total,
@@ -884,4 +939,5 @@ ALL_CHECKS = (
     check_act_vs_fin,
     check_invoice_vs_act,
     check_act_vs_calc,
+    check_act_names_vs_calc,
 )
