@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / С ошибками",
-  "generated_at": "2026-12-13T10:42:35+00:00",
+  "generated_at": "2026-12-13T10:49:03+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -75,9 +75,9 @@
       "high": 12,
       "medium": 3
     },
-    "checks_passed": 16,
+    "checks_passed": 17,
     "checks_skipped": 5,
-    "checks_total": 33,
+    "checks_total": 34,
     "warnings": []
   },
   "findings": [
@@ -907,6 +907,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Структура ТЗ или оглавления не распознана"
+    },
+    {
+      "check_id": "C42_SERVICE_NAME",
+      "subject": "Наименование услуги в акте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     },
     {
       "check_id": "C27_PRIMARY_PRESENT",

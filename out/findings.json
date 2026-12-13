@@ -1,7 +1,7 @@
 [
   {
     "package_id": "Договор 1 / Принятый",
-    "generated_at": "2026-12-13T10:42:34+00:00",
+    "generated_at": "2026-12-13T10:49:02+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -73,9 +73,9 @@
     "summary": {
       "findings": 0,
       "by_severity": {},
-      "checks_passed": 27,
+      "checks_passed": 28,
       "checks_skipped": 6,
-      "checks_total": 33,
+      "checks_total": 34,
       "warnings": []
     },
     "findings": [],
@@ -273,6 +273,14 @@
         "skipped_reason": ""
       },
       {
+        "check_id": "C42_SERVICE_NAME",
+        "subject": "Наименование услуги в акте",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
+      },
+      {
         "check_id": "C27_PRIMARY_PRESENT",
         "subject": "Наличие первичных документов",
         "status": "ok",
@@ -348,7 +356,7 @@
   },
   {
     "package_id": "Договор 1 / С ошибками",
-    "generated_at": "2026-12-13T10:42:35+00:00",
+    "generated_at": "2026-12-13T10:49:03+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -423,9 +431,9 @@
         "high": 12,
         "medium": 3
       },
-      "checks_passed": 16,
+      "checks_passed": 17,
       "checks_skipped": 5,
-      "checks_total": 33,
+      "checks_total": 34,
       "warnings": []
     },
     "findings": [
@@ -1257,6 +1265,14 @@
         "skipped_reason": "Структура ТЗ или оглавления не распознана"
       },
       {
+        "check_id": "C42_SERVICE_NAME",
+        "subject": "Наименование услуги в акте",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
+      },
+      {
         "check_id": "C27_PRIMARY_PRESENT",
         "subject": "Наличие первичных документов",
         "status": "ok",
@@ -1332,7 +1348,7 @@
   },
   {
     "package_id": "Договор 2 / Принятый",
-    "generated_at": "2026-12-13T10:42:41+00:00",
+    "generated_at": "2026-12-13T10:49:05+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1404,9 +1420,9 @@
     "summary": {
       "findings": 0,
       "by_severity": {},
-      "checks_passed": 15,
+      "checks_passed": 16,
       "checks_skipped": 18,
-      "checks_total": 33,
+      "checks_total": 34,
       "warnings": []
     },
     "findings": [],
@@ -1604,6 +1620,14 @@
         "skipped_reason": ""
       },
       {
+        "check_id": "C42_SERVICE_NAME",
+        "subject": "Наименование услуги в акте",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
+      },
+      {
         "check_id": "C27_PRIMARY_PRESENT",
         "subject": "Наличие первичных документов",
         "status": "skipped",
@@ -1679,7 +1703,7 @@
   },
   {
     "package_id": "Договор 2 / С ошибками",
-    "generated_at": "2026-12-13T10:42:41+00:00",
+    "generated_at": "2026-12-13T10:49:06+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1740,14 +1764,14 @@
       "invoice_amount": null
     },
     "summary": {
-      "findings": 5,
+      "findings": 6,
       "by_severity": {
         "high": 1,
-        "medium": 4
+        "medium": 5
       },
       "checks_passed": 9,
       "checks_skipped": 20,
-      "checks_total": 33,
+      "checks_total": 34,
       "warnings": []
     },
     "findings": [
@@ -1865,6 +1889,39 @@
       },
       {
         "id": "F-004",
+        "check_id": "C42_SERVICE_NAME",
+        "category": "id_mismatch",
+        "category_label": "Расхождение реквизитов",
+        "title": "Наименование услуги в акте не совпадает с предметом договора",
+        "severity": "medium",
+        "severity_label": "Средняя",
+        "confidence": 0.7,
+        "explanation": "В договоре предмет определён как «оказание услуг по сервисному», а в акте — «оказание услуги по сервисному» («услуг» вместо «услуги»). Наименование услуги в акте должно дословно соответствовать предмету договора.",
+        "recommendation": "manual_review",
+        "values": {
+          "contract": "услуг по сервисному",
+          "act": "услуги по сервисному"
+        },
+        "evidence": [
+          {
+            "doc_id": "АКТ_март25",
+            "doc_name": "АКТ_март25.pdf",
+            "role": "act",
+            "page": 1,
+            "quote": "оказание",
+            "bbox": [
+              66.5,
+              389.2,
+              230.6,
+              402.5
+            ],
+            "label": "наименование услуги"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-005",
         "check_id": "C23_REPORT_TITLE",
         "category": "structure",
         "category_label": "Структура документа",
@@ -1894,7 +1951,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-005",
+        "id": "F-006",
         "check_id": "C23_REPORT_TITLE",
         "category": "structure",
         "category_label": "Структура документа",
@@ -2117,6 +2174,14 @@
         "skipped_reason": ""
       },
       {
+        "check_id": "C42_SERVICE_NAME",
+        "subject": "Наименование услуги в акте",
+        "status": "issues",
+        "findings": 1,
+        "note": "",
+        "skipped_reason": ""
+      },
+      {
         "check_id": "C27_PRIMARY_PRESENT",
         "subject": "Наличие первичных документов",
         "status": "skipped",
@@ -2192,7 +2257,7 @@
   },
   {
     "package_id": "Договор 3 / Принятый",
-    "generated_at": "2026-12-13T10:42:44+00:00",
+    "generated_at": "2026-12-13T10:49:07+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2252,8 +2317,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 11,
-      "checks_skipped": 22,
-      "checks_total": 33,
+      "checks_skipped": 23,
+      "checks_total": 34,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -2453,6 +2518,14 @@
         "skipped_reason": ""
       },
       {
+        "check_id": "C42_SERVICE_NAME",
+        "subject": "Наименование услуги в акте",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Нужны акт и договор"
+      },
+      {
         "check_id": "C27_PRIMARY_PRESENT",
         "subject": "Наличие первичных документов",
         "status": "skipped",
@@ -2528,7 +2601,7 @@
   },
   {
     "package_id": "Договор 3 / С ошибками",
-    "generated_at": "2026-12-13T10:42:44+00:00",
+    "generated_at": "2026-12-13T10:49:07+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2581,7 +2654,7 @@
       "period": null,
       "calculation_items": 5,
       "act_items": 0,
-      "fin_rows": 0,
+      "fin_rows": 1,
       "invoice_amount": null
     },
     "summary": {
@@ -2590,12 +2663,11 @@
         "high": 1,
         "medium": 1
       },
-      "checks_passed": 8,
+      "checks_passed": 9,
       "checks_skipped": 23,
-      "checks_total": 33,
+      "checks_total": 34,
       "warnings": [
-        "Акт/УПД не содержит таблицы позиций",
-        "Финансовая таблица не разобрана"
+        "Акт/УПД не содержит таблицы позиций"
       ]
     },
     "findings": [
@@ -2726,10 +2798,10 @@
       {
         "check_id": "C11_FIN_SUMS",
         "subject": "Финансовая таблица: итоги",
-        "status": "skipped",
+        "status": "ok",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Финансовая таблица не разобрана"
+        "skipped_reason": ""
       },
       {
         "check_id": "C12_FIN_POSITIONS",
@@ -2737,7 +2809,7 @@
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Нужны финансовая таблица и калькуляция"
+        "skipped_reason": "Финансовая таблица разобрана частично"
       },
       {
         "check_id": "C13_ACT_VS_FIN",
@@ -2801,7 +2873,7 @@
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Нужны финансовый отчёт и его таблица"
+        "skipped_reason": "Платёжные поручения в отчёте не найдены"
       },
       {
         "check_id": "C22_CURRENCY_RATE",
@@ -2852,12 +2924,20 @@
         "skipped_reason": ""
       },
       {
+        "check_id": "C42_SERVICE_NAME",
+        "subject": "Наименование услуги в акте",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Нужны акт и договор"
+      },
+      {
         "check_id": "C27_PRIMARY_PRESENT",
         "subject": "Наличие первичных документов",
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Нужны финансовая таблица и первичные документы"
+        "skipped_reason": "В таблице нет ссылок на первичные документы"
       },
       {
         "check_id": "C28_PRIMARY_AMOUNT",
@@ -2865,7 +2945,7 @@
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Нужны финансовая таблица и первичные документы"
+        "skipped_reason": "Приложенные документы не распознаны"
       },
       {
         "check_id": "C29_TIMESHEET_PERIOD",
@@ -2881,7 +2961,7 @@
         "status": "skipped",
         "findings": 0,
         "note": "",
-        "skipped_reason": "Нужны финансовая таблица и первичные документы"
+        "skipped_reason": "Счета-оферты не распознаны"
       },
       {
         "check_id": "C31_EXPLANATORY",

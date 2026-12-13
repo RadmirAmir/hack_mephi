@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / С ошибками",
-  "generated_at": "2026-12-13T10:42:44+00:00",
+  "generated_at": "2026-12-13T10:49:07+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -53,7 +53,7 @@
     "period": null,
     "calculation_items": 5,
     "act_items": 0,
-    "fin_rows": 0,
+    "fin_rows": 1,
     "invoice_amount": null
   },
   "summary": {
@@ -62,12 +62,11 @@
       "high": 1,
       "medium": 1
     },
-    "checks_passed": 8,
+    "checks_passed": 9,
     "checks_skipped": 23,
-    "checks_total": 33,
+    "checks_total": 34,
     "warnings": [
-      "Акт/УПД не содержит таблицы позиций",
-      "Финансовая таблица не разобрана"
+      "Акт/УПД не содержит таблицы позиций"
     ]
   },
   "findings": [
@@ -198,10 +197,10 @@
     {
       "check_id": "C11_FIN_SUMS",
       "subject": "Финансовая таблица: итоги",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Финансовая таблица не разобрана"
+      "skipped_reason": ""
     },
     {
       "check_id": "C12_FIN_POSITIONS",
@@ -209,7 +208,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и калькуляция"
+      "skipped_reason": "Финансовая таблица разобрана частично"
     },
     {
       "check_id": "C13_ACT_VS_FIN",
@@ -273,7 +272,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовый отчёт и его таблица"
+      "skipped_reason": "Платёжные поручения в отчёте не найдены"
     },
     {
       "check_id": "C22_CURRENCY_RATE",
@@ -324,12 +323,20 @@
       "skipped_reason": ""
     },
     {
+      "check_id": "C42_SERVICE_NAME",
+      "subject": "Наименование услуги в акте",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны акт и договор"
+    },
+    {
       "check_id": "C27_PRIMARY_PRESENT",
       "subject": "Наличие первичных документов",
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+      "skipped_reason": "В таблице нет ссылок на первичные документы"
     },
     {
       "check_id": "C28_PRIMARY_AMOUNT",
@@ -337,7 +344,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+      "skipped_reason": "Приложенные документы не распознаны"
     },
     {
       "check_id": "C29_TIMESHEET_PERIOD",
@@ -353,7 +360,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+      "skipped_reason": "Счета-оферты не распознаны"
     },
     {
       "check_id": "C31_EXPLANATORY",

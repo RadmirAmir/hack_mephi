@@ -688,9 +688,14 @@ def extract_fin_table(doc: Document) -> FinTable | None:
         if grid is None:
             continue
         for row in grid.rows:
-            text = normalize(row.joined())
-            if "реквизит" in text and ("стоимост" in text or "калькуляц" in text):
-                start_page, header_index = page, row.index
+            # Начало шапки — строка со словом «Реквизиты»; остальные её части
+            # («Стоимость») могут быть в следующих двух строках.
+            if "реквизит" not in normalize(row.joined()):
+                continue
+            position = row.index
+            window = normalize(" ".join(part.joined() for part in grid.rows[position: position + 3]))
+            if "стоимост" in window or "калькуляц" in window:
+                start_page, header_index = page, position
                 break
         if start_page is not None:
             break
@@ -792,6 +797,21 @@ def extract_fin_table(doc: Document) -> FinTable | None:
     with_money = sum(1 for r in rows if r.calc_cost is not None or r.fact_cost is not None)
     if with_money < max(1, len(rows) // 2):
         return None
+
+    # Мало строк при расхождении с итогом — признак того, что таблица
+    # разобрана частично (сложная вёрстка, многострочные ячейки). В этом
+    # случае проверки сумм не запускаются, иначе система сообщит о
+    # несуществующем расхождении.
+    if len(rows) < 3:
+        declared = total_fact if total_fact is not None else total_calc
+        part = total_fact if total_fact is not None else total_calc
+        if declared:
+            got = sum(
+                (r.fact_cost if r.fact_cost is not None else (r.calc_cost or Decimal(0)))
+                for r in rows
+            )
+            if abs(got - declared) > declared * Decimal(0.01):
+                return None
     return FinTable(
         rows=rows,
         total_calc=total_calc,

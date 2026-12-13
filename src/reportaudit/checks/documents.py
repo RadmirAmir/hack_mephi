@@ -322,10 +322,78 @@ def check_content_structure(ctx: AuditContext) -> CheckResult:
     return result
 
 
+_SUBJECT_RE = re.compile(r"оказани\w*\s+((?:[а-яёa-z]+\s*){1,4})", re.IGNORECASE)
+
+
+def _subject_phrase(text: str) -> list[str]:
+    """Слова после «оказание» — наименование услуги в документе."""
+    match = _SUBJECT_RE.search(prepare(text))
+    if not match:
+        return []
+    words = re.findall(r"[А-Яа-яЁёA-Za-z]+", match.group(1).lower())
+    return words[:4]
+
+
+def check_act_service_name(ctx: AuditContext) -> CheckResult:
+    """Наименование услуги в акте совпадает с предметом договора.
+
+    В акте встречается «оказание услуги» вместо «оказание услуг» — форма
+    слова меняет смысл предмета, и такой акт формально относится к другой
+    услуге.
+    """
+    result = CheckResult(check_id="C42_SERVICE_NAME", subject="Наименование услуги в акте")
+    if ctx.act_doc is None or ctx.act_doc.grouped_as != "act" or ctx.contract is None:
+        result.skipped_reason = "Нужны акт и договор"
+        return result
+
+    contract_words = _subject_phrase(ctx.contract.text[:6000])
+    act_words = _subject_phrase(ctx.act_doc.text[:4000])
+    if len(contract_words) < 2 or len(act_words) < 2:
+        result.skipped_reason = "Предмет услуги не распознан"
+        return result
+
+    limit = min(len(contract_words), len(act_words))
+    # Сравниваем только словоформы одного и того же слова: «услуги»/«услуг»,
+    # «маркетингу»/«маркетинг». Разные слова — это другой контекст фразы,
+    # а не ошибка в наименовании услуги.
+    diffs = []
+    for i in range(limit):
+        left, right = contract_words[i], act_words[i]
+        if left == right:
+            continue
+        prefix = 4
+        if len(left) >= prefix and len(right) >= prefix and left[:prefix] == right[:prefix]:
+            diffs.append((left, right))
+    if not diffs:
+        result.ok = True
+        return result
+
+    pairs = "; ".join(f"«{a}» вместо «{b}»" for a, b in diffs[:2])
+    result.findings.append(
+        Finding(
+            check_id=result.check_id,
+            category="id_mismatch",
+            title="Наименование услуги в акте не совпадает с предметом договора",
+            explanation=(
+                f"В договоре предмет определён как «оказание {' '.join(contract_words)}», "
+                f"а в акте — «оказание {' '.join(act_words)}» ({pairs}). "
+                f"Наименование услуги в акте должно дословно соответствовать предмету договора."
+            ),
+            severity="medium",
+            confidence=0.7,
+            evidence=[_evidence(ctx.act_doc, "оказание", "наименование услуги")],
+            values={"contract": " ".join(contract_words), "act": " ".join(act_words)},
+        )
+    )
+    result.ok = False
+    return result
+
+
 ALL_DOCUMENT_CHECKS = (
     check_report_titles,
     check_act_header,
     check_invoice_date,
     check_report_images,
     check_content_structure,
+    check_act_service_name,
 )
