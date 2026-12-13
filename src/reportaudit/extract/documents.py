@@ -625,6 +625,59 @@ class FinTable:
 # Стоимость по калькуляции | Реквизиты первичных документов | Фактически | Стр. | Соисполнитель
 _FIN_COLS = {"number": 0, "name": 1, "unit": 2, "qty": 3, "calc": 4, "docs": 5, "fact": 6, "pages": 7, "contractor": 8}
 
+# Порядок важен: «Наименование компании соисполнителя» не должно попасть
+# в колонку услуги, а «Страницы отчета» — в наименование.
+_FIN_HEADER_RULES = (
+    ("contractor", re.compile(r"соисполнител")),
+    ("pages", re.compile(r"^\s*стр")),
+    ("docs", re.compile(r"реквизит")),
+    ("number", re.compile(r"номер|^\s*№")),
+    ("unit", re.compile(r"\bед\b|ед\.?\s*изм")),
+    ("qty", re.compile(r"кол\s*-?\s*во|количеств")),
+    ("cost", re.compile(r"стоимост")),
+    ("name", re.compile(r"наимен|услуг")),
+)
+
+
+def _fin_colmap(grid: TableGrid, header_index: int) -> dict[str, int]:
+    """Сопоставить колонки финансовой таблицы смысловым полям по шапке.
+
+    У разных договоров таблица свёрстана по-разному: в одном «№ п/п» и
+    «Номер пункта» — две колонки, в другом одна. Позиционная раскладка на
+    таких документах сдвигается, поэтому поля берутся из текста шапки.
+    Колонок «стоимость» две: первая — по калькуляции, вторая — фактическая.
+    """
+    headers: dict[int, list[str]] = {}
+    for row in grid.rows[max(0, header_index - 2): header_index + 2]:
+        for col, cell in row.cells.items():
+            headers.setdefault(col, []).append(cell.text)
+
+    cols: dict[str, int] = {}
+    cost_cols: list[int] = []
+    for col in sorted(headers):
+        text = normalize(" ".join(headers[col]))
+        if not text:
+            continue
+        for field, pattern in _FIN_HEADER_RULES:
+            if not pattern.search(text):
+                continue
+            if field == "cost":
+                cost_cols.append(col)
+            elif field not in cols:
+                cols[field] = col
+            break
+
+    if len(cost_cols) >= 2:
+        cols["calc"], cols["fact"] = cost_cols[0], cost_cols[1]
+    elif cost_cols:
+        cols["fact"] = cost_cols[0]
+    return cols
+
+
+def _fin_colmap_positional(grid: TableGrid) -> dict[str, int]:
+    offset = 1 if grid.col_bounds and abs(grid.col_bounds[0]) < 0.01 else 0
+    return {key: value + offset for key, value in _FIN_COLS.items()}
+
 
 def extract_fin_table(doc: Document) -> FinTable | None:
     """Финансовая таблица отчёта (часто продолжается на следующей странице)."""
@@ -644,20 +697,14 @@ def extract_fin_table(doc: Document) -> FinTable | None:
     if start_page is None or header_index is None:
         return None
 
-    # Сетка дополняется крайними полосами до границ страницы, поэтому
-    # позиционные номера колонок сдвигаются: находим колонку «№ пункта» по шапке.
     start_grid = build_grid(start_page)
-    offset = 0
-    if start_grid is not None:
-        if start_grid.col_bounds and abs(start_grid.col_bounds[0]) < 0.01:
-            offset = 1
-        header_row = start_grid.rows[header_index]
-        for col in sorted(header_row.cells):
-            text = normalize(header_row.text(col))
-            if "номер" in text or text.startswith("№"):
-                offset = col
-                break
-    cols = {key: value + offset for key, value in _FIN_COLS.items()}
+    cols = _fin_colmap(start_grid, header_index) if start_grid else {}
+    if (
+        "name" not in cols
+        or "number" not in cols
+        or ("fact" not in cols and "calc" not in cols)
+    ):
+        cols = _fin_colmap_positional(start_grid)
 
     rows: list[FinRow] = []
     total_calc = total_fact = None
@@ -702,28 +749,28 @@ def extract_fin_table(doc: Document) -> FinTable | None:
                     total_fact = numbers[-1]
                 stop = True
                 continue
-            number = texts.get(cols["number"], "").strip().rstrip(".")
+            number = texts.get(cols.get("number", -1), "").strip().rstrip(".")
             if not re.fullmatch(r"\d{1,2}(?:\.\d{1,2}){0,3}", number or ""):
                 continue
             # Строки-разделы («4.», «7.1.») не содержат сумм — это не позиции затрат.
-            if parse_money(texts.get(cols["calc"], "")) is None and parse_money(
-                texts.get(cols["fact"], "")
+            if parse_money(texts.get(cols.get("calc", -1), "")) is None and parse_money(
+                texts.get(cols.get("fact", -1), "")
             ) is None:
                 continue
-            if not re.search(r"[А-Яа-яA-Za-z]{2,}", texts.get(cols["name"], "")):
+            if not re.search(r"[А-Яа-яA-Za-z]{2,}", texts.get(cols.get("name", -1), "")):
                 continue
             bbox = row.bbox
             rows.append(
                 FinRow(
                     number=number,
-                    name=texts.get(cols["name"], "").strip(),
-                    unit=texts.get(cols["unit"], "").strip(),
-                    qty=_dec(texts.get(cols["qty"], "")),
-                    calc_cost=parse_money(texts.get(cols["calc"], "")),
-                    docs=texts.get(cols["docs"], "").strip(),
-                    fact_cost=parse_money(texts.get(cols["fact"], "")),
-                    pages=texts.get(cols["pages"], "").strip(),
-                    contractor=texts.get(cols["contractor"], "").strip(),
+                    name=texts.get(cols.get("name", -1), "").strip(),
+                    unit=texts.get(cols.get("unit", -1), "").strip(),
+                    qty=_dec(texts.get(cols.get("qty", -1), "")),
+                    calc_cost=parse_money(texts.get(cols.get("calc", -1), "")),
+                    docs=texts.get(cols.get("docs", -1), "").strip(),
+                    fact_cost=parse_money(texts.get(cols.get("fact", -1), "")),
+                    pages=texts.get(cols.get("pages", -1), "").strip(),
+                    contractor=texts.get(cols.get("contractor", -1), "").strip(),
                     anchor=Anchor(page.number, (bbox[0], row.y0, bbox[2], row.y1), _row_quote(row, grid)),
                     page=page.number,
                 )

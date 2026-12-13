@@ -1,0 +1,331 @@
+{
+  "package_id": "Договор 2 / Принятый",
+  "generated_at": "2026-12-13T10:31:03+00:00",
+  "tool": {
+    "name": "reportaudit",
+    "version": "0.1.0"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "documents": [
+    {
+      "doc_id": "Договор 2",
+      "name": "Договор 2.pdf",
+      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Договор 2.pdf",
+      "role": "contract",
+      "pages": 41,
+      "has_text_layer": false,
+      "ocr_pages": 0
+    },
+    {
+      "doc_id": "АКТ_март25",
+      "name": "АКТ_март25.pdf",
+      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\АКТ_март25.pdf",
+      "role": "act",
+      "pages": 2,
+      "has_text_layer": true,
+      "ocr_pages": 0
+    },
+    {
+      "doc_id": "Содержательный отчет МАРТ 2025",
+      "name": "Содержательный отчет МАРТ 2025.pdf",
+      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\Содержательный отчет МАРТ 2025.pdf",
+      "role": "content_report",
+      "pages": 13,
+      "has_text_layer": true,
+      "ocr_pages": 0
+    },
+    {
+      "doc_id": "Счет на оплату от 14 апреля 2025 г",
+      "name": "Счет на оплату от 14 апреля 2025 г.pdf",
+      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\Счет на оплату от 14 апреля 2025 г.pdf",
+      "role": "invoice",
+      "pages": 1,
+      "has_text_layer": true,
+      "ocr_pages": 0
+    },
+    {
+      "doc_id": "Финансовый отчет_поддержка ЛК и МП_март 2025",
+      "name": "Финансовый отчет_поддержка ЛК и МП_март 2025.pdf",
+      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\Финансовый отчет_поддержка ЛК и МП_март 2025.pdf",
+      "role": "financial_report",
+      "pages": 8,
+      "has_text_layer": false,
+      "ocr_pages": 0
+    }
+  ],
+  "extracted": {
+    "contract_number": "М25-2-7",
+    "contract_price": "1440000",
+    "period": {
+      "start": "2025-03-01",
+      "end": "2025-03-31",
+      "label": "01.03.2025–31.03.2025"
+    },
+    "calculation_items": 12,
+    "act_items": 1,
+    "fin_rows": 1,
+    "invoice_amount": "123428.57"
+  },
+  "summary": {
+    "findings": 0,
+    "by_severity": {},
+    "checks_passed": 15,
+    "checks_skipped": 16,
+    "checks_total": 31,
+    "warnings": []
+  },
+  "findings": [],
+  "checks": [
+    {
+      "check_id": "C01_CALC_ROW_ARITH",
+      "subject": "Калькуляция: арифметика строк",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C02_CALC_TOTAL",
+      "subject": "Калькуляция: итоговая сумма",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C04_ACT_ROW_ARITH",
+      "subject": "Акт/УПД: арифметика строк",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C05_ACT_TOTAL",
+      "subject": "Акт/УПД: итоговые суммы",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C06_VAT",
+      "subject": "Расчёт НДС",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "НДС не облагается или не найден"
+    },
+    {
+      "check_id": "C07_AMOUNT_WORDS",
+      "subject": "Суммы прописью",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C08_PERIOD",
+      "subject": "Отчётный период",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Период указан менее чем в двух документах"
+    },
+    {
+      "check_id": "C09_DOC_NUMBER",
+      "subject": "Реквизиты договора",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C11_FIN_SUMS",
+      "subject": "Финансовая таблица: итоги",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C12_FIN_POSITIONS",
+      "subject": "Финансовая таблица: состав и порядок",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Финансовая таблица разобрана частично"
+    },
+    {
+      "check_id": "C13_ACT_VS_FIN",
+      "subject": "Сверка акта и финансового отчёта",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Финансовая таблица разобрана частично"
+    },
+    {
+      "check_id": "C14_INVOICE_VS_ACT",
+      "subject": "Сверка счёта и акта",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C15_ACT_VS_CALC",
+      "subject": "Сверка акта и калькуляции",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Не удалось сопоставить позиции акта и калькуляции"
+    },
+    {
+      "check_id": "C18_ATTACHED_PERIOD",
+      "subject": "Вложения: период первичных документов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Периоды вложений не определены"
+    },
+    {
+      "check_id": "C19_APPLICATION_IDS",
+      "subject": "Номера заявок во вложениях",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C20_PROFIT_ITEM",
+      "subject": "Прибыль в расчёте стоимости",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C21_PAYMENT_ORDERS",
+      "subject": "Платёжные поручения в приложении",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Платёжные поручения в отчёте не найдены"
+    },
+    {
+      "check_id": "C22_CURRENCY_RATE",
+      "subject": "Курс валюты при пересчёте",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Валютные расходы не обнаружены"
+    },
+    {
+      "check_id": "C23_REPORT_TITLE",
+      "subject": "Титульные листы отчётов",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C24_ACT_HEADER",
+      "subject": "Шапка акта/УПД",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C25_INVOICE_DATE",
+      "subject": "Дата счёта на оплату",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C32_REPORT_IMAGES",
+      "subject": "Фотоматериалы в отчёте",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C35_CONTENT_STRUCTURE",
+      "subject": "Структура отчёта и ТЗ",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C27_PRIMARY_PRESENT",
+      "subject": "Наличие первичных документов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "В таблице нет ссылок на первичные документы"
+    },
+    {
+      "check_id": "C28_PRIMARY_AMOUNT",
+      "subject": "Сверка сумм таблицы и первички",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Не удалось связать строки таблицы с документами"
+    },
+    {
+      "check_id": "C29_TIMESHEET_PERIOD",
+      "subject": "Табель: отчётный период",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Табели не найдены"
+    },
+    {
+      "check_id": "C30_PRIMARY_REFS",
+      "subject": "Реквизиты приложенных счетов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Счета-оферты не распознаны"
+    },
+    {
+      "check_id": "C31_EXPLANATORY",
+      "subject": "Пояснительное письмо",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Пояснительное письмо не найдено"
+    },
+    {
+      "check_id": "C33_NOTE_DATE",
+      "subject": "Реквизиты бухгалтерской справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Дата бухгалтерской справки не определена"
+    },
+    {
+      "check_id": "C34_PURPOSE_INVOICE",
+      "subject": "Счёт в назначении платежа",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "В назначении платежей нет ссылок на счета"
+    },
+    {
+      "check_id": "C26_SCREENSHOT_DATES",
+      "subject": "Даты на изображениях",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Локальная VLM не подключена"
+    }
+  ]
+}

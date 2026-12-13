@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит отчётной документации</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --ink: #1c2430; --muted: #62707f;
+  --line: #e2e6ec; --accent: #1f5eff;
+  --critical: #b3261e; --high: #d9480f; --medium: #b8860b; --low: #2f6f4e; --info: #4a5568;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 36px 0 12px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card .num { font-size: 24px; font-weight: 650; }
+.card .lbl { color: var(--muted); font-size: 13px; }
+.finding { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted);
+  border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.finding.sev-critical { border-left-color: var(--critical); }
+.finding.sev-high { border-left-color: var(--high); }
+.finding.sev-medium { border-left-color: var(--medium); }
+.finding.sev-low { border-left-color: var(--low); }
+.finding.sev-info { border-left-color: var(--info); }
+.fhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.fid { font: 600 12px/1 ui-monospace, Consolas, monospace; color: var(--muted); }
+.ftitle { font-weight: 600; font-size: 16px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef1f5; color: var(--muted); }
+.badge.sev-critical { background: #fdecea; color: var(--critical); }
+.badge.sev-high { background: #fdf0e6; color: var(--high); }
+.badge.sev-medium { background: #fdf8e3; color: var(--medium); }
+.badge.sev-low { background: #e9f5ee; color: var(--low); }
+.explain { margin: 6px 0 12px; }
+.ev { border-top: 1px dashed var(--line); padding: 10px 0 0; margin-top: 10px; }
+.ev .meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.ev blockquote { margin: 0; padding: 8px 12px; background: #f9fafc; border-radius: 6px;
+  font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+th { background: #f0f2f6; font-weight: 600; font-size: 13px; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+.status-ok { color: var(--low); }
+.status-issues { color: var(--high); }
+.status-skipped { color: var(--muted); }
+.note { color: var(--muted); font-size: 13px; }
+.foot { margin-top: 40px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.collapsed { cursor: pointer; }
+details summary { cursor: pointer; color: var(--accent); font-size: 14px; margin: 8px 0; }
+figure.frag { margin: 8px 0 4px; }
+figure.frag img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Аудит отчётной документации</h1>
+<p class="sub">Комплектов: 1 · замечаний: 0</p>
+<section id="pack0"><h2 id="pack0-overview">Договор 3 / Принятый</h2><div class="cards"><div class="card"><div class="num">0</div><div class="lbl">замечаний</div></div><div class="card"><div class="num">11</div><div class="lbl">проверок без нарушений</div></div><div class="card"><div class="num">20</div><div class="lbl">проверок невозможно выполнить</div></div></div><p class="note">Договор: — · период: — · позиций калькуляции: 5 · строк акта: 4 · строк финансовой таблицы: 0</p><p class="status-ok">Нарушений не найдено.</p><h3>Что проверялось</h3><table><thead><tr><th>Проверка</th><th>Предмет</th><th>Статус</th><th>Комментарий</th></tr></thead><tbody><tr><td>C01_CALC_ROW_ARITH</td><td>Калькуляция: арифметика строк</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C02_CALC_TOTAL</td><td>Калькуляция: итоговая сумма</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C04_ACT_ROW_ARITH</td><td>Акт/УПД: арифметика строк</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C05_ACT_TOTAL</td><td>Акт/УПД: итоговые суммы</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C06_VAT</td><td>Расчёт НДС</td><td class="status-skipped">невозможно проверить</td><td>НДС не облагается или не найден</td></tr><tr><td>C07_AMOUNT_WORDS</td><td>Суммы прописью</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C08_PERIOD</td><td>Отчётный период</td><td class="status-skipped">невозможно проверить</td><td>Период указан менее чем в двух документах</td></tr><tr><td>C09_DOC_NUMBER</td><td>Реквизиты договора</td><td class="status-skipped">невозможно проверить</td><td>Номер договора указан менее чем в двух документах</td></tr><tr><td>C11_FIN_SUMS</td><td>Финансовая таблица: итоги</td><td class="status-skipped">невозможно проверить</td><td>Финансовая таблица не разобрана</td></tr><tr><td>C12_FIN_POSITIONS</td><td>Финансовая таблица: состав и порядок</td><td class="status-skipped">невозможно проверить</td><td>Нужны финансовая таблица и калькуляция</td></tr><tr><td>C13_ACT_VS_FIN</td><td>Сверка акта и финансового отчёта</td><td class="status-skipped">невозможно проверить</td><td>Нужны акт и финансовая таблица</td></tr><tr><td>C14_INVOICE_VS_ACT</td><td>Сверка счёта и акта</td><td class="status-skipped">невозможно проверить</td><td>Нужны счёт и акт</td></tr><tr><td>C15_ACT_VS_CALC</td><td>Сверка акта и калькуляции</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C18_ATTACHED_PERIOD</td><td>Вложения: период первичных документов</td><td class="status-skipped">невозможно проверить</td><td>Нужны финансовый отчёт и отчётный период</td></tr><tr><td>C19_APPLICATION_IDS</td><td>Номера заявок во вложениях</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C20_PROFIT_ITEM</td><td>Прибыль в расчёте стоимости</td><td class="status-skipped">невозможно проверить</td><td>Договор допускает прибыль в составе цены</td></tr><tr><td>C21_PAYMENT_ORDERS</td><td>Платёжные поручения в приложении</td><td class="status-skipped">невозможно проверить</td><td>Нужны финансовый отчёт и его таблица</td></tr><tr><td>C22_CURRENCY_RATE</td><td>Курс валюты при пересчёте</td><td class="status-skipped">невозможно проверить</td><td>Валютные расходы не обнаружены</td></tr><tr><td>C23_REPORT_TITLE</td><td>Титульные листы отчётов</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C24_ACT_HEADER</td><td>Шапка акта/УПД</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C25_INVOICE_DATE</td><td>Дата счёта на оплату</td><td class="status-skipped">невозможно проверить</td><td>Дата счёта не извлечена</td></tr><tr><td>C32_REPORT_IMAGES</td><td>Фотоматериалы в отчёте</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C35_CONTENT_STRUCTURE</td><td>Структура отчёта и ТЗ</td><td class="status-ok">нарушений нет</td><td></td></tr><tr><td>C27_PRIMARY_PRESENT</td><td>Наличие первичных документов</td><td class="status-skipped">невозможно проверить</td><td>Нужны финансовая таблица и первичные документы</td></tr><tr><td>C28_PRIMARY_AMOUNT</td><td>Сверка сумм таблицы и первички</td><td class="status-skipped">невозможно проверить</td><td>Нужны финансовая таблица и первичные документы</td></tr><tr><td>C29_TIMESHEET_PERIOD</td><td>Табель: отчётный период</td><td class="status-skipped">невозможно проверить</td><td>Табели не найдены</td></tr><tr><td>C30_PRIMARY_REFS</td><td>Реквизиты приложенных счетов</td><td class="status-skipped">невозможно проверить</td><td>Нужны финансовая таблица и первичные документы</td></tr><tr><td>C31_EXPLANATORY</td><td>Пояснительное письмо</td><td class="status-skipped">невозможно проверить</td><td>Пояснительное письмо не найдено</td></tr><tr><td>C33_NOTE_DATE</td><td>Реквизиты бухгалтерской справки</td><td class="status-skipped">невозможно проверить</td><td>Бухгалтерская справка не найдена</td></tr><tr><td>C34_PURPOSE_INVOICE</td><td>Счёт в назначении платежа</td><td class="status-skipped">невозможно проверить</td><td>Платёжные поручения не найдены</td></tr><tr><td>C26_SCREENSHOT_DATES</td><td>Даты на изображениях</td><td class="status-skipped">невозможно проверить</td><td>Локальная VLM не подключена</td></tr></tbody></table><h3>Документы комплекта</h3><table><thead><tr><th>Документ</th><th>Роль</th><th>Страниц</th><th>OCR</th></tr></thead><tbody><tr><td>Договор 3.pdf</td><td>Договор с ТЗ и калькуляцией</td><td>26</td><td>—</td></tr><tr><td>Содержательный отчет.pdf</td><td>Содержательный отчёт</td><td>45</td><td>—</td></tr><tr><td>Счет-фактура и УПД.pdf</td><td>УПД</td><td>2</td><td>—</td></tr><tr><td>Финансовый отчет.pdf</td><td>Финансовый отчёт</td><td>19</td><td>—</td></tr></tbody></table></section>
+<p class="foot">
+Отчёт сформирован автоматически локальным инструментом <b>reportaudit</b>.
+Система не принимает решения о корректности отчётности: каждое замечание —
+сигнал для проверки человеком. Основание каждого замечания указано цитатой и
+номером страницы исходного документа.
+</p>
+</div>
+</body>
+</html>
