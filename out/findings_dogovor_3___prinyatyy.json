@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 3 / Принятый",
-  "generated_at": "2026-12-12T21:03:55+00:00",
+  "generated_at": "2026-12-13T10:40:01+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -60,8 +60,8 @@
     "findings": 0,
     "by_severity": {},
     "checks_passed": 11,
-    "checks_skipped": 20,
-    "checks_total": 31,
+    "checks_skipped": 21,
+    "checks_total": 32,
     "warnings": [
       "Финансовая таблица не разобрана"
     ]
@@ -307,6 +307,14 @@
       "findings": 0,
       "note": "",
       "skipped_reason": "Платёжные поручения не найдены"
+    },
+    {
+      "check_id": "C39_INVOICE_PAYMENT",
+      "subject": "Оплата приложенных счетов",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Счета или платёжные поручения не распознаны"
     },
     {
       "check_id": "C26_SCREENSHOT_DATES",

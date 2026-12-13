@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / С ошибками",
-  "generated_at": "2026-12-12T21:03:52+00:00",
+  "generated_at": "2026-12-13T10:39:57+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -75,9 +75,9 @@
       "high": 12,
       "medium": 3
     },
-    "checks_passed": 15,
+    "checks_passed": 16,
     "checks_skipped": 4,
-    "checks_total": 31,
+    "checks_total": 32,
     "warnings": []
   },
   "findings": [
@@ -357,54 +357,6 @@
     },
     {
       "id": "F-007",
-      "check_id": "C28_PRIMARY_AMOUNT",
-      "category": "amount_mismatch",
-      "category_label": "Расхождение сумм",
-      "title": "Сумма в строке 1 не совпадает с приложенным документом (акт сдачи-приёмки № 10937)",
-      "severity": "high",
-      "severity_label": "Высокая",
-      "confidence": 0.8,
-      "explanation": "В строке 1 фактических затрат указано 175 000,00 ₽, а в приложенном документе «акт сдачи-приёмки № 10937 от 30.11.2025» — 180 000,00 ₽. Разница 5 000,00 ₽.",
-      "recommendation": "manual_review",
-      "values": {
-        "row": "1",
-        "table_amount": "175000.00",
-        "document_amount": "180000.00"
-      },
-      "evidence": [
-        {
-          "doc_id": "Финансовый отчет_CRM за ноябрь",
-          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
-          "role": "financial_report",
-          "page": 2,
-          "quote": "1 | Ежемесячная оплата сервиса рассылок | месяц | 1 | 250000,00 | Счет-оферта № БПСС-004377 от 03.07.25, с\\ф № 10983 от 30.11.25, Акт № 10937 от 30.11.25, счет №11095 от 30.11.25, п\\п , 2309 от 21.11.25 | 175000,00 | 5 | MindBox",
-          "bbox": [
-            62.4,
-            155.4,
-            756.4,
-            236.8
-          ],
-          "label": "строка 1"
-        },
-        {
-          "doc_id": "Финансовый отчет_CRM за ноябрь",
-          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
-          "role": "financial_report",
-          "page": 10,
-          "quote": "Акт сдачи-приемки № 10937 от 30.11.2025 Исправление № - от - ООО \"Майндбокс\" выполнил, ООО \"Е-ПРОМО\" принял следующие работы (услуги) Основания передачи (сдачи) Договор №Счет-оферта № БПСС-004377 от 0",
-          "bbox": [
-            173.9,
-            30.7,
-            421.1,
-            42.7
-          ],
-          "label": "акт сдачи-приёмки № 10937"
-        }
-      ],
-      "rule_version": "0.1.0"
-    },
-    {
-      "id": "F-008",
       "check_id": "C29_TIMESHEET_PERIOD",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -445,7 +397,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-009",
+      "id": "F-008",
       "check_id": "C18_ATTACHED_PERIOD",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -481,7 +433,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-010",
+      "id": "F-009",
       "check_id": "C18_ATTACHED_PERIOD",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -517,7 +469,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-011",
+      "id": "F-010",
       "check_id": "C26_SCREENSHOT_DATES",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -555,7 +507,7 @@
       "rule_version": "0.1.0"
     },
     {
-      "id": "F-012",
+      "id": "F-011",
       "check_id": "C26_SCREENSHOT_DATES",
       "category": "period_mismatch",
       "category_label": "Несоответствие периода",
@@ -591,6 +543,39 @@
           "quote": "период декабрь 2025",
           "bbox": null,
           "label": "изображение на странице"
+        }
+      ],
+      "rule_version": "0.1.0"
+    },
+    {
+      "id": "F-012",
+      "check_id": "C39_INVOICE_PAYMENT",
+      "category": "unconfirmed",
+      "category_label": "Неподтверждённые расходы",
+      "title": "К счёту № 11095 не приложено платёжное поручение",
+      "severity": "high",
+      "severity_label": "Высокая",
+      "confidence": 0.65,
+      "explanation": "В финансовом отчёте приложен счёт № 11095 (стр. 11) на сумму 183 283,06 ₽, но ни одно платёжное поручение в отчёте на этот счёт не ссылается. Расход не подтверждён оплатой.",
+      "recommendation": "manual_review",
+      "values": {
+        "invoice": "11095",
+        "amount": "183283.06"
+      },
+      "evidence": [
+        {
+          "doc_id": "Финансовый отчет_CRM за ноябрь",
+          "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+          "role": "financial_report",
+          "page": 11,
+          "quote": "Внимание! Оплата данного счета означает согласие с условиями поставки товара. Уведомление об оплате обязательно, в противном случае не гарантируется наличие товара на складе. Товар отпускается по факт",
+          "bbox": [
+            90.5,
+            31.1,
+            492.6,
+            40.1
+          ],
+          "label": "счёт № 11095"
         }
       ],
       "rule_version": "0.1.0"
@@ -926,10 +911,10 @@
     {
       "check_id": "C28_PRIMARY_AMOUNT",
       "subject": "Сверка сумм таблицы и первички",
-      "status": "issues",
-      "findings": 1,
+      "status": "skipped",
+      "findings": 0,
       "note": "",
-      "skipped_reason": ""
+      "skipped_reason": "Не удалось связать строки таблицы с документами"
     },
     {
       "check_id": "C29_TIMESHEET_PERIOD",
@@ -966,10 +951,18 @@
     {
       "check_id": "C34_PURPOSE_INVOICE",
       "subject": "Счёт в назначении платежа",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "В назначении платежей нет ссылок на счета"
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C39_INVOICE_PAYMENT",
+      "subject": "Оплата приложенных счетов",
+      "status": "issues",
+      "findings": 1,
+      "note": "",
+      "skipped_reason": ""
     },
     {
       "check_id": "C26_SCREENSHOT_DATES",

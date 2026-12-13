@@ -1,6 +1,6 @@
 {
   "package_id": "Договор 1 / Принятый",
-  "generated_at": "2026-12-12T21:03:52+00:00",
+  "generated_at": "2026-12-13T10:39:56+00:00",
   "tool": {
     "name": "reportaudit",
     "version": "0.1.0"
@@ -72,9 +72,9 @@
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 26,
+    "checks_passed": 27,
     "checks_skipped": 5,
-    "checks_total": 31,
+    "checks_total": 32,
     "warnings": []
   },
   "findings": [],
@@ -274,10 +274,10 @@
     {
       "check_id": "C28_PRIMARY_AMOUNT",
       "subject": "Сверка сумм таблицы и первички",
-      "status": "ok",
+      "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": ""
+      "skipped_reason": "Не удалось связать строки таблицы с документами"
     },
     {
       "check_id": "C29_TIMESHEET_PERIOD",
@@ -314,10 +314,18 @@
     {
       "check_id": "C34_PURPOSE_INVOICE",
       "subject": "Счёт в назначении платежа",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "В назначении платежей нет ссылок на счета"
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C39_INVOICE_PAYMENT",
+      "subject": "Оплата приложенных счетов",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     },
     {
       "check_id": "C26_SCREENSHOT_DATES",
