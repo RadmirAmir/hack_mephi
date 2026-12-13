@@ -1,7 +1,7 @@
 [
   {
     "package_id": "Договор 1 / Принятый",
-    "generated_at": "2026-12-13T10:32:18+00:00",
+    "generated_at": "2026-12-13T10:34:37+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -73,9 +73,9 @@
     "summary": {
       "findings": 0,
       "by_severity": {},
-      "checks_passed": 25,
-      "checks_skipped": 6,
-      "checks_total": 31,
+      "checks_passed": 27,
+      "checks_skipped": 5,
+      "checks_total": 32,
       "warnings": []
     },
     "findings": [],
@@ -315,10 +315,18 @@
       {
         "check_id": "C34_PURPOSE_INVOICE",
         "subject": "Счёт в назначении платежа",
-        "status": "skipped",
+        "status": "ok",
         "findings": 0,
         "note": "",
-        "skipped_reason": "В назначении платежей нет ссылок на счета"
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "C39_INVOICE_PAYMENT",
+        "subject": "Оплата приложенных счетов",
+        "status": "ok",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": ""
       },
       {
         "check_id": "C26_SCREENSHOT_DATES",
@@ -332,7 +340,7 @@
   },
   {
     "package_id": "Договор 1 / С ошибками",
-    "generated_at": "2026-12-13T10:32:19+00:00",
+    "generated_at": "2026-12-13T10:34:38+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -402,14 +410,14 @@
       "invoice_amount": "612816.94"
     },
     "summary": {
-      "findings": 14,
+      "findings": 15,
       "by_severity": {
-        "high": 11,
+        "high": 12,
         "medium": 3
       },
-      "checks_passed": 15,
-      "checks_skipped": 5,
-      "checks_total": 31,
+      "checks_passed": 16,
+      "checks_skipped": 4,
+      "checks_total": 32,
       "warnings": []
     },
     "findings": [
@@ -881,6 +889,39 @@
       },
       {
         "id": "F-012",
+        "check_id": "C39_INVOICE_PAYMENT",
+        "category": "unconfirmed",
+        "category_label": "Неподтверждённые расходы",
+        "title": "К счёту № 11095 не приложено платёжное поручение",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.65,
+        "explanation": "В финансовом отчёте приложен счёт № 11095 (стр. 11) на сумму 183 283,06 ₽, но ни одно платёжное поручение в отчёте на этот счёт не ссылается. Расход не подтверждён оплатой.",
+        "recommendation": "manual_review",
+        "values": {
+          "invoice": "11095",
+          "amount": "183283.06"
+        },
+        "evidence": [
+          {
+            "doc_id": "Финансовый отчет_CRM за ноябрь",
+            "doc_name": "Финансовый отчет_CRM за ноябрь.pdf",
+            "role": "financial_report",
+            "page": 11,
+            "quote": "Внимание! Оплата данного счета означает согласие с условиями поставки товара. Уведомление об оплате обязательно, в противном случае не гарантируется наличие товара на складе. Товар отпускается по факт",
+            "bbox": [
+              90.5,
+              31.1,
+              492.6,
+              40.1
+            ],
+            "label": "счёт № 11095"
+          }
+        ],
+        "rule_version": "0.1.0"
+      },
+      {
+        "id": "F-013",
         "check_id": "C12_FIN_POSITIONS",
         "category": "structure",
         "category_label": "Структура документа",
@@ -941,7 +982,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-013",
+        "id": "F-014",
         "check_id": "C33_NOTE_DATE",
         "category": "id_mismatch",
         "category_label": "Расхождение реквизитов",
@@ -982,7 +1023,7 @@
         "rule_version": "0.1.0"
       },
       {
-        "id": "F-014",
+        "id": "F-015",
         "check_id": "C31_EXPLANATORY",
         "category": "amount_mismatch",
         "category_label": "Расхождение сумм",
@@ -1250,10 +1291,18 @@
       {
         "check_id": "C34_PURPOSE_INVOICE",
         "subject": "Счёт в назначении платежа",
-        "status": "skipped",
+        "status": "ok",
         "findings": 0,
         "note": "",
-        "skipped_reason": "В назначении платежей нет ссылок на счета"
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "C39_INVOICE_PAYMENT",
+        "subject": "Оплата приложенных счетов",
+        "status": "issues",
+        "findings": 1,
+        "note": "",
+        "skipped_reason": ""
       },
       {
         "check_id": "C26_SCREENSHOT_DATES",
@@ -1267,7 +1316,7 @@
   },
   {
     "package_id": "Договор 2 / Принятый",
-    "generated_at": "2026-12-13T10:32:20+00:00",
+    "generated_at": "2026-12-13T10:34:39+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1340,8 +1389,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 15,
-      "checks_skipped": 16,
-      "checks_total": 31,
+      "checks_skipped": 17,
+      "checks_total": 32,
       "warnings": []
     },
     "findings": [],
@@ -1587,6 +1636,14 @@
         "skipped_reason": "В назначении платежей нет ссылок на счета"
       },
       {
+        "check_id": "C39_INVOICE_PAYMENT",
+        "subject": "Оплата приложенных счетов",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Счета или платёжные поручения не распознаны"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
@@ -1598,7 +1655,7 @@
   },
   {
     "package_id": "Договор 2 / С ошибками",
-    "generated_at": "2026-12-13T10:32:21+00:00",
+    "generated_at": "2026-12-13T10:34:40+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -1665,8 +1722,8 @@
         "medium": 4
       },
       "checks_passed": 9,
-      "checks_skipped": 18,
-      "checks_total": 31,
+      "checks_skipped": 19,
+      "checks_total": 32,
       "warnings": []
     },
     "findings": [
@@ -2084,6 +2141,14 @@
         "skipped_reason": "В назначении платежей нет ссылок на счета"
       },
       {
+        "check_id": "C39_INVOICE_PAYMENT",
+        "subject": "Оплата приложенных счетов",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Счета или платёжные поручения не распознаны"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
@@ -2095,7 +2160,7 @@
   },
   {
     "package_id": "Договор 3 / Принятый",
-    "generated_at": "2026-12-13T10:32:21+00:00",
+    "generated_at": "2026-12-13T10:34:41+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2155,8 +2220,8 @@
       "findings": 0,
       "by_severity": {},
       "checks_passed": 11,
-      "checks_skipped": 20,
-      "checks_total": 31,
+      "checks_skipped": 21,
+      "checks_total": 32,
       "warnings": [
         "Финансовая таблица не разобрана"
       ]
@@ -2404,6 +2469,14 @@
         "skipped_reason": "Платёжные поручения не найдены"
       },
       {
+        "check_id": "C39_INVOICE_PAYMENT",
+        "subject": "Оплата приложенных счетов",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Счета или платёжные поручения не распознаны"
+      },
+      {
         "check_id": "C26_SCREENSHOT_DATES",
         "subject": "Даты на изображениях",
         "status": "skipped",
@@ -2415,7 +2488,7 @@
   },
   {
     "package_id": "Договор 3 / С ошибками",
-    "generated_at": "2026-12-13T10:32:22+00:00",
+    "generated_at": "2026-12-13T10:34:41+00:00",
     "tool": {
       "name": "reportaudit",
       "version": "0.1.0"
@@ -2477,8 +2550,8 @@
         "medium": 1
       },
       "checks_passed": 8,
-      "checks_skipped": 22,
-      "checks_total": 31,
+      "checks_skipped": 23,
+      "checks_total": 32,
       "warnings": [
         "Акт/УПД не содержит таблицы позиций",
         "Финансовая таблица не разобрана"
@@ -2751,6 +2824,14 @@
         "findings": 0,
         "note": "",
         "skipped_reason": "Платёжные поручения не найдены"
+      },
+      {
+        "check_id": "C39_INVOICE_PAYMENT",
+        "subject": "Оплата приложенных счетов",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Счета или платёжные поручения не распознаны"
       },
       {
         "check_id": "C26_SCREENSHOT_DATES",

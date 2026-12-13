@@ -32,7 +32,7 @@ from ..norm.ru import normalize, prepare
 TOLERANCE = Decimal("0.01")
 
 _PP_REF_RE = re.compile(r"п\s*/\s*п\s*№?\s*(\d{2,6})", re.IGNORECASE)
-_INVOICE_REF_RE = re.compile(r"сч[её]т\s*№\s*([\w\-/]{3,})", re.IGNORECASE)
+_INVOICE_REF_RE = re.compile(r"сч(?:[её]т)?\s*\.?\s*№\s*([\w\-/]{3,})", re.IGNORECASE)
 _OFFER_REF_RE = re.compile(r"оферт\w*\s*№\s*([\w\-/]{4,})", re.IGNORECASE)
 _ACT_REF_RE = re.compile(r"акт\s*№\s*(\d{1,6})", re.IGNORECASE)
 _DOC_NUMBER_RE = re.compile(r"№\s*([\w\-/]{3,})")
@@ -350,7 +350,7 @@ def check_explanatory_amount(ctx: AuditContext) -> CheckResult:
 
 
 _NOTE_DATE_RE = re.compile(r"бух\.?\s*справк\w*\s*от\s*([\d.]{8,10})", re.IGNORECASE)
-_PURPOSE_INVOICE_RE = re.compile(r"сч[её]т?\s*\.?\s*№\s*([\w\-/]{3,})", re.IGNORECASE)
+_PURPOSE_INVOICE_RE = re.compile(r"сч(?:[её]т)?\s*\.?\s*№\s*([\w\-/]{3,})", re.IGNORECASE)
 
 
 def check_note_date(ctx: AuditContext) -> CheckResult:
@@ -461,6 +461,52 @@ def check_purpose_invoice(ctx: AuditContext) -> CheckResult:
     return result
 
 
+def check_invoice_payment(ctx: AuditContext) -> CheckResult:
+    """К приложенному счёту есть платёжное поручение на его оплату."""
+    result = CheckResult(check_id="C39_INVOICE_PAYMENT", subject="Оплата приложенных счетов")
+    invoices = _docs_of(ctx, INVOICE)
+    orders = _docs_of(ctx, PAYMENT_ORDER)
+    if not invoices or not orders:
+        result.skipped_reason = "Счета или платёжные поручения не распознаны"
+        return result
+
+    paid: set[str] = set()
+    for order in orders:
+        for match in _PURPOSE_INVOICE_RE.finditer(order.purpose or ""):
+            paid.add(re.sub(r"[^0-9A-Za-zА-Яа-я]", "", match.group(1)).lstrip("0"))
+
+    checked = 0
+    for invoice in invoices:
+        if not invoice.number:
+            continue
+        checked += 1
+        number = re.sub(r"[^0-9A-Za-zА-Яа-я]", "", invoice.number).lstrip("0")
+        if number in paid:
+            continue
+        result.findings.append(
+            Finding(
+                check_id=result.check_id,
+                category="unconfirmed",
+                title=f"К счёту № {invoice.number} не приложено платёжное поручение",
+                explanation=(
+                    f"В финансовом отчёте приложен счёт № {invoice.number} "
+                    f"(стр. {invoice.page}) на сумму {money(invoice.amount)}, но ни одно "
+                    f"платёжное поручение в отчёте на этот счёт не ссылается. "
+                    f"Расход не подтверждён оплатой."
+                ),
+                severity="high",
+                confidence=0.65,
+                evidence=[_ev(ctx.fin_doc, invoice, f"счёт № {invoice.number}")],
+                values={"invoice": invoice.number, "amount": str(invoice.amount)},
+            )
+        )
+    if checked == 0:
+        result.skipped_reason = "Номера счетов не распознаны"
+        return result
+    result.ok = not result.findings
+    return result
+
+
 ALL_PRIMARY_CHECKS = (
     check_primary_present,
     check_primary_amount,
@@ -469,4 +515,5 @@ ALL_PRIMARY_CHECKS = (
     check_explanatory_amount,
     check_note_date,
     check_purpose_invoice,
+    check_invoice_payment,
 )
