@@ -4,6 +4,8 @@
 
 **[Результаты работы](docs/RESULTS.md) · [Как устроен аудитор и почему выбраны эти решения](docs/ARCHITECTURE.md) · [Замечания JSON](out/findings.json) · [Оценка по пунктам](out/evaluation.json)**
 
+**Материалы к защите:** [итоговый отчёт](docs/defense/Сверка_итоговый_отчет.pdf) ([DOCX](docs/defense/Сверка_итоговый_отчет.docx)) · [презентация](docs/defense/Сверка_презентация.pdf) ([PPTX](docs/defense/Сверка_презентация.pptx)) · [демонстрация](docs/defense/Сверка_демо.mp4) · [список и статус материалов](docs/SUBMISSION.md)
+
 ## Посмотреть без установки
 
 Скачайте репозиторий, распакуйте его и откройте [out/report.html](out/report.html) в браузере. На GitHub файл отображается как исходный код. В локальной копии интерфейс работает без сервера и интернета. Введите «объём в акте», откройте фрагмент, оставьте комментарий и сохраните HTML через «Экспорт». Для проверки задач и чеков есть [другой готовый отчёт](out/examples/report.html).
@@ -51,7 +53,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m reportaudit analyze data/raw --out work/audit
 & $py -m reportaudit evaluate data/raw "data/raw/Комментарии по договорам.docx" --out work/score
 & $py -m reportaudit find "examples/Сверка задач" --json
-& $py -m pip install pytest
+& $py -m pip install -r requirements-dev.txt -c constraints.txt
 & $py -m pytest -q
 ```
 
@@ -62,8 +64,8 @@ $py = ".\.venv\Scripts\python.exe"
 ```sh
 docker compose build web
 docker compose up web
-docker compose run --rm audit
-docker compose run --rm evaluate
+docker compose --profile cli run --rm audit
+docker compose --profile eval run --rm evaluate
 ```
 
 Для первой сборки нужен доступ к реестру образов и PyPI. Веб-интерфейс публикуется только на 127.0.0.1:8765. CLI-сервисы используют `network_mode: none` и пишут в `out`. Документы подключаются отдельным томом для чтения. Остановить сервер можно командой `docker compose down`.
