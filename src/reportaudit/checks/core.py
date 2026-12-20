@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 
 from ..audit import AuditContext, doc_label, document_period, normalize_name
@@ -304,6 +305,7 @@ def check_act_row_arithmetic(ctx: AuditContext) -> CheckResult:
     for label, qty, price, cost, suffix in (
         ("план", "qty", "price", "cost", ""),
         ("факт", "qty_fact", "price_fact", "cost_fact", " (фактически оказано)"),
+        ("УПД", "qty_fact", "net_price", "net_cost", " (без НДС)"),
     ):
         for item in ctx.act.items:
             q = getattr(item, qty)
@@ -439,6 +441,8 @@ def check_vat(ctx: AuditContext) -> CheckResult:
         if "не облагается" in normalize(doc.text[:4000] if doc else ""):
             continue
         checked += 1
+        if ctx.act and doc is ctx.act_doc and ctx.act.tax_rate is not None:
+            rate = ctx.act.tax_rate
         expected = vat_from_gross(gross, rate)
         if abs(expected - vat) > Decimal("0.02"):
             result.findings.append(
@@ -488,24 +492,20 @@ def check_period_consistency(ctx: AuditContext) -> CheckResult:
         result.skipped_reason = "Период указан менее чем в двух документах"
         return result
 
-    # Опорным считается период, который подтверждают большинство документов:
-    # если один документ выбивается из комплекта, виноват именно он, а не
-    # остальные. При равенстве голосов берётся период первого документа.
-    votes: dict[int, int] = {}
-    for _label, period, _doc in known:
-        votes[period.start.month] = votes.get(period.start.month, 0) + 1
-    reference_month = max(votes, key=lambda month: (votes[month], -[p.start.month for _, p, _ in known].index(month)))
-    reference = next(item for item in known if item[1].start.month == reference_month)
-    base_label, base_period, base_doc = reference
+    # Та же опора, что используется для первички и содержательного отчёта.
+    reference = ctx.period if ctx.period and ctx.period.start else known[0][1]
+    _, base_period, base_doc = next((item for item in known if item[1] == reference), known[0])
 
-    for label, period, doc in known:
-        if doc is base_doc:
-            continue
-        if base_period is None or period is None:
-            continue
-        # Год в обезличенных документах может быть смещён, поэтому
-        # основным признаком периода считаем месяц.
-        if base_period.start.month == period.start.month:
+    def matches(p):
+        # Если в назначении указан только месяц, год выставления счёта не
+        # доказывает год оказания услуги.
+        if p.year_inferred or base_period.year_inferred:
+            return p.start.month == base_period.start.month
+        return p.same_month(base_period)
+
+    votes = sum(matches(period) for _, period, _ in known)
+    for _, period, doc in known:
+        if matches(period):
             continue
         result.findings.append(
             Finding(
@@ -514,8 +514,8 @@ def check_period_consistency(ctx: AuditContext) -> CheckResult:
                 title=f"Отчётный период в документе «{doc_label(doc)}» не совпадает с остальными",
                 explanation=(
                     f"В документе «{doc_label(doc)}» отчётный период — {period.label}, "
-                    f"а остальные документы комплекта указывают {base_period.label}. "
-                    f"Один комплект не может относиться к разным периодам."
+                    f"а в документе «{doc_label(base_doc)}» — {base_period.label}. "
+                    "Сверьте оба периода с условиями договора."
                 ),
                 severity="high",
                 confidence=0.85,
@@ -526,7 +526,7 @@ def check_period_consistency(ctx: AuditContext) -> CheckResult:
                 values={
                     "document_period": period.to_dict(),
                     "reference_period": base_period.to_dict(),
-                    "documents_in_period": votes.get(base_period.start.month, 0),
+                    "documents_in_period": votes,
                 },
             )
         )
@@ -642,6 +642,17 @@ def check_fin_positions(ctx: AuditContext) -> CheckResult:
         result.skipped_reason = "Нужны финансовая таблица и калькуляция"
         return result
     if len(ctx.fin.rows) < 2:
+        if (ctx.fin.rows and re.fullmatch(r"\d+(?:\.\d+)*\s*[-–]\s*\d+(?:\.\d+)*", ctx.fin.rows[0].number)
+                and len(ctx.calc.items) >= 2):
+            row = ctx.fin.rows[0]
+            result.findings.append(Finding(
+                result.check_id, "structure", "В финансовой таблице объединены позиции калькуляции",
+                f"Вместо {len(ctx.calc.items)} позиций указана одна строка «{row.name}» "
+                f"с диапазоном {row.number} и единицей «{row.unit}». "
+                "По п. 5.3.2 регламента проверьте нумерацию, единицы и разбивку стоимости.",
+                "high", .94, _clean([_ev(ctx.fin_doc, row.anchor, "Объединённая позиция")]),
+                values={"row": row.number, "planned": len(ctx.calc.items), "unit": row.unit}))
+            return result
         result.skipped_reason = "Финансовая таблица разобрана частично"
         return result
 
@@ -762,7 +773,7 @@ def check_act_vs_fin(ctx: AuditContext) -> CheckResult:
         result.skipped_reason = "Финансовая таблица разобрана частично"
         return result
     act_fact = ctx.act.total_fact or ctx.act.payable
-    fin_fact = ctx.fin.total_fact
+    fin_fact = ctx.fin.accepted if ctx.fin.accepted is not None else ctx.fin.total_fact
     if act_fact is None or fin_fact is None:
         result.skipped_reason = "Не удалось определить фактические суммы"
         return result
@@ -904,8 +915,8 @@ def check_act_names_vs_calc(ctx: AuditContext) -> CheckResult:
             title="Состав услуг в акте/УПД не соответствует калькуляции",
             explanation=(
                 f"В калькуляции {len(calc_names)} позиций, а в документе «{ctx.act_doc.name}» "
-                f"ни одна из них не воспроизводится: наименования услуг, единицы измерения "
-                f"и количество не совпадают с калькуляцией (Приложение № 2 к договору)."
+                f"найдено совпадающих наименований — {matched}. "
+                "Проверьте единицы измерения, количество и разбивку сумм по позициям."
             ),
             severity="high",
             confidence=0.65,

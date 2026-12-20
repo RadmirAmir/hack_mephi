@@ -21,31 +21,15 @@ from .runner import AuditReport, run_audit
 
 
 def _pick_packages(root: str, name_filter: str | None) -> list[Package]:
-    packages, _reference = discover(root)
-    if name_filter:
-        lowered = name_filter.lower()
-        packages = [p for p in packages if lowered in p.package_id.lower()]
+    packages, _reference = discover(root, name_filter=name_filter)
     return packages
 
 
 def _single_package(path: str) -> Package:
-    from .io.load import _load_package_tree
-    from .io.pdf import load_pdf
-
-    if os.path.isdir(path):
-        packages = _load_package_tree(path)
-        if len(packages) == 1:
-            return packages[0]
-        if packages:
-            return packages[0]
-        documents = [
-            load_pdf(os.path.join(path, f))
-            for f in sorted(os.listdir(path))
-            if f.lower().endswith(".pdf")
-        ]
-        return Package(package_id=os.path.basename(path).rstrip("\\/"), root=path, documents=documents)
-    document = load_pdf(path)
-    return Package(package_id=os.path.splitext(os.path.basename(path))[0], root=path, documents=[document])
+    packages = discover(path)[0]
+    if len(packages) != 1:
+        raise ValueError("Команда find ожидает один комплект. Для нескольких используйте analyze.")
+    return packages[0]
 
 
 def _print_report(report: AuditReport) -> None:
@@ -79,13 +63,13 @@ def _print_report(report: AuditReport) -> None:
         print(f"[{finding.finding_id}] {finding.severity.upper():8} ({finding.confidence:.2f}) {finding.title}")
         print(f"    {finding.explanation}")
         for evidence in finding.evidence:
-            page = f"стр. {evidence.page}" if evidence.page else ""
+            page = evidence.location or (f"стр. {evidence.page}" if evidence.page else "")
             print(f"    → {evidence.doc_name} {page}: {evidence.quote[:150]}")
 
     print("-" * 78)
     passed = [c for c in report.checks if c.ok]
     skipped = [c for c in report.checks if c.skipped_reason]
-    print(f"Проверок выполнено: {len(report.checks)}, без нарушений: {len(passed)}, пропущено: {len(skipped)}")
+    print(f"Проверок выполнено: {len(report.checks)-len(skipped)}, без замечаний: {len(passed)}, пропущено: {len(skipped)}")
     for check in skipped:
         print(f"    пропуск: {check.check_id} — {check.skipped_reason}")
     print(f"ИТОГО: {len(report.findings)} замечаний ({report.severity_summary()})")
@@ -146,9 +130,10 @@ def cmd_find(args: argparse.Namespace) -> int:
     package = _single_package(args.path)
     vision = _vision_session(args)
     report = run_audit(package, vision=vision)
-    _print_report(report)
     if args.json:
         print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        _print_report(report)
     return 0
 
 
@@ -167,7 +152,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 
 
 def cmd_list(args: argparse.Namespace) -> int:
-    packages, reference = discover(args.path)
+    packages, reference = discover(args.path, allow_ocr=False)
     print(f"Комплектов: {len(packages)}")
     for package in packages:
         roles = ", ".join(sorted({d.grouped_as for d in package.documents}))
@@ -216,6 +201,13 @@ def build_parser() -> argparse.ArgumentParser:
         description="AI-аудитор отчётной документации: проверка комплектов документов",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+    server = subparsers.add_parser("serve", help="открыть локальный интерфейс проверки")
+    server.add_argument("--port", type=int, default=8765)
+    server.add_argument("--data", default="data/raw")
+    server.add_argument("--examples", default="examples")
+    server.add_argument("--demo-report", default="out/report.html")
+    server.add_argument("--cache", default=None, help="кэш OCR только для встроенных примеров")
+    server.set_defaults(func=cmd_serve)
 
     analyze = subparsers.add_parser("analyze", help="проверить все комплекты в каталоге")
     analyze.add_argument("path", help="корень с комплектами документов")
@@ -247,7 +239,16 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (OSError, ValueError) as exc:
+        print(f"Проверка не запущена · {exc}", file=sys.stderr)
+        return 2
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    from .web import serve
+    return serve(args)
 
 
 if __name__ == "__main__":

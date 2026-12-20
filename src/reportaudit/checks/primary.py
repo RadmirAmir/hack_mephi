@@ -116,7 +116,8 @@ def check_primary_present(ctx: AuditContext) -> CheckResult:
                     ),
                     severity="medium",
                     confidence=0.6,
-                    evidence=[],
+                    evidence=[Evidence(ctx.fin_doc.doc_id, ctx.fin_doc.name, ctx.fin_doc.grouped_as,
+                                       row.page, row.docs, row.anchor.bbox, f"Строка {row.number}")],
                     values={"act": ref, "row": row.number},
                 )
             )
@@ -177,7 +178,10 @@ def check_primary_amount(ctx: AuditContext) -> CheckResult:
                 pairs.append((INVOICE, doc))
         if not pairs:
             continue
-        # Один документ на строку: несколько означает неоднозначную связку.
+        # Сумма акта отражает стоимость оказанных услуг. Счёт может включать аванс.
+        acts = [(k, d) for k, d in pairs if k in (ACT, UPD)]
+        if acts:
+            pairs = acts
         unique = {(kind, doc.number): doc for kind, doc in pairs}
         if len(unique) != 1:
             continue
@@ -419,21 +423,18 @@ def check_purpose_invoice(ctx: AuditContext) -> CheckResult:
         result.skipped_reason = "Платёжные поручения не найдены"
         return result
 
-    # Все номера документов, которые вообще встречаются в отчёте.
-    known: set[str] = set()
-    for doc in (ctx.primary or []):
-        if doc.number:
-            known.add(re.sub(r"[^0-9A-Za-zА-Яа-я]", "", doc.number).lstrip("0"))
-    text = normalize(ctx.fin_doc.text)
-    for match in re.finditer(r"№\s*([\w\-/]{3,})", prepare(ctx.fin_doc.text)):
-        known.add(re.sub(r"[^0-9A-Za-zА-Яа-я]", "", match.group(1)).lstrip("0"))
+    # Упоминание номера в самом платеже не подтверждает наличие счёта.
+    known = {re.sub(r"\W", "", d.number).lstrip("0") for d in _docs_of(ctx, INVOICE, INVOICE_OFFER)
+             if d.number}
 
     checked = 0
     for order in orders:
         purpose = order.purpose or ""
         match = _PURPOSE_INVOICE_RE.search(purpose)
-        if not match:
+        if not match or len(match[1]) > 14:
             continue
+        if order.doc_date and ctx.period and ctx.period.start and order.doc_date < ctx.period.start:
+            continue  # Платёж целиком за прошлый период проверяет C18.
         checked += 1
         number = re.sub(r"[^0-9A-Za-zА-Яа-я]", "", match.group(1)).lstrip("0")
         if number in known:

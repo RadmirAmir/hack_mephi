@@ -19,7 +19,7 @@ DOC_KINDS = {
     "финансовый": "financial_report",
 }
 
-_PAGE_RE = re.compile(r"с\.\s*(\d{1,3})")
+_PAGE_RE = re.compile(r"(?<!\w)[сc]\.\s*(\d{1,3})", re.I)
 _CONTRACT_RE = re.compile(r"^договор\s+(\d+)\s*$", re.IGNORECASE)
 
 
@@ -68,7 +68,6 @@ def load_gold(path: str) -> GoldSet:
     gold = GoldSet()
     contract = ""
     doc_kind = ""
-    last_page: int | None = None
     for raw in paragraphs:
         match = _CONTRACT_RE.match(raw)
         if match:
@@ -79,21 +78,15 @@ def load_gold(path: str) -> GoldSet:
         kind = _doc_kind(raw)
         if kind is not None and contract:
             doc_kind = kind
-            page_match = _PAGE_RE.search(raw)
-            last_page = int(page_match.group(1)) if page_match else None
             remainder = raw.split(":", 1)[1].strip() if ":" in raw else ""
             if remainder:
                 _add(gold, contract, doc_kind, raw, remainder)
             continue
 
         if contract and doc_kind and raw.lower().startswith(("-", "–", "—")):
-            page_match = _PAGE_RE.search(raw)
-            if page_match:
-                last_page = int(page_match.group(1))
             body = raw.lstrip("-–— ").strip()
-            if last_page and not page_match and not _PAGE_RE.search(body):
-                body = f"с. {last_page} – {body}"
-            _add(gold, contract, doc_kind, body, body.split("–", 1)[-1].strip() if "–" in body else body)
+            cleaned = re.sub(r"^[сc]\.\s*\d+(?:[-–]\d+)?(?:\s*\([^)]*\))?\s*[–—-]\s*", "", body, flags=re.I)
+            _add(gold, contract, doc_kind, body, cleaned)
     return gold
 
 

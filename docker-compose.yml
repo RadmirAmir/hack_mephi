@@ -1,20 +1,43 @@
+x-core: &core
+  build: .
+  image: reportaudit:1.0
+  pull_policy: never
+
+x-cli: &cli
+  <<: *core
+  network_mode: none
+  volumes:
+    - ./data:/app/data:ro
+    - ./out:/app/out
+
 services:
-  # Основной сценарий: без VLM. Работает на любом ноутбуке, быстро.
-  audit:
-    build: .
-    image: reportaudit:latest
+  web:
+    <<: *core
+    ports:
+      - "127.0.0.1:8765:8765"
+    networks: [local]
     volumes:
       - ./data:/app/data:ro
-      - ./out:/app/out
+      - ./out:/app/out:ro
+    command: ["serve"]
+
+  audit:
+    <<: *cli
+    profiles: ["cli"]
     command: ["analyze", "data/raw", "--out", "out"]
 
-  # Тот же аудит плюс проверка изображений локальной VLM.
-  # Требует скачанные веса в ./models (например, Qwen2.5-VL-3B).
+  evaluate:
+    <<: *cli
+    profiles: ["eval"]
+    command: ["evaluate", "data/raw", "data/raw/Комментарии по договорам.docx", "--out", "out"]
+
   audit-vlm:
     build:
       context: .
       dockerfile: Dockerfile.vlm
-    image: reportaudit:vlm
+    image: reportaudit:vlm-1.0
+    pull_policy: never
+    network_mode: none
     profiles: ["vlm"]
     volumes:
       - ./data:/app/data:ro
@@ -24,11 +47,6 @@ services:
       REPORTAUDIT_VLM_MODEL: /app/models/Qwen2.5-VL-3B
     command: ["analyze", "data/raw", "--out", "out", "--vlm", "--vlm-pages", "40"]
 
-  evaluate:
-    build: .
-    image: reportaudit:latest
-    profiles: ["eval"]
-    volumes:
-      - ./data:/app/data:ro
-      - ./out:/app/out
-    command: ["evaluate", "data/raw", "data/raw/Комментарии по договорам.docx", "--out", "out"]
+networks:
+  local:
+    internal: true

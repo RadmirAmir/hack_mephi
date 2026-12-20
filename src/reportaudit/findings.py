@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-RULE_VERSION = "0.1.0"
+RULE_VERSION = "1.0.0"
 
 # Критичность: насколько сильно замечание влияет на приёмку отчётности.
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
@@ -38,6 +38,11 @@ CATEGORY_LABEL = {
     "duplicate": "Дублирование",
     "content": "Содержательное расхождение",
     "extraction": "Ограничение проверки",
+    "deadline": "Расхождение сроков",
+    "name_mismatch": "Наименование задачи",
+    "category_mismatch": "Категория работ",
+    "rate_mismatch": "Ставка",
+    "anomaly": "Числовая аномалия",
 }
 
 
@@ -53,6 +58,7 @@ class Evidence:
     bbox: tuple[float, float, float, float] | None = None
     # Короткая подпись, что именно здесь находится: «сумма», «период», «позиция 3».
     label: str = ""
+    location: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -63,6 +69,7 @@ class Evidence:
             "quote": self.quote,
             "bbox": [round(v, 1) for v in self.bbox] if self.bbox else None,
             "label": self.label,
+            "location": self.location or (f"Стр. {self.page}" if self.page else ""),
         }
 
 
@@ -98,6 +105,18 @@ class Finding:
         return (SEVERITY_ORDER.get(self.severity, 9), -self.confidence, self.check_id)
 
     def to_dict(self) -> dict[str, Any]:
+        guidance = {
+            "arithmetic": "Пересчитайте строку и итог. Запросите уточнённый расчёт у исполнителя.",
+            "amount_mismatch": "Сверьте суммы с первичными документами и запросите пояснение разницы.",
+            "unconfirmed": "Запросите документ, который подтверждает расход за проверяемый период.",
+            "period_mismatch": "Уточните период оказания услуг и проверьте дату в оригинале.",
+            "duplicate": "Убедитесь, что одна операция не учтена дважды.",
+            "id_mismatch": "Сопоставьте реквизиты с исходной заявкой и договором.",
+            "missing_item": "Запросите подтверждение выполнения или согласованное изменение объёма работ.",
+            "extra_item": "Проверьте, согласовано ли расширение перечня работ.",
+            "hours_mismatch": "Сверьте объём с табелем и согласованной калькуляцией.",
+            "anomaly": "Уточните единицы измерения и проверьте исходный ввод.",
+        }
         return {
             "id": self.finding_id,
             "check_id": self.check_id,
@@ -109,6 +128,8 @@ class Finding:
             "confidence": round(self.confidence, 2),
             "explanation": self.explanation,
             "recommendation": self.recommendation,
+            "review_hint": guidance.get(self.category, "Сверьте приведённые фрагменты и уточните расхождение у исполнителя.")
+            if self.recommendation == "manual_review" else self.recommendation,
             "values": self.values,
             "evidence": [e.to_dict() for e in self.evidence],
             "rule_version": self.rule_version,

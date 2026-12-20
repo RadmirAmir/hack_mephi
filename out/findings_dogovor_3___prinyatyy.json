@@ -1,20 +1,24 @@
 {
   "package_id": "Договор 3 / Принятый",
-  "generated_at": "2026-12-13T10:55:30+00:00",
+  "generated_at": "2026-12-20T16:10:08+00:00",
   "tool": {
     "name": "reportaudit",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "environment": {
-    "python": "3.12.14",
-    "platform": "Windows-11-10.0.26200-SP0"
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26300-SP0"
   },
   "documents": [
     {
       "doc_id": "Договор 3",
       "name": "Договор 3.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\Договор 3.pdf",
+      "path": "data\\raw\\Договор 3\\Договор 3.pdf",
       "role": "contract",
+      "kind": "pdf",
+      "sha256": "12488a83b69d4f8dab5be8c3beb6000f08e12797591878bca3c7b5002229c3f0",
+      "records": 0,
+      "images": 0,
       "pages": 26,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -22,17 +26,25 @@
     {
       "doc_id": "Содержательный отчет",
       "name": "Содержательный отчет.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\Принятый\\Содержательный отчет.pdf",
+      "path": "data\\raw\\Договор 3\\Принятый\\Содержательный отчет.pdf",
       "role": "content_report",
+      "kind": "pdf",
+      "sha256": "ed61fa65dce7a02a469554b625967e913a5921bd835405a7c1572b1d25e23324",
+      "records": 0,
+      "images": 101,
       "pages": 45,
       "has_text_layer": false,
-      "ocr_pages": 0
+      "ocr_pages": 2
     },
     {
       "doc_id": "Счет-фактура и УПД",
       "name": "Счет-фактура и УПД.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\Принятый\\Счет-фактура и УПД.pdf",
+      "path": "data\\raw\\Договор 3\\Принятый\\Счет-фактура и УПД.pdf",
       "role": "upd",
+      "kind": "pdf",
+      "sha256": "75a2c67b20111349e761ed75cdf61bfa34a6b1955205f0239315771741d7d0c4",
+      "records": 0,
+      "images": 0,
       "pages": 2,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -40,31 +52,409 @@
     {
       "doc_id": "Финансовый отчет",
       "name": "Финансовый отчет.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\Принятый\\Финансовый отчет.pdf",
+      "path": "data\\raw\\Договор 3\\Принятый\\Финансовый отчет.pdf",
       "role": "financial_report",
+      "kind": "pdf",
+      "sha256": "224938a4bbbf9fd7c2de4afce9a79143cf3cfd5b16914715d61be39d7a998b10",
+      "records": 0,
+      "images": 22,
       "pages": 19,
       "has_text_layer": false,
-      "ocr_pages": 0
+      "ocr_pages": 12
     }
   ],
   "extracted": {
-    "contract_number": "",
+    "contract_number": "К26-55",
     "contract_price": "10210878",
     "period": null,
     "calculation_items": 5,
-    "act_items": 4,
-    "fin_rows": 0,
-    "invoice_amount": null
+    "act_items": 5,
+    "fin_rows": 5,
+    "invoice_amount": null,
+    "tasks": [],
+    "task_links": [],
+    "matching": "",
+    "numbers": {},
+    "calculation": [
+      {
+        "number": "1",
+        "name": "Аренда необорудованной выставочной площади",
+        "unit": "кв.м.",
+        "qty": "126",
+        "price": "62664.00",
+        "cost": "7895664.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            229.8,
+            542.5,
+            257.9
+          ],
+          "quote": "1 | Аренда необорудованной выставочной площади | кв.м. | 126 | 62 664,00 | 7 895 664,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "2",
+        "name": "Конфигурация 3 открытые стороны (полуостров)",
+        "unit": "кв.м.",
+        "qty": "42",
+        "price": "9365.00",
+        "cost": "393330.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            257.9,
+            538.0,
+            286.0
+          ],
+          "quote": "2 | Конфигурация 3 открытые стороны (полуостров) | кв.м. | 42 | 9 365,00 | 393 330,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "3",
+        "name": "Конфигурация 4 открытые стороны (остров)",
+        "unit": "кв.м.",
+        "qty": "84",
+        "price": "11706.00",
+        "cost": "983304.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            286.0,
+            538.0,
+            314.2
+          ],
+          "quote": "3 | Конфигурация 4 открытые стороны (остров) | кв.м. | 84 | 11 706,00 | 983 304,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "4",
+        "name": "Организационный сбор участника (основной экспонент)",
+        "unit": "услуга",
+        "qty": "1",
+        "price": "84700.00",
+        "cost": "84700.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            314.2,
+            535.0,
+            342.2
+          ],
+          "quote": "4 | Организационный сбор участника (основной экспонент) | услуга | 1 | 84 700,00 | 84 700,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "5",
+        "name": "Регистрационный взнос за дополнительные компании",
+        "unit": "услуга",
+        "qty": "20",
+        "price": "42694.00",
+        "cost": "853880.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            342.2,
+            538.0,
+            370.3
+          ],
+          "quote": "5 | Регистрационный взнос за дополнительные компании | услуга | 20 | 42 694,00 | 853 880,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      }
+    ],
+    "act": [
+      {
+        "number": "1",
+        "name": "Аренда необорудованной выставочной площади",
+        "unit": "м2",
+        "qty": null,
+        "price": null,
+        "cost": null,
+        "qty_fact": "126",
+        "price_fact": null,
+        "cost_fact": "7895664.00",
+        "page": 1,
+        "anchor": {
+          "page": 1,
+          "bbox": [
+            26.6,
+            271.7,
+            780.5,
+            289.7
+          ],
+          "quote": "00-00000750 | 1 | Аренда необорудованной выставочной площади | - | 055 | м2 | 126 | 59 680.00 | 7 519 680.00 | без акциза | 5% | 375 984.00 | 7 895 664.00 | - | - | -"
+        },
+        "net_price": "59680.00",
+        "net_cost": "7519680.00",
+        "tax": "375984.00"
+      },
+      {
+        "number": "2",
+        "name": "Конфигурация 3 открытые стороны (полуостров)",
+        "unit": "м2",
+        "qty": null,
+        "price": null,
+        "cost": null,
+        "qty_fact": "42",
+        "price_fact": null,
+        "cost_fact": "393330.00",
+        "page": 1,
+        "anchor": {
+          "page": 1,
+          "bbox": [
+            26.6,
+            289.7,
+            780.5,
+            307.7
+          ],
+          "quote": "00-00000750 | 2 | Конфигурация 3 открытые стороны (полуостров) | - | 055 | м2 | 42 | 8 919.05 | 374 600.00 | без акциза | 5% | 18 730.00 | 393 330.00 | - | - | -"
+        },
+        "net_price": "8919.05",
+        "net_cost": "374600.00",
+        "tax": "18730.00"
+      },
+      {
+        "number": "3",
+        "name": "Конфигурация 4 открытые стороны (остров)",
+        "unit": "м2",
+        "qty": null,
+        "price": null,
+        "cost": null,
+        "qty_fact": "84",
+        "price_fact": null,
+        "cost_fact": "983304.00",
+        "page": 1,
+        "anchor": {
+          "page": 1,
+          "bbox": [
+            26.6,
+            307.7,
+            780.5,
+            325.7
+          ],
+          "quote": "00-00000750 | 3 | Конфигурация 4 открытые стороны (остров) | - | 055 | м2 | 84 | 11 148.57 | 936 480.00 | без акциза | 5% | 46 824.00 | 983 304.00 | - | - | -"
+        },
+        "net_price": "11148.57",
+        "net_cost": "936480.00",
+        "tax": "46824.00"
+      },
+      {
+        "number": "4",
+        "name": "Организационный сбор участника (основной экспонент)",
+        "unit": "услуга",
+        "qty": null,
+        "price": null,
+        "cost": null,
+        "qty_fact": "1",
+        "price_fact": null,
+        "cost_fact": "84700.00",
+        "page": 1,
+        "anchor": {
+          "page": 1,
+          "bbox": [
+            26.6,
+            325.7,
+            780.5,
+            343.7
+          ],
+          "quote": "00-00000749 | 4 | Организационный сбор участника (основной экспонент) | - | - | услуга | 1 | 80 666.67 | 80 666.67 | без акциза | 5% | 4 033.33 | 84 700.00 | - | - | -"
+        },
+        "net_price": "80666.67",
+        "net_cost": "80666.67",
+        "tax": "4033.33"
+      },
+      {
+        "number": "5",
+        "name": "Регистрационный взнос за дополнительные компании",
+        "unit": "услуга",
+        "qty": null,
+        "price": null,
+        "cost": null,
+        "qty_fact": "20",
+        "price_fact": null,
+        "cost_fact": "853880.00",
+        "page": 2,
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            26.6,
+            14.4,
+            780.5,
+            32.4
+          ],
+          "quote": "00-00000749 | 5 | Регистрационный взнос за дополнительные компании | - | - | услуга | 20 | 40 660.95 | 813 219.05 | без акциза | 5% | 40 660.95 | 853 880.00 | - | - | -"
+        },
+        "net_price": "40660.95",
+        "net_cost": "813219.05",
+        "tax": "40660.95"
+      }
+    ],
+    "expenses": [
+      {
+        "number": "1",
+        "name": "Аренда необорудованной выставочной площади",
+        "unit": "кв.м.",
+        "qty": "126",
+        "calc_cost": "7895664.00",
+        "docs": "Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 (с переводом), Поручение на перевод иностранной валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026",
+        "fact_cost": null,
+        "pages": "3-19",
+        "contractor": "Shenzhen Pusi International Exhibition Company Limited",
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            56.9,
+            174.7,
+            775.0,
+            193.6
+          ],
+          "quote": "1 | Аренда необорудованной выставочной площади | кв.м. | 126 | 7 895 664,00 | Договор № SIAL-01 | 126"
+        },
+        "page": 2,
+        "currency": "RUB"
+      },
+      {
+        "number": "2",
+        "name": "Конфигурация 3 открытые стороны (полуостров)",
+        "unit": "кв.м.",
+        "qty": "42",
+        "calc_cost": "393330.00",
+        "docs": "Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 (с переводом), Поручение на перевод иностранной валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026",
+        "fact_cost": null,
+        "pages": "3-19",
+        "contractor": "Shenzhen Pusi International Exhibition Company Limited",
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            56.9,
+            193.6,
+            775.0,
+            212.6
+          ],
+          "quote": "2 | Конфигурация 3 открытые стороны (полуостров) | кв.м. | 42 | 393 330,00 | от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет | 42"
+        },
+        "page": 2,
+        "currency": "RUB"
+      },
+      {
+        "number": "3",
+        "name": "Конфигурация 4 открытые стороны (остров)",
+        "unit": "кв.м.",
+        "qty": "84",
+        "calc_cost": "983304.00",
+        "docs": "Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 (с переводом), Поручение на перевод иностранной валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026",
+        "fact_cost": null,
+        "pages": "3-19",
+        "contractor": "Shenzhen Pusi International Exhibition Company Limited",
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            56.9,
+            212.6,
+            775.0,
+            231.4
+          ],
+          "quote": "3 | Конфигурация 4 открытые | кв.м. | 84 | 983 304,00 | № 2026041601 от 16.04.2026 | 84 | Shenzhen Pusi 1. | стороны (остров) | (с переводом), Поручение | 9 843 661,09 | 3-19 | International Exhibition | 10 210 878,00"
+        },
+        "page": 2,
+        "currency": "RUB"
+      },
+      {
+        "number": "4",
+        "name": "Организационный сбор участника (основной экспонент)",
+        "unit": "услуга",
+        "qty": "1",
+        "calc_cost": "84700.00",
+        "docs": "Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 (с переводом), Поручение на перевод иностранной валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026",
+        "fact_cost": null,
+        "pages": "3-19",
+        "contractor": "Shenzhen Pusi International Exhibition Company Limited",
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            56.9,
+            233.4,
+            775.0,
+            259.5
+          ],
+          "quote": "Организационный сбор | на перевод иностранной | Company Limited 4 | участника (основной экспонент) | услуга | 1 | 84 700,00 | валюты № 1 от 23.04.2026, Акт выполненных работ | 1"
+        },
+        "page": 2,
+        "currency": "RUB"
+      },
+      {
+        "number": "5",
+        "name": "Регистрационный взнос за дополнительные компании",
+        "unit": "услуга",
+        "qty": "20",
+        "calc_cost": "853880.00",
+        "docs": "Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 (с переводом), Поручение на перевод иностранной валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026",
+        "fact_cost": null,
+        "pages": "3-19",
+        "contractor": "Shenzhen Pusi International Exhibition Company Limited",
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            56.9,
+            259.5,
+            775.0,
+            287.6
+          ],
+          "quote": "5 | Регистрационный взнос за дополнительные компании | услуга | 20 | 853 880,00 | от 20.05.2026 к договору № SIAL-01 от 14.04.2026 | 20"
+        },
+        "page": 2,
+        "currency": "RUB"
+      }
+    ],
+    "primary": []
   },
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 11,
-    "checks_skipped": 23,
-    "checks_total": 34,
-    "warnings": [
-      "Финансовая таблица не разобрана"
-    ]
+    "checks_passed": 18,
+    "checks_skipped": 25,
+    "checks_total": 43,
+    "warnings": []
   },
   "findings": [],
   "checks": [
@@ -103,10 +493,10 @@
     {
       "check_id": "C06_VAT",
       "subject": "Расчёт НДС",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "НДС не облагается или не найден"
+      "skipped_reason": ""
     },
     {
       "check_id": "C07_AMOUNT_WORDS",
@@ -127,34 +517,34 @@
     {
       "check_id": "C09_DOC_NUMBER",
       "subject": "Реквизиты договора",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Номер договора указан менее чем в двух документах"
+      "skipped_reason": ""
     },
     {
       "check_id": "C11_FIN_SUMS",
       "subject": "Финансовая таблица: итоги",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Финансовая таблица не разобрана"
+      "skipped_reason": ""
     },
     {
       "check_id": "C12_FIN_POSITIONS",
       "subject": "Финансовая таблица: состав и порядок",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и калькуляция"
+      "skipped_reason": ""
     },
     {
       "check_id": "C13_ACT_VS_FIN",
       "subject": "Сверка акта и финансового отчёта",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны акт и финансовая таблица"
+      "skipped_reason": ""
     },
     {
       "check_id": "C14_INVOICE_VS_ACT",
@@ -167,10 +557,10 @@
     {
       "check_id": "C15_ACT_VS_CALC",
       "subject": "Сверка акта и калькуляции",
-      "status": "ok",
+      "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": ""
+      "skipped_reason": "Не удалось сопоставить позиции акта и калькуляции"
     },
     {
       "check_id": "C40_ACT_NAMES",
@@ -210,15 +600,15 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовый отчёт и его таблица"
+      "skipped_reason": "Платёжные поручения в отчёте не найдены"
     },
     {
       "check_id": "C22_CURRENCY_RATE",
       "subject": "Курс валюты при пересчёте",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Валютные расходы не обнаружены"
+      "skipped_reason": ""
     },
     {
       "check_id": "C23_REPORT_TITLE",
@@ -274,7 +664,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+      "skipped_reason": "В таблице нет ссылок на первичные документы"
     },
     {
       "check_id": "C28_PRIMARY_AMOUNT",
@@ -282,7 +672,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+      "skipped_reason": "Приложенные документы не распознаны"
     },
     {
       "check_id": "C29_TIMESHEET_PERIOD",
@@ -298,7 +688,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны финансовая таблица и первичные документы"
+      "skipped_reason": "Счета-оферты не распознаны"
     },
     {
       "check_id": "C31_EXPLANATORY",
@@ -338,7 +728,79 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Отчётный период не определён"
+      "skipped_reason": "Локальная VLM не подключена"
+    },
+    {
+      "check_id": "C43_SCAN_DATES",
+      "subject": "Даты и время на сканах отчёта",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны отчёт и период"
+    },
+    {
+      "check_id": "C44_EVENT_PHOTOS",
+      "subject": "Даты на фотографиях и календарь мероприятия в ТЗ",
+      "status": "ok",
+      "findings": 0,
+      "note": "Сопоставлено подписей · 21",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C45_DELIVERIES",
+      "subject": "Количество рассылок, детализация и акт",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет заявления о числе рассылок"
+    },
+    {
+      "check_id": "C46_STAFF_TOTAL",
+      "subject": "Затраты штатных сотрудников и расчёт справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет полной группы строк со ссылкой на справку"
+    },
+    {
+      "check_id": "C47_PAGE_REFERENCES",
+      "subject": "Страницы первичных документов в таблице",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет однозначных ссылок на страницы"
+    },
+    {
+      "check_id": "C48_TIMESHEET_ID",
+      "subject": "Номер табеля в реквизитах и в приложении",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужен единственный табель с распознанным номером"
+    },
+    {
+      "check_id": "C49_PAYMENT_BASIS",
+      "subject": "Период платежей по справке и связанному табелю",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Не определён период"
+    },
+    {
+      "check_id": "C50_SPEC_EVIDENCE",
+      "subject": "Подтверждение оплачиваемых результатов ТЗ",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет ТЗ, отчёта, финансовых строк или периода"
+    },
+    {
+      "check_id": "C51_COVERAGE",
+      "subject": "Полнота иллюстрации разделов ТЗ",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     }
   ]
 }

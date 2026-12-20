@@ -1,0 +1,7 @@
+*.onnx binary
+*.traineddata binary
+src/reportaudit/encoder/tokenizer.json -text
+*.sh text eol=lf
+*.pptx binary
+*.pdf binary
+*.mp4 binary

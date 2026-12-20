@@ -62,6 +62,7 @@ class Period:
     end: date | None
     label: str
     raw: str = ""
+    year_inferred: bool = False
 
     def overlaps(self, other: "Period") -> bool:
         if not (self.start and self.end and other.start and other.end):
@@ -78,14 +79,17 @@ class Period:
             "start": self.start.isoformat() if self.start else None,
             "end": self.end.isoformat() if self.end else None,
             "label": self.label,
+            "year_inferred": self.year_inferred,
         }
 
 
 def _month_from_stem(stem: str) -> int | None:
-    s = stem.lower().rstrip("аяьий")
+    s = stem.lower()
+    if s in {"май", "мая", "мае", "маю", "маем", "ма"}:
+        return 5
     for month, stems in MONTH_STEMS.items():
         for cand in stems:
-            if s.startswith(cand):
+            if month != 5 and s.startswith(cand):
                 return month
     return None
 
@@ -126,6 +130,11 @@ def parse_date(text: str) -> date | None:
 def parse_period(text: str) -> Period | None:
     """Понять отчётный период из свободной формулировки."""
     prepared = prepare(text)
+    pair = re.search(r"(\d{1,2}\.\d{1,2}\.\d{2,4})\s*-\s*(\d{1,2}\.\d{1,2}\.\d{2,4})", prepared)
+    if pair:
+        start, end = parse_date(pair[1]), parse_date(pair[2])
+        if start and end and start <= end:
+            return Period(start, end, f"{start:%d.%m.%Y}–{end:%d.%m.%Y}", pair[0])
 
     match = RANGE_RE.search(prepared)
     if match:

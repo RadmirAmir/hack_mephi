@@ -1,29 +1,37 @@
 {
   "package_id": "Договор 2 / Принятый",
-  "generated_at": "2026-12-13T10:55:27+00:00",
+  "generated_at": "2026-12-20T16:10:06+00:00",
   "tool": {
     "name": "reportaudit",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "environment": {
-    "python": "3.12.14",
-    "platform": "Windows-11-10.0.26200-SP0"
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26300-SP0"
   },
   "documents": [
     {
       "doc_id": "Договор 2",
       "name": "Договор 2.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Договор 2.pdf",
+      "path": "data\\raw\\Договор 2\\Договор 2.pdf",
       "role": "contract",
+      "kind": "pdf",
+      "sha256": "72af5c3e6f37330c0e4f6da2e7039300718e661f01a637e186b56e473882fbe4",
+      "records": 0,
+      "images": 2,
       "pages": 41,
       "has_text_layer": false,
-      "ocr_pages": 0
+      "ocr_pages": 1
     },
     {
       "doc_id": "АКТ_март25",
       "name": "АКТ_март25.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\АКТ_март25.pdf",
+      "path": "data\\raw\\Договор 2\\Принятый\\АКТ_март25.pdf",
       "role": "act",
+      "kind": "pdf",
+      "sha256": "9d47ca4db8d3c3935f08da6c47ce9faf7e2cfddb7aa539ca73031edc70b5eb12",
+      "records": 0,
+      "images": 0,
       "pages": 2,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -31,8 +39,12 @@
     {
       "doc_id": "Содержательный отчет МАРТ 2025",
       "name": "Содержательный отчет МАРТ 2025.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\Содержательный отчет МАРТ 2025.pdf",
+      "path": "data\\raw\\Договор 2\\Принятый\\Содержательный отчет МАРТ 2025.pdf",
       "role": "content_report",
+      "kind": "pdf",
+      "sha256": "cbbd415e930cf9a067deab13b47f54e786c6d5535e615ccaa0e8029e175ce0d7",
+      "records": 0,
+      "images": 9,
       "pages": 13,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -40,8 +52,12 @@
     {
       "doc_id": "Счет на оплату от 14 апреля 2025 г",
       "name": "Счет на оплату от 14 апреля 2025 г.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\Счет на оплату от 14 апреля 2025 г.pdf",
+      "path": "data\\raw\\Договор 2\\Принятый\\Счет на оплату от 14 апреля 2025 г.pdf",
       "role": "invoice",
+      "kind": "pdf",
+      "sha256": "2d9d994af46b09f2dae806588c7566a3a3851dccd23a1e3d8b1dc1706660c35e",
+      "records": 0,
+      "images": 1,
       "pages": 1,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -49,11 +65,15 @@
     {
       "doc_id": "Финансовый отчет_поддержка ЛК и МП_март 2025",
       "name": "Финансовый отчет_поддержка ЛК и МП_март 2025.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 2\\Принятый\\Финансовый отчет_поддержка ЛК и МП_март 2025.pdf",
+      "path": "data\\raw\\Договор 2\\Принятый\\Финансовый отчет_поддержка ЛК и МП_март 2025.pdf",
       "role": "financial_report",
+      "kind": "pdf",
+      "sha256": "74bd839f446283da5ac6b4798ec924d0ac8821da1021810b9c036168a71f4884",
+      "records": 0,
+      "images": 2,
       "pages": 8,
       "has_text_layer": false,
-      "ocr_pages": 0
+      "ocr_pages": 2
     }
   ],
   "extracted": {
@@ -62,19 +82,422 @@
     "period": {
       "start": "2025-03-01",
       "end": "2025-03-31",
-      "label": "01.03.2025–31.03.2025"
+      "label": "01.03.2025–31.03.2025",
+      "year_inferred": false
     },
     "calculation_items": 12,
     "act_items": 1,
     "fin_rows": 1,
-    "invoice_amount": "123428.57"
+    "invoice_amount": "123428.57",
+    "tasks": [],
+    "task_links": [],
+    "matching": "",
+    "numbers": {},
+    "calculation": [
+      {
+        "number": "2025 год",
+        "name": "март",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "123428.57",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            63.2,
+            299.8,
+            485.3,
+            329.4
+          ],
+          "quote": "2025 год | март | месяц | 21 | 123 428,57"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "апрель",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "129306.12",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            143.9,
+            329.4,
+            485.3,
+            346.4
+          ],
+          "quote": "апрель | месяц | 22 | 129 306,12"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "май",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "105795.93",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            151.6,
+            346.4,
+            485.3,
+            363.4
+          ],
+          "quote": "май | месяц | 18 | 105 795,93"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "июнь",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "111673.47",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            147.6,
+            363.4,
+            485.3,
+            380.4
+          ],
+          "quote": "июнь | месяц | 19 | 111 673,47"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "июль",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "135183.67",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            147.7,
+            380.4,
+            485.3,
+            397.4
+          ],
+          "quote": "июль | месяц | 23 | 135 183,67"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "август",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "123428.57",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            145.0,
+            397.4,
+            485.3,
+            414.4
+          ],
+          "quote": "август | месяц | 21 | 123 428,57"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "сентябрь",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "129306.12",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            138.5,
+            414.4,
+            485.3,
+            431.4
+          ],
+          "quote": "сентябрь | месяц | 22 | 129 306,12"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "октябрь",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "135183.67",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            141.1,
+            431.4,
+            485.3,
+            448.4
+          ],
+          "quote": "октябрь | месяц | 23 | 135 183,67"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "ноябрь",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "111673.47",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            143.4,
+            448.4,
+            485.3,
+            465.4
+          ],
+          "quote": "ноябрь | месяц | 19 | 111 673,47"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "декабрь",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "129306.12",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            141.1,
+            465.4,
+            485.3,
+            482.4
+          ],
+          "quote": "декабрь | месяц | 22 | 129 306,12"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "2026 год",
+        "name": "январь",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "94040.82",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            63.2,
+            482.4,
+            482.3,
+            511.9
+          ],
+          "quote": "2026 год | январь | месяц | 16 | 94 040,82"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "",
+        "name": "февраль",
+        "unit": "",
+        "qty": null,
+        "price": null,
+        "cost": "111673.47",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 32,
+        "anchor": {
+          "page": 32,
+          "bbox": [
+            140.4,
+            511.9,
+            485.3,
+            528.8
+          ],
+          "quote": "февраль | месяц | 19 | 111 673,47"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      }
+    ],
+    "act": [
+      {
+        "number": "",
+        "name": "Оказание услуг по сервисному (системному) обслуживанию Личного кабинета заявителя и мобильного приложения в марте 2025 года.",
+        "unit": "месяц",
+        "qty": "1",
+        "price": "123428.57",
+        "cost": "123428.57",
+        "qty_fact": "1",
+        "price_fact": "123428.57",
+        "cost_fact": "123428.57",
+        "page": 1,
+        "anchor": {
+          "page": 1,
+          "bbox": [
+            66.5,
+            360.4,
+            771.7,
+            430.9
+          ],
+          "quote": "Оказание услуг по сервисному (системному) обслуживанию Личного кабинета заявителя и мобильного приложения в марте 2025 года. | месяц | 1 | 123 428-57 | 123 428-57 | 1 | 123 428-57 | 123 428-57"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      }
+    ],
+    "expenses": [
+      {
+        "number": "1",
+        "name": "Оказание услуг по сервисному (системному) обслуживанию Личного кабинета заявителя и мобильного вприложения марте 2025 года.",
+        "unit": "Месяц",
+        "qty": "1",
+        "calc_cost": "123428.57",
+        "docs": "Бухгалтерская справка от 14.04.2025 года. Табель учета рабочего времени 000ЗК- 000003 от 31.03.2025 года. ПП № 47 от 20.03.25, ПП № 50 от 28.03.25, № 59 от 04.04.25",
+        "fact_cost": "123546.00",
+        "pages": "",
+        "contractor": "Собственными силами",
+        "anchor": {
+          "page": 3,
+          "bbox": [
+            87.6,
+            194.7,
+            745.6,
+            360.9
+          ],
+          "quote": "1 | 1 | Оказание услуг по сервисному (системному) обслуживанию Личного кабинета заявителя и мобильного вприложения марте 2025 года. | Месяц | 1 | 123 428,57 | Бухгалтерская справка от 14.04.2025 года. Табель учета рабочего времени 000ЗК- 000003 от 31.03.2025 года. ПП № 47 от 20.03.25, ПП № 50 от 28."
+        },
+        "page": 3,
+        "currency": "RUB"
+      }
+    ],
+    "primary": [
+      {
+        "kind": "accounting_note",
+        "page": 2,
+        "number": "",
+        "date": null,
+        "amount": null
+      },
+      {
+        "kind": "accounting_note",
+        "page": 4,
+        "number": "",
+        "date": "2025-04-14",
+        "amount": null
+      },
+      {
+        "kind": "timesheet",
+        "page": 5,
+        "number": "0003К-000003",
+        "date": "2025-03-31",
+        "amount": null
+      },
+      {
+        "kind": "payment_order",
+        "page": 6,
+        "number": "47",
+        "date": "2025-03-20",
+        "amount": "642347.00"
+      },
+      {
+        "kind": "payment_order",
+        "page": 7,
+        "number": "59",
+        "date": "2025-04-04",
+        "amount": "700723.00"
+      },
+      {
+        "kind": "payment_order",
+        "page": 8,
+        "number": "50",
+        "date": "2025-03-28",
+        "amount": "350000.00"
+      }
+    ]
   },
   "summary": {
     "findings": 0,
     "by_severity": {},
-    "checks_passed": 16,
-    "checks_skipped": 18,
-    "checks_total": 34,
+    "checks_passed": 20,
+    "checks_skipped": 23,
+    "checks_total": 43,
     "warnings": []
   },
   "findings": [],
@@ -130,10 +553,10 @@
     {
       "check_id": "C08_PERIOD",
       "subject": "Отчётный период",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Период указан менее чем в двух документах"
+      "skipped_reason": ""
     },
     {
       "check_id": "C09_DOC_NUMBER",
@@ -298,10 +721,10 @@
     {
       "check_id": "C29_TIMESHEET_PERIOD",
       "subject": "Табель: отчётный период",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Табели не найдены"
+      "skipped_reason": ""
     },
     {
       "check_id": "C30_PRIMARY_REFS",
@@ -325,7 +748,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Дата бухгалтерской справки не определена"
+      "skipped_reason": "В таблице нет ссылок на бухгалтерскую справку"
     },
     {
       "check_id": "C34_PURPOSE_INVOICE",
@@ -349,7 +772,79 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Страницы с изображениями не обработаны"
+      "skipped_reason": "Локальная VLM не подключена"
+    },
+    {
+      "check_id": "C43_SCAN_DATES",
+      "subject": "Даты и время на сканах отчёта",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "В содержательном отчёте нет страниц, прочитанных OCR"
+    },
+    {
+      "check_id": "C44_EVENT_PHOTOS",
+      "subject": "Даты на фотографиях и календарь мероприятия в ТЗ",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Календарь мероприятия не распознан"
+    },
+    {
+      "check_id": "C45_DELIVERIES",
+      "subject": "Количество рассылок, детализация и акт",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет заявления о числе рассылок"
+    },
+    {
+      "check_id": "C46_STAFF_TOTAL",
+      "subject": "Затраты штатных сотрудников и расчёт справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужен однозначный расчёт одной бухгалтерской справки"
+    },
+    {
+      "check_id": "C47_PAGE_REFERENCES",
+      "subject": "Страницы первичных документов в таблице",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет однозначных ссылок на страницы"
+    },
+    {
+      "check_id": "C48_TIMESHEET_ID",
+      "subject": "Номер табеля в реквизитах и в приложении",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C49_PAYMENT_BASIS",
+      "subject": "Период платежей по справке и связанному табелю",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет однозначной связки справки и табеля"
+    },
+    {
+      "check_id": "C50_SPEC_EVIDENCE",
+      "subject": "Подтверждение оплачиваемых результатов ТЗ",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Точные связи расходов и пунктов ТЗ не установлены"
+    },
+    {
+      "check_id": "C51_COVERAGE",
+      "subject": "Полнота иллюстрации разделов ТЗ",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     }
   ]
 }

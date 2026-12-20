@@ -1,0 +1,12 @@
+# Явный список исключает документы, результаты, кэши и веса дополнительной VLM.
+**
+!requirements.txt
+!requirements-vlm.txt
+!constraints.txt
+!src/
+!src/reportaudit/
+!src/reportaudit/**
+!examples/
+!examples/**
+**/__pycache__/
+**/*.pyc

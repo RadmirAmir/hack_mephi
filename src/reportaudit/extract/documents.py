@@ -37,6 +37,9 @@ class ItemRow:
     cost_fact: Decimal | None = None
     page: int = 0
     anchor: Anchor | None = None
+    net_price: Decimal | None = None
+    net_cost: Decimal | None = None
+    tax: Decimal | None = None
 
     @property
     def label(self) -> str:
@@ -487,6 +490,7 @@ class ActData:
     table_anchor: Anchor | None = None
     totals_anchor: Anchor | None = None
     periods: list[Period] = field(default_factory=list)
+    tax_rate: Decimal | None = None
 
 
 _ACT_PRICE_RE = re.compile(
@@ -500,8 +504,61 @@ _ACT_PAYABLE_RE = re.compile(
 _PAREN_WORDS_RE = re.compile(r"\(([^)]{5,160})\)")
 
 
+def _upd(doc: Document) -> ActData | None:
+    """Позиции УПД на нескольких страницах. Внутри граф возможны разрывы сетки."""
+    data = ActData(items=[])
+    rates = set()
+    for page in doc.pages:
+        grid = build_grid(page, min_vert_height=7)
+        if not grid:
+            continue
+        for row in grid.rows:
+            values = [v for v in row.values() if v]
+            text = " ".join(values)
+            anchor = Anchor(page.number, row.bbox, row.joined())
+            if "всего к оплате" in normalize(text):
+                amounts = [a for v in values if (a := parse_money(v)) is not None]
+                if len(amounts) >= 3:
+                    data.total_fact = data.payable = amounts[-1]
+                    data.vat = amounts[-2]
+                    data.totals_anchor = anchor
+                continue
+            excise = next((i for i, v in enumerate(values) if "без акциз" in normalize(v)), None)
+            if excise is None or excise < 6 or len(values) <= excise + 3:
+                continue
+            rate = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*%", values[excise+1])
+            if not rate:
+                continue
+            rates.add(parse_money(rate[1]) / 100)
+            qty, price, net = map(parse_money, values[excise-3:excise])
+            tax, gross = map(parse_money, values[excise+2:excise+4])
+            if None in (qty, price, net, tax, gross):
+                continue
+            position = next((i for i, v in enumerate(values[:3]) if v.isdigit()), None)
+            if position is None:
+                continue
+            name = values[position + 1]
+            # PDF переносит части слов в узкой графе отдельными строками.
+            name = re.sub(r"\b(\w{5,}) (ции|ние|ных|ния)\b(?= \w)", r"\1\2", name)
+            name = re.sub(r"\b(комплек) с\b", r"\1с", name, flags=re.I)
+            data.items.append(ItemRow(values[position], name, unit=values[excise-4],
+                                      qty_fact=qty, cost_fact=gross, page=page.number, anchor=anchor,
+                                      net_price=price, net_cost=net, tax=tax))
+            data.table_anchor = data.table_anchor or anchor
+    if len(rates) == 1:
+        data.tax_rate = next(iter(rates))
+    ref = re.search(r"(?:основани\w* передачи|договор)[^\n]{0,160}?№\s*([\w/-]+)\s+от\s+\d", doc.text, re.I)
+    if ref:
+        data.contract_number = ref[1]
+    return data if data.items else None
+
+
 def extract_act(doc: Document) -> ActData | None:
     """Данные акта/УПД: позиции, итоги, сроки, цена договора."""
+    if doc.grouped_as == "upd":
+        parsed = _upd(doc)
+        if parsed:
+            return parsed
     scan = scan_item_table(doc, max_pages=4)
     if scan is None:
         return None
@@ -607,6 +664,7 @@ class FinRow:
     contractor: str
     anchor: Anchor
     page: int = 0
+    currency: str = "RUB"
 
 
 @dataclass
@@ -619,6 +677,7 @@ class FinTable:
     anchor: Anchor | None
     totals_anchor: Anchor | None = None
     pages: list[int] = field(default_factory=list)
+    accepted: Decimal | None = None
 
 
 # Колонки финансовой таблицы по Регламенту: № | Услуга | ед. | кол-во |
@@ -679,6 +738,44 @@ def _fin_colmap_positional(grid: TableGrid) -> dict[str, int]:
     return {key: value + offset for key, value in _FIN_COLS.items()}
 
 
+def _wide_table(page: Page, grid: TableGrid) -> FinTable | None:
+    """Форма с 11 подписанными графами и общим блоком фактических затрат."""
+    indices = next((i for i, r in enumerate(grid.rows)
+                    if r.values() == [str(n) for n in range(1, 12)]), None)
+    if indices is None:
+        return None
+    base = min(grid.rows[indices].cells)
+    body = grid.rows[indices + 1:]
+    end = next((i for i, r in enumerate(body) if "итого" in normalize(r.joined())), len(body))
+    data = body[:end]
+    markers = [i for i, r in enumerate(data) if r.text(base) and parse_money(r.text(base + 4)) is not None]
+    if not markers:
+        return None
+    rows = []
+    header = grid.rows[indices - 1]
+    for pos, index in enumerate(markers):
+        row = data[index]
+        left = (markers[pos-1] + index) // 2 + 1 if pos else 0
+        right = (index + markers[pos+1]) // 2 + 1 if pos + 1 < len(markers) else len(data)
+        block = data[left:right]
+        def values(col, source):
+            return " ".join(r.text(base + col) for r in source if r.text(base + col))
+        actual = values(7, block) if len(markers) == 1 else ""
+        iso = re.search(r"\b(CNY|USD|EUR|RUB)\b", actual)
+        box = (header.bbox[0], block[0].y0, header.bbox[2], block[-1].y1)
+        rows.append(FinRow(
+            row.text(base), values(1, block), row.text(base+2), _dec(row.text(base+3)),
+            parse_money(row.text(base+4)), values(5, data), parse_money(actual.split(iso[0])[0] if iso else actual),
+            values(8, data), values(9, data), Anchor(page.number, box, " ".join(r.joined() for r in block)),
+            page.number, iso[0] if iso else "RUB"))
+    total = body[end] if end < len(body) else None
+    return FinTable(rows, parse_money(total.text(base+4)) if total else None,
+                    parse_money(total.text(base+7)) if total else None, page.number, header.joined(),
+                    Anchor(page.number, header.bbox, header.joined()),
+                    Anchor(page.number, total.bbox, total.joined()) if total else None, [page.number],
+                    next((parse_money(r.text(base+10)) for r in data if parse_money(r.text(base+10)) is not None), None))
+
+
 def extract_fin_table(doc: Document) -> FinTable | None:
     """Финансовая таблица отчёта (часто продолжается на следующей странице)."""
     start_page = None
@@ -687,6 +784,10 @@ def extract_fin_table(doc: Document) -> FinTable | None:
         grid = build_grid(page)
         if grid is None:
             continue
+        if "реквизит" in normalize(page.text) and "калькуляц" in normalize(page.text):
+            wide = _wide_table(page, grid)
+            if wide:
+                return wide
         for row in grid.rows:
             # Начало шапки — строка со словом «Реквизиты»; остальные её части
             # («Стоимость») могут быть в следующих двух строках.
@@ -845,7 +946,8 @@ class Invoice:
 
 _NUM_SIGN = r"(?:№|N[оo°]?|N)"
 _INVOICE_NO_RE = re.compile(
-    rf"сч[её]т\s+на\s+оплату\s*{_NUM_SIGN}\s*([\w\-/]+)\s*от\s*([^\n]{{4,40}})", re.IGNORECASE
+    rf"сч[её]т\s+на\s+оплату\s*{_NUM_SIGN}\s*([\w\-/]+)\s*от\s*"
+    r"([«\"]?\d{1,2}[»\"]?(?:\s+[а-яё]+\s+|[./-]\d{1,2}[./-])\d{2,4})", re.IGNORECASE
 )
 _INVOICE_TOTAL_RE = re.compile(r"всего\s+к\s+оплате[:\s]*([\d\s\u00a0]+[.,]\d{2})", re.IGNORECASE)
 _INVOICE_SUM_RE = re.compile(r"на\s+сумму\s*([\d\s\u00a0]+[.,]\d{2})\s*руб", re.IGNORECASE)
@@ -905,7 +1007,7 @@ def extract_invoice(doc: Document) -> Invoice | None:
                 start, end = month_bounds(month, int(year_match.group()))
                 from ..norm.dates import MONTH_NAME, Period
 
-                invoice.period = Period(start, end, f"{MONTH_NAME[month]} {year_match.group()}", period.group(1))
+                invoice.period = Period(start, end, MONTH_NAME[month], period.group(1), year_inferred=True)
     if invoice.period is None:
         period = re.search(
             r"за\s+((?:январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)[а-я]*\s+20\d\d)",

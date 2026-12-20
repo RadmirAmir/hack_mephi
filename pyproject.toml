@@ -4,28 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reportaudit"
-version = "0.1.0"
-description = "AI-аудитор отчётной документации: локальная проверка комплектов документов"
+version = "1.0.0"
+description = "Сверка — локальный AI-аудитор отчётности"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "pymupdf>=1.24",
-    "python-docx>=1.1",
-]
+dynamic = ["dependencies"]
 
 [project.optional-dependencies]
-morphology = ["pymorphy3>=2.0", "pymorphy3-dicts-ru>=2.0"]
-ocr = ["pytesseract>=0.3.10", "Pillow>=10.0"]
-vlm = [
-    "torch>=2.4",
-    "torchvision>=0.19",
-    "transformers>=4.49",
-    "accelerate>=1.0",
-    "Pillow>=10.0",
-]
+test = ["pytest>=8"]
+vlm = ["torch>=2.4", "torchvision>=0.19", "transformers>=4.49", "accelerate>=1.0"]
 
 [project.scripts]
 reportaudit = "reportaudit.cli:main"
 
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["reportaudit*"]
+
+[tool.setuptools.package-data]
+reportaudit = ["tessdata/*", "encoder/*", "report/assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

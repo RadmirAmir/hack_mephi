@@ -112,7 +112,9 @@ def check_attached_periods(ctx: AuditContext) -> CheckResult:
             earlier = report_period.start.month - 1 or 12
             earlier_year = report_period.start.year - (1 if report_period.start.month == 1 else 0)
             cutoff_start, _ = month_bounds(earlier, earlier_year)
-            too_early = period.end < cutoff_start
+            order = next((d for d in ctx.primary or [] if d.page == page.number and d.kind == "payment_order"), None)
+            too_early = (period.end < cutoff_start or bool(order and order.doc_date
+                         and order.doc_date < report_period.start and period.end < report_period.start))
         if too_early:
             result.findings.append(
                 Finding(
@@ -272,11 +274,15 @@ def check_currency_rate(ctx: AuditContext) -> CheckResult:
     if not has_currency:
         result.skipped_reason = "Валютные расходы не обнаружены"
         return result
-    if re.search(r"курс[а-я]*\s*(?:цб|банка|валют|пересч[её]та|\d)", norm):
+    if re.search(r"курс\w*\s*(?:цб|банка|валют|пересчета)?\s*[:=–-]?\s*\d+[.,]\d+|"
+                 r"официальные курсы валют|единиц\w*\s+валюта\s+курс|"
+                 r"(?:usd|cny|eur)\s*[=:]\s*\d+[.,]\d+", norm):
         result.ok = True
         return result
 
-    first_page = next((p.number for p in ctx.fin_doc.pages if "валют" in normalize(p.text)), 1)
+    first_page = next((p.number for p in ctx.fin_doc.pages if re.search(
+        r"^(?:\d+\.\s*)?поручение на перевод иностранной валюты", normalize(p.text))),
+        next((p.number for p in ctx.fin_doc.pages if "валют" in normalize(p.text)), 1))
     result.findings.append(
         Finding(
             check_id=result.check_id,

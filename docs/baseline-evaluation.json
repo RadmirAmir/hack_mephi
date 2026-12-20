@@ -1,0 +1,526 @@
+{
+  "method": "Тема + тип документа + место в источнике. Один сигнал на пункт. Для составного пункта достаточно одной подтверждаемой проблемы. Косвенные сигналы не входят в полноту. Разметка частичная, precision не оценивается.",
+  "gold_items": 35,
+  "evaluated_gold_items": 35,
+  "recall_found": 13,
+  "recall": 0.3714,
+  "indirect": 0,
+  "missed": 22,
+  "findings_total_errors": 21,
+  "findings_total_accepted": 0,
+  "packages": [
+    {
+      "package": "Договор 1 / Принятый",
+      "variant": "accepted",
+      "findings": 0,
+      "gold": 0,
+      "found": 0,
+      "indirect": 0,
+      "unmatched_findings": []
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "variant": "errors",
+      "findings": 13,
+      "gold": 23,
+      "found": 7,
+      "indirect": 0,
+      "unmatched_findings": [
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-008",
+        "F-011",
+        "F-012"
+      ]
+    },
+    {
+      "package": "Договор 2 / Принятый",
+      "variant": "accepted",
+      "findings": 0,
+      "gold": 0,
+      "found": 0,
+      "indirect": 0,
+      "unmatched_findings": []
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "variant": "errors",
+      "findings": 6,
+      "gold": 8,
+      "found": 5,
+      "indirect": 0,
+      "unmatched_findings": [
+        "F-003"
+      ]
+    },
+    {
+      "package": "Договор 3 / Принятый",
+      "variant": "accepted",
+      "findings": 0,
+      "gold": 0,
+      "found": 0,
+      "indirect": 0,
+      "unmatched_findings": []
+    },
+    {
+      "package": "Договор 3 / С ошибками",
+      "variant": "errors",
+      "findings": 2,
+      "gold": 4,
+      "found": 1,
+      "indirect": 0,
+      "unmatched_findings": [
+        "F-002"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "неверно указаны количество и, как следствие, стоимость фактически оказанных услуг в отчетном периоде (из-за ошибок в Содержательном отчете)",
+      "role": "act",
+      "page": null,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "неверно указаны сумма, отчетный период, а также дата счета (счет за ноябрь не может быть от 10 ноября)",
+      "role": "invoice",
+      "page": null,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-001",
+      "check": "C08_PERIOD",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "отсутствует подтверждение выполнения пункта 3.2 Технического задания (Приложение № 1 к Договору)",
+      "role": "content_report",
+      "page": null,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "на скриншоте указан неверный отчетный период (октябрь вместо ноября)",
+      "role": "content_report",
+      "page": 3,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "на первом скриншоте указаны даты, не попадающие в отчетный период (декабрьские, хотя отчет за ноябрь)",
+      "role": "content_report",
+      "page": 4,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "внизу неверно указаны количество рассылок (дальше по отчету подтверждено 6 рассылок вместо указанных 11) и отчетный период (октябрь вместо ноября)",
+      "role": "content_report",
+      "page": 5,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "на втором скриншоте указан неверный отчетный период (сентябрь вместо ноября)",
+      "role": "content_report",
+      "page": 10,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "на втором скриншоте неверно отражено время (12:200)",
+      "role": "content_report",
+      "page": 11,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "неверно указаны страницы размещения первичных документов в Финансовом отчете",
+      "role": "financial_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "строка 1 – неверно указана стоимость фактических затрат (175 000 руб., а по счету-фактуре на с. 12-13 Финансового отчета – 180 000 руб.)",
+      "role": "financial_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "строка 2 – в реквизитах первичных документов неверно указана дата бухгалтерской справки, представленной \nна с. 5 Финансового отчета",
+      "role": "financial_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "строка 5 – данная услуга (анализ продуктов Заказчика) не предусмотрена Техническим заданием в данном периоде",
+      "role": "financial_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "сумма фактических затрат по строкам 2-7 составляет 597 000 руб., что \nне соответствует сумме по таблице, представленной на с. 6 Финансового отчета",
+      "role": "financial_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "представлен табель учета рабочего времени за другой отчетный период (октябрь вместо ноября)",
+      "role": "financial_report",
+      "page": 3,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-007",
+      "check": "C29_TIMESHEET_PERIOD",
+      "evidence_pages": [
+        3
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "в названии и по тексту бухгалтерской справки указаны разные номера заявок",
+      "role": "financial_report",
+      "page": 5,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-005",
+      "check": "C19_APPLICATION_IDS",
+      "evidence_pages": [
+        5
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "в таблице с расчетом стоимости указана прибыль, которая \nне предусмотрена условиями Договора и не входит в его цену (раздел 2 Договора)",
+      "role": "financial_report",
+      "page": 6,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-006",
+      "check": "C20_PROFIT_ITEM",
+      "evidence_pages": [
+        6
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "приложено платежное поручение по зарплате за октябрь, хотя отчетный период ноябрь",
+      "role": "financial_report",
+      "page": 7,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "приложено платежное поручение по единому налоговому платежу за октябрь, хотя отчетный период ноябрь",
+      "role": "financial_report",
+      "page": 8,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "приложен неверный счет-оферта (реквизиты не совпадают с теми, что указаны в строке 1 финансовой таблицы)",
+      "role": "financial_report",
+      "page": 9,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "после счета на оплату отсутствует платежное поручение, реквизиты которого указаны в строке 1 финансовой таблицы",
+      "role": "financial_report",
+      "page": 11,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-010",
+      "check": "C39_INVOICE_PAYMENT",
+      "evidence_pages": [
+        11
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "в комментариях платежного поручения указаны реквизиты счета, который отсутствует в Финансовом отчете",
+      "role": "financial_report",
+      "page": 14,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "приложено платежное поручение по оплате подписки за сентябрь-октябрь, хотя отчетный период ноябрь",
+      "role": "financial_report",
+      "page": 15,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-009",
+      "check": "C18_ATTACHED_PERIOD",
+      "evidence_pages": [
+        15
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 1 / С ошибками",
+      "gold": "в пояснительной записке неверно указана сумма за оплату сервиса (176 716,94 руб. вместо 180 000 руб.)",
+      "role": "financial_report",
+      "page": 16,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-013",
+      "check": "C31_EXPLANATORY",
+      "evidence_pages": [
+        16
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "ошибочно добавлено «Приложение № 4 к Договору» в шапке, так как это уже не форма, а сам акт",
+      "role": "act",
+      "page": null,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-002",
+      "check": "C24_ACT_HEADER",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "ошибка в наименовании услуги (в предмете Договора оказание услуг, \nа не услуги)",
+      "role": "act",
+      "page": null,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-004",
+      "check": "C42_SERVICE_NAME",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "титульный лист не соответствует форме, утвержденной в п. 4.2 Регламента подготовки отчетной документации (Приложение № 3 \nк Договору)",
+      "role": "content_report",
+      "page": 1,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-005",
+      "check": "C23_REPORT_TITLE",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "в нарушение п. 4.3.1 Регламента подготовки отчетной документации содержание не соответствует последовательности пунктов Технического задания (Приложение № 1 к Договору), не повторяет их нумерацию и последовательность",
+      "role": "content_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "в нарушение п. 4.4 Регламента подготовки отчетной документации основная часть Содержательного отчета не содержит данные \nи фотоматериалы, отражающие процесс исполнения услуг в соответствии \nс утвержденным Техническим заданием",
+      "role": "content_report",
+      "page": null,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-001",
+      "check": "C32_REPORT_IMAGES",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "в нарушение п. 4.7 Регламента подготовки отчетной документации представленный Содержательный отчет в полной мере не иллюстрирует оказанные услуги в соответствии с Техническим заданием",
+      "role": "content_report",
+      "page": null,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "титульный лист не соответствует форме, утвержденной в п. 5.2 Регламента подготовки отчетной документации",
+      "role": "financial_report",
+      "page": 1,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-006",
+      "check": "C23_REPORT_TITLE",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 2 / С ошибками",
+      "gold": "в столбце 6 финансовой таблицы неверно указан номер табеля учета рабочего времени, представленного на с. 5 Финансового отчета",
+      "role": "financial_report",
+      "page": 2,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 3 / С ошибками",
+      "gold": "наименование услуг, единицы измерения, количество и суммы \nне соответствуют Калькуляции (Приложение № 2 к Договору)",
+      "role": "upd",
+      "page": null,
+      "status": "direct",
+      "matched": true,
+      "finding": "F-001",
+      "check": "C40_ACT_NAMES",
+      "evidence_pages": [
+        1
+      ],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 3 / С ошибками",
+      "gold": "с. 16, рисунок 29, второе фото – неверно указана дата оказания услуги (не соответствует сроку оказания услуг по Техническому заданию)",
+      "role": "content_report",
+      "page": 16,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 3 / С ошибками",
+      "gold": "в нарушение п. 5.3.2 Регламента подготовки отчетной документации (Приложение № 3 к Договору) порядок указания понесенных Исполнителем затрат не соответствует последовательности пунктов Калькуляции (Приложение № 2 к Договору), не повторяет их нумерацию и последовательность. Также неверно указаны единицы измерения, стоимость и страницы размещения первичных документов",
+      "role": "financial_report",
+      "page": 3,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    },
+    {
+      "package": "Договор 3 / С ошибками",
+      "gold": "отсутствует курс валют, по которому произведен пересчет \nв рубли",
+      "role": "financial_report",
+      "page": 13,
+      "status": "missed",
+      "matched": false,
+      "finding": null,
+      "check": null,
+      "evidence_pages": [],
+      "topic_known": true
+    }
+  ]
+}

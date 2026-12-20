@@ -169,7 +169,7 @@ def candidate_pages(doc: Document | None, limit: int = 12) -> list[int]:
         has_date = bool(
             __import__("re").search(r"\d{1,2}[.\-/]\d{1,2}[.\-/]\d{2,4}", text)
         )
-        if not page.has_text_layer or (page.image_count > 0 and not has_date):
+        if page.ocr_used or not page.has_text_layer or (page.image_count > 0 and not has_date):
             pages.append(page.number)
         if len(pages) >= limit:
             break

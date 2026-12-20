@@ -128,10 +128,10 @@ class LocalVLM:
 
             self._torch = torch
             self._processor = AutoProcessor.from_pretrained(
-                self.model_dir, min_pixels=256 * 28 * 28, max_pixels=self.max_side * self.max_side
+                self.model_dir, local_files_only=True, min_pixels=256 * 28 * 28, max_pixels=self.max_side * self.max_side
             )
             self._model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-                self.model_dir, dtype=torch.float32, low_cpu_mem_usage=True
+                self.model_dir, local_files_only=True, dtype=torch.float32, low_cpu_mem_usage=True
             )
             self._model.eval()
             self.load_seconds = time.time() - started

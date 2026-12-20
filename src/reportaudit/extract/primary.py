@@ -102,17 +102,12 @@ _NUMBER_PATTERNS = {
     INVOICE: re.compile(r"сч[её]т\s*на\s*оплату\s*(?:№|n[оo°]?)\s*([\w\-/]+)", re.IGNORECASE),
     INVOICE_OFFER: re.compile(r"оферт\w*\s*(?:№|n[оo°]?)\s*([\w\-/]+)\s*от\s*([\d.]{8,10})", re.IGNORECASE),
     ACT: re.compile(r"акт\s+сдачи-?приемки\s*(?:№|n[оo°]?)\s*(\d{1,6})\s*от\s*([\d.]{8,10})", re.IGNORECASE),
+    UPD: re.compile(r"сч[её]т[ -]?фактура\s*№\s*([\w\-/]+)\s*от\s*([\d.]{8,10})", re.IGNORECASE),
 }
 
-_AMOUNT_PATTERNS = (
-    re.compile(r"итого\s*к\s*оплате[:\s]*([\d\s\u00a0]+[.,]\d{2})", re.IGNORECASE),
-    re.compile(r"всего\s*к\s*оплате[:\s]*([\d\s\u00a0]+[.,]\d{2})", re.IGNORECASE),
-    # Платёжное поручение: сумма дублируется цифрами после записи прописью.
-    re.compile(r"сумма\s+([\d]{4,}[ \u00a0]?\d{0,3}-\d{2})", re.IGNORECASE),
-    re.compile(r"([\d]{4,}[ \u00a0]?\d{0,3}-\d{2})(?=\s*(?:ИНН|КПП|$))", re.IGNORECASE),
-    re.compile(r"сумма,?\s*([\d]{1,3}(?:[ \u00a0]\d{3})*[.,]\d{2})", re.IGNORECASE),
-    re.compile(r"стоимость[^\d]{0,30}([\d]{1,3}(?:[ \u00a0]\d{3})*[.,]\d{2})", re.IGNORECASE),
-)
+_AMOUNT_PATTERNS = tuple(re.compile(
+    label + r"[:\s]*(\d+(?:[ \u00a0]\d{3})*[.,-]\d{2})(?!\d)", re.IGNORECASE
+) for label in (r"(?:всего|итого) к оплате", r"\bитого", r"\bсумма платежа"))
 
 _PURPOSE_RE = re.compile(
     r"(?:назначение\s+платежа|наз\.\s*пл\.?)\s*[:\s]*(.{20,400})", re.IGNORECASE
@@ -157,6 +152,8 @@ def classify_page(text: str) -> str:
     всему тексту даёт ложную типизацию.
     """
     head = normalize(text[:300])
+    if "фактическ" in normalize(text[:800]) and "калькуляци" in normalize(text[:800]):
+        return UNKNOWN
     for kind, pattern in _HEAD_PATTERNS:
         if re.search(pattern, head):
             return kind
@@ -181,6 +178,13 @@ def segment(doc: Document) -> list[PrimaryDoc]:
                 current.pages.append(page.number)
             continue
         kind = classify_page(text)
+        if (current and current.kind == UPD and kind in (UNKNOWN, INVOICE_OFFER)
+                and "всего к оплате" in normalize(text)):
+            current.pages.append(page.number)
+            values = _amount_candidates(text)
+            if values:
+                current.amount = max(values)
+            continue
         # Продолжение документа: страница без собственных реквизитов формы.
         if kind == UNKNOWN and current is not None and current.kind in (TIMESHEET, ACT, UPD):
             current.pages.append(page.number)
@@ -204,10 +208,10 @@ def _fill(doc: PrimaryDoc, text: str) -> None:
         match = _NUMBER_PATTERNS[PAYMENT_ORDER].search(text)
         if match:
             doc.number = match.group(1)
-        purpose = _PURPOSE_RE.search(text)
+        purpose = re.search(r"(оплата\s+по\s+сч.{2,220}?)(?:назначение|подписи|$)", text, re.I) or _PURPOSE_RE.search(text)
         if purpose:
             doc.purpose = purpose.group(1).strip()
-    elif doc.kind in (INVOICE, INVOICE_OFFER, ACT):
+    elif doc.kind in (INVOICE, INVOICE_OFFER, ACT, UPD):
         pattern = _NUMBER_PATTERNS.get(doc.kind)
         if pattern:
             match = pattern.search(text)
@@ -226,24 +230,40 @@ def _fill(doc: PrimaryDoc, text: str) -> None:
         if match:
             doc.refs["application"] = match.group(1)
 
-    if doc.doc_date is None:
+    if doc.doc_date is None and doc.kind != UPD:
         found = dates_in(text)
         if found:
             doc.doc_date = found[0][0]
 
-    # Итоговая сумма документа — наибольшее денежное значение на странице:
-    # она дублируется в таблице, прописью и в «Всего к оплате», а суммы
-    # «без налога» и налога всегда меньше итога.
-    limit = Decimal(50_000_000)
-    candidates = [value for value in _amount_candidates(text) if 100 < value <= limit]
-    if candidates:
-        doc.amount = max(candidates)
+    # В плоском тексте количество и цена могут слиться в одно число.
+    # Например, «1 120 000,00» в таблице может означать 1 × 120 000.
+    for pattern in _AMOUNT_PATTERNS:
+        if match := pattern.search(norm):
+            doc.amount = parse_money(match[1])
+            # На одной строке могут стоять три колонки итога — база, НДС, сумма
+            # с налогом. Переходим к последней только при выполнении равенства.
+            pair = re.match(r"(?:\s+(\d+(?: \d{3})*[.,]\d{2}))\s+(\d+(?: \d{3})*[.,]\d{2})",
+                            norm[match.end():])
+            if pair and doc.amount is not None:
+                vat, gross = map(parse_money, pair.groups())
+                if vat is not None and gross is not None and doc.amount + vat == gross:
+                    doc.amount = gross
+            break
+    if doc.amount is None and doc.kind in (INVOICE, INVOICE_OFFER, ACT, UPD,
+                                            PAYMENT_ORDER, EXPLANATORY, CALCULATION_SHEET):
+        candidates = [value for value in _amount_candidates(text) if 100 < value <= 50_000_000]
+        if candidates:
+            doc.amount = max(candidates)
 
     period_match = _SERVICE_PERIOD_RE.search(text)
     if period_match:
         doc.period = _period_from_phrase(period_match.group(1), doc.doc_date, text)
     if doc.period is None and doc.kind == TIMESHEET:
         doc.period = _timesheet_period(text)
+        doc.doc_date = doc.period.end if doc.period else None
+        table_id = re.search(r"табель\s*(?:№\s*)?([А-ЯA-Z0-9]{2,12}-\d{2,12})", text, re.I)
+        if table_id:
+            doc.number = table_id[1]
 
     account = _ACCOUNT_RE.search(text)
     if account:
@@ -288,8 +308,8 @@ def _period_from_phrase(phrase: str, doc_date: date | None, text: str) -> Period
                 break
     if not months:
         return None
-    start_month = min(months)
-    end_month = max(months)
+    start_month = months[0]
+    end_month = months[-1]
     start, _ = month_bounds(start_month, year)
     _, end = month_bounds(end_month, year)
     if end_month < start_month:  # переход через год
@@ -305,7 +325,10 @@ def _timesheet_period(text: str) -> Period | None:
         start, end = parse_date(match.group(1)), parse_date(match.group(2))
         if start and end:
             return Period(start, end, f"{start:%d.%m.%Y}–{end:%d.%m.%Y}", match.group(0))
-    found = [value for value, _start, _end in dates_in(text) if value.year >= 2020]
+    header = re.split("учета рабочего времени|отметки о|оператор эдо", normalize(text), maxsplit=1)[0]
+    found = [value for value, _start, _end in dates_in(header) if value.year >= 2020]
+    if len(found) < 2:
+        found = [value for value, _start, _end in dates_in(text[:600]) if value.year >= 2020]
     if len(found) >= 2:
         start, end = min(found), max(found)
         # Табель — это один месяц; всё, что длиннее двух, относится к реквизитам бланка.

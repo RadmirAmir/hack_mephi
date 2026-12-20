@@ -1,20 +1,24 @@
 {
   "package_id": "Договор 3 / С ошибками",
-  "generated_at": "2026-12-13T10:55:31+00:00",
+  "generated_at": "2026-12-20T16:10:08+00:00",
   "tool": {
     "name": "reportaudit",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "environment": {
-    "python": "3.12.14",
-    "platform": "Windows-11-10.0.26200-SP0"
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26300-SP0"
   },
   "documents": [
     {
       "doc_id": "Договор 3",
       "name": "Договор 3.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\Договор 3.pdf",
+      "path": "data\\raw\\Договор 3\\Договор 3.pdf",
       "role": "contract",
+      "kind": "pdf",
+      "sha256": "12488a83b69d4f8dab5be8c3beb6000f08e12797591878bca3c7b5002229c3f0",
+      "records": 0,
+      "images": 0,
       "pages": 26,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -22,17 +26,25 @@
     {
       "doc_id": "Содержательный отчет Китай",
       "name": "Содержательный отчет Китай.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\С ошибками\\Содержательный отчет Китай.pdf",
+      "path": "data\\raw\\Договор 3\\С ошибками\\Содержательный отчет Китай.pdf",
       "role": "content_report",
+      "kind": "pdf",
+      "sha256": "e6118eb980fbacfb7f712ff12687c6f04fcca2737dc13a4035041ac7d15ec0a1",
+      "records": 0,
+      "images": 101,
       "pages": 45,
       "has_text_layer": false,
-      "ocr_pages": 0
+      "ocr_pages": 2
     },
     {
       "doc_id": "УПД",
       "name": "УПД.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\С ошибками\\УПД.pdf",
+      "path": "data\\raw\\Договор 3\\С ошибками\\УПД.pdf",
       "role": "upd",
+      "kind": "pdf",
+      "sha256": "6d036d3b3fa13947383838da078dcfa00146dc70b8fc0674c26fce5c8f5d2c69",
+      "records": 0,
+      "images": 0,
       "pages": 3,
       "has_text_layer": true,
       "ocr_pages": 0
@@ -40,38 +52,341 @@
     {
       "doc_id": "Финансовый отчет Китай",
       "name": "Финансовый отчет Китай.pdf",
-      "path": "D:\\HACKATON\\data\\raw\\Договор 3\\С ошибками\\Финансовый отчет Китай.pdf",
+      "path": "data\\raw\\Договор 3\\С ошибками\\Финансовый отчет Китай.pdf",
       "role": "financial_report",
+      "kind": "pdf",
+      "sha256": "4e8e884235136584344804e9f1a12c6b676126bc00d891736766e2ed459d82e2",
+      "records": 0,
+      "images": 27,
       "pages": 18,
       "has_text_layer": false,
-      "ocr_pages": 0
+      "ocr_pages": 11
     }
   ],
   "extracted": {
-    "contract_number": "",
+    "contract_number": "К26-55",
     "contract_price": "10210878",
     "period": null,
     "calculation_items": 5,
-    "act_items": 0,
+    "act_items": 1,
     "fin_rows": 1,
-    "invoice_amount": null
+    "invoice_amount": null,
+    "tasks": [],
+    "task_links": [],
+    "matching": "",
+    "numbers": {},
+    "calculation": [
+      {
+        "number": "1",
+        "name": "Аренда необорудованной выставочной площади",
+        "unit": "кв.м.",
+        "qty": "126",
+        "price": "62664.00",
+        "cost": "7895664.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            229.8,
+            542.5,
+            257.9
+          ],
+          "quote": "1 | Аренда необорудованной выставочной площади | кв.м. | 126 | 62 664,00 | 7 895 664,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "2",
+        "name": "Конфигурация 3 открытые стороны (полуостров)",
+        "unit": "кв.м.",
+        "qty": "42",
+        "price": "9365.00",
+        "cost": "393330.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            257.9,
+            538.0,
+            286.0
+          ],
+          "quote": "2 | Конфигурация 3 открытые стороны (полуостров) | кв.м. | 42 | 9 365,00 | 393 330,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "3",
+        "name": "Конфигурация 4 открытые стороны (остров)",
+        "unit": "кв.м.",
+        "qty": "84",
+        "price": "11706.00",
+        "cost": "983304.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            286.0,
+            538.0,
+            314.2
+          ],
+          "quote": "3 | Конфигурация 4 открытые стороны (остров) | кв.м. | 84 | 11 706,00 | 983 304,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "4",
+        "name": "Организационный сбор участника (основной экспонент)",
+        "unit": "услуга",
+        "qty": "1",
+        "price": "84700.00",
+        "cost": "84700.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            314.2,
+            535.0,
+            342.2
+          ],
+          "quote": "4 | Организационный сбор участника (основной экспонент) | услуга | 1 | 84 700,00 | 84 700,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      },
+      {
+        "number": "5",
+        "name": "Регистрационный взнос за дополнительные компании",
+        "unit": "услуга",
+        "qty": "20",
+        "price": "42694.00",
+        "cost": "853880.00",
+        "qty_fact": null,
+        "price_fact": null,
+        "cost_fact": null,
+        "page": 20,
+        "anchor": {
+          "page": 20,
+          "bbox": [
+            53.8,
+            342.2,
+            538.0,
+            370.3
+          ],
+          "quote": "5 | Регистрационный взнос за дополнительные компании | услуга | 20 | 42 694,00 | 853 880,00"
+        },
+        "net_price": null,
+        "net_cost": null,
+        "tax": null
+      }
+    ],
+    "act": [
+      {
+        "number": "1",
+        "name": "Комплекс услуг по организации участия АНО «МЭЦ» на выставке «SIAL China 2026\"",
+        "unit": "усл. ед",
+        "qty": null,
+        "price": null,
+        "cost": null,
+        "qty_fact": "1",
+        "price_fact": null,
+        "cost_fact": "10210878.00",
+        "page": 2,
+        "anchor": {
+          "page": 2,
+          "bbox": [
+            83.8,
+            148.9,
+            644.8,
+            290.6
+          ],
+          "quote": "00-00000633 | 1 | Комплек с услуг по организа ции участия АНО «МЭЦ» на выставке «SIAL China 2026\" | 876 | усл. ед | 1 | 9 724 645.71 | 9 724 645.71 | Без акциза | 5% | 486 232.29 | 10 210 878.00"
+        },
+        "net_price": "9724645.71",
+        "net_cost": "9724645.71",
+        "tax": "486232.29"
+      }
+    ],
+    "expenses": [
+      {
+        "number": "3.1-3.5",
+        "name": "Оказание услуг по организации участия в выставке «SIAL China 2026»",
+        "unit": "Мероприятие",
+        "qty": "1",
+        "calc_cost": "10210878.00",
+        "docs": "Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 (с переводом), Поручение на перевод иностранной валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026",
+        "fact_cost": "892169.33",
+        "pages": "3-18",
+        "contractor": "Shenzhen Pusi International Exhibition Company Limited",
+        "anchor": {
+          "page": 3,
+          "bbox": [
+            56.9,
+            174.7,
+            764.6,
+            595.3
+          ],
+          "quote": "Оказание услуг по | Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 | Shenzhen Pusi организации участия | (с переводом), Поручение 1. | 3.1-3.5 | в выставке «SIAL | Мероприятие | 1 | 10 210 878,00 | на перевод иностранной | 1 | 892 169,33 CNY | 3-18 | International Exhibition Company Limited | 892 169,33 CNY China 2026» | валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026 3"
+        },
+        "page": 3,
+        "currency": "CNY"
+      }
+    ],
+    "primary": []
   },
   "summary": {
-    "findings": 2,
+    "findings": 4,
     "by_severity": {
-      "high": 1,
+      "high": 3,
       "medium": 1
     },
-    "checks_passed": 9,
-    "checks_skipped": 23,
-    "checks_total": 34,
-    "warnings": [
-      "Акт/УПД не содержит таблицы позиций"
-    ]
+    "checks_passed": 14,
+    "checks_skipped": 25,
+    "checks_total": 43,
+    "warnings": []
   },
   "findings": [
     {
       "id": "F-001",
+      "check_id": "C44_EVENT_PHOTOS",
+      "category": "period_mismatch",
+      "category_label": "Несоответствие периода",
+      "title": "На фотографии дата вне срока мероприятия",
+      "severity": "high",
+      "severity_label": "Высокая",
+      "confidence": 0.97,
+      "explanation": "В подписи указано «во время» мероприятия, на снимке стоит 09.05.2026. По ТЗ мероприятие проходит с 18.05.2026 по 20.05.2026.",
+      "recommendation": "manual_review",
+      "review_hint": "Уточните период оказания услуг и проверьте дату в оригинале.",
+      "values": {
+        "actual": "2026-05-09",
+        "from": "2026-05-18",
+        "to": "2026-05-20"
+      },
+      "evidence": [
+        {
+          "doc_id": "Содержательный отчет Китай",
+          "doc_name": "Содержательный отчет Китай.pdf",
+          "role": "content_report",
+          "page": 16,
+          "quote": "09.05.2026",
+          "bbox": [
+            240.5,
+            315.5,
+            285.5,
+            326.6
+          ],
+          "label": "Дата снимка",
+          "location": "Стр. 16"
+        },
+        {
+          "doc_id": "Содержательный отчет Китай",
+          "doc_name": "Содержательный отчет Китай.pdf",
+          "role": "content_report",
+          "page": 16,
+          "quote": "Рисунок 29. Конфигурация площади стенда «остров» (во время работы Выставки).",
+          "bbox": [
+            85.1,
+            344.8,
+            438.8,
+            355.8
+          ],
+          "label": "Подпись рисунка",
+          "location": "Стр. 16"
+        },
+        {
+          "doc_id": "Договор 3",
+          "doc_name": "Договор 3.pdf",
+          "role": "contract",
+          "page": 17,
+          "quote": "Выставка: 18 – 19 мая 2026 г. (с 09:00 до 17:00 по местному времени), 20 мая 2026 г. (с 09:00 до 16:00 по местному времени).",
+          "bbox": [
+            60.6,
+            296.3,
+            552.8,
+            326.2
+          ],
+          "label": "Сроки мероприятия",
+          "location": "Стр. 17"
+        }
+      ],
+      "rule_version": "1.0.0"
+    },
+    {
+      "id": "F-002",
+      "check_id": "C12_FIN_POSITIONS",
+      "category": "structure",
+      "category_label": "Структура документа",
+      "title": "В финансовой таблице объединены позиции калькуляции",
+      "severity": "high",
+      "severity_label": "Высокая",
+      "confidence": 0.94,
+      "explanation": "Вместо 5 позиций указана одна строка «Оказание услуг по организации участия в выставке «SIAL China 2026»» с диапазоном 3.1-3.5 и единицей «Мероприятие». По п. 5.3.2 регламента проверьте нумерацию, единицы и разбивку стоимости.",
+      "recommendation": "manual_review",
+      "review_hint": "Сверьте приведённые фрагменты и уточните расхождение у исполнителя.",
+      "values": {
+        "row": "3.1-3.5",
+        "planned": 5,
+        "unit": "Мероприятие"
+      },
+      "evidence": [
+        {
+          "doc_id": "Финансовый отчет Китай",
+          "doc_name": "Финансовый отчет Китай.pdf",
+          "role": "financial_report",
+          "page": 3,
+          "quote": "Оказание услуг по | Договор № SIAL-01 от 14.04.2026, Приложение № 1 к договору № SIAL-01 от 14.04.2026, Счет № 2026041601 от 16.04.2026 | Shenzhen Pusi организации участия | (с переводом), Поручение 1. | 3.1-3.5 | в выставке «SIAL | Мероприятие | 1 | 10 210 878,00 | на перевод иностранной | 1 | 892 169,33 CNY | 3-18 | International Exhibition Company Limited | 892 169,33 CNY China 2026» | валюты № 1 от 23.04.2026, Акт выполненных работ от 20.05.2026 к договору № SIAL-01 от 14.04.2026 3",
+          "bbox": [
+            56.9,
+            174.7,
+            764.6,
+            595.3
+          ],
+          "label": "Объединённая позиция",
+          "location": "Стр. 3"
+        },
+        {
+          "doc_id": "Договор 3",
+          "doc_name": "Договор 3.pdf",
+          "role": "contract",
+          "page": 20,
+          "quote": "№ п/п | Наименование | Ед. изм. | Кол- во | Цена за ед., руб., в т.ч. все необходимые налоги и сборы | Стоимость, руб., в т.ч. все необходимые налоги и сборы",
+          "bbox": [
+            48.2,
+            146.5,
+            547.1,
+            229.8
+          ],
+          "label": "Калькуляция",
+          "location": "Стр. 20"
+        }
+      ],
+      "rule_version": "1.0.0"
+    },
+    {
+      "id": "F-003",
       "check_id": "C40_ACT_NAMES",
       "category": "content",
       "category_label": "Содержательное расхождение",
@@ -79,8 +394,9 @@
       "severity": "high",
       "severity_label": "Высокая",
       "confidence": 0.65,
-      "explanation": "В калькуляции 5 позиций, а в документе «УПД.pdf» ни одна из них не воспроизводится: наименования услуг, единицы измерения и количество не совпадают с калькуляцией (Приложение № 2 к договору).",
+      "explanation": "В калькуляции 5 позиций, а в документе «УПД.pdf» найдено совпадающих наименований — 0. Проверьте единицы измерения, количество и разбивку сумм по позициям.",
       "recommendation": "manual_review",
+      "review_hint": "Сверьте приведённые фрагменты и уточните расхождение у исполнителя.",
       "values": {
         "calc_positions": 5,
         "matched": 0
@@ -90,21 +406,37 @@
           "doc_id": "УПД",
           "doc_name": "УПД.pdf",
           "role": "upd",
-          "page": 1,
-          "quote": "имущественных прав (документ об оказании услуг) № 70 от 20.05.2026",
+          "page": 2,
+          "quote": "А 1 1а 1б 2 2а 3 4 5 6 7 8 9 10 10а 11 00-00000633 1 Комплек 876 усл. ед 1 9 724 9 724 Без 5% 486 10 210 с услуг 645.71 645.71 акциза 232.29 878.00 по организа ции участия АНО",
           "bbox": [
-            321.7,
-            293.6,
-            597.0,
-            303.7
+            83.8,
+            135.4,
+            753.5,
+            224.9
           ],
-          "label": "документ о приёмке"
+          "label": "Строка УПД",
+          "location": "Стр. 2"
+        },
+        {
+          "doc_id": "Договор 3",
+          "doc_name": "Договор 3.pdf",
+          "role": "contract",
+          "page": 20,
+          "quote": "№ п/п | Наименование | Ед. изм. | Кол- во | Цена за ед., руб., в т.ч. все необходимые налоги и сборы | Стоимость, руб., в т.ч. все необходимые налоги и сборы",
+          "bbox": [
+            48.2,
+            146.5,
+            547.1,
+            229.8
+          ],
+          "label": "Калькуляция",
+          "location": "Стр. 20"
         }
       ],
-      "rule_version": "0.1.0"
+      "rule_version": "1.0.0"
     },
     {
-      "id": "F-002",
+      "id": "F-004",
       "check_id": "C22_CURRENCY_RATE",
       "category": "unconfirmed",
       "category_label": "Неподтверждённые расходы",
@@ -114,19 +446,41 @@
       "confidence": 0.6,
       "explanation": "В финансовом отчёте есть валютные расходы, но курс пересчёта в рубли не указан. Без курса невозможно проверить правильность рублёвой суммы.",
       "recommendation": "manual_review",
+      "review_hint": "Запросите документ, который подтверждает расход за проверяемый период.",
       "values": {},
       "evidence": [
         {
           "doc_id": "Финансовый отчет Китай",
           "doc_name": "Финансовый отчет Китай.pdf",
           "role": "financial_report",
-          "page": 2,
-          "quote": "валютные расходы",
-          "bbox": null,
-          "label": "курс не указан"
+          "page": 13,
+          "quote": "4. Поручение на перевод иностранной валюты № 1 от 23.04.2026 13",
+          "bbox": [
+            151.5,
+            57.0,
+            567.0,
+            806.2
+          ],
+          "label": "Валютный перевод",
+          "location": "Стр. 13"
+        },
+        {
+          "doc_id": "Финансовый отчет Китай",
+          "doc_name": "Финансовый отчет Китай.pdf",
+          "role": "financial_report",
+          "page": 3,
+          "quote": "1. 3.1-3.5 организации участия Мероприятие 1 10 210 878,00 (с переводом), Поручение 1 892 169,33 CNY 3-18 International Exhibition 892 169,33 CNY",
+          "bbox": [
+            64.1,
+            221.0,
+            778.2,
+            234.5
+          ],
+          "label": "Сумма в валюте",
+          "location": "Стр. 3"
         }
       ],
-      "rule_version": "0.1.0"
+      "rule_version": "1.0.0"
     }
   ],
   "checks": [
@@ -149,26 +503,26 @@
     {
       "check_id": "C04_ACT_ROW_ARITH",
       "subject": "Акт/УПД: арифметика строк",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Акт/УПД не разобран"
+      "skipped_reason": ""
     },
     {
       "check_id": "C05_ACT_TOTAL",
       "subject": "Акт/УПД: итоговые суммы",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Акт/УПД не разобран"
+      "skipped_reason": ""
     },
     {
       "check_id": "C06_VAT",
       "subject": "Расчёт НДС",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "НДС не облагается или не найден"
+      "skipped_reason": ""
     },
     {
       "check_id": "C07_AMOUNT_WORDS",
@@ -189,10 +543,10 @@
     {
       "check_id": "C09_DOC_NUMBER",
       "subject": "Реквизиты договора",
-      "status": "skipped",
+      "status": "ok",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Номер договора указан менее чем в двух документах"
+      "skipped_reason": ""
     },
     {
       "check_id": "C11_FIN_SUMS",
@@ -205,10 +559,10 @@
     {
       "check_id": "C12_FIN_POSITIONS",
       "subject": "Финансовая таблица: состав и порядок",
-      "status": "skipped",
-      "findings": 0,
+      "status": "issues",
+      "findings": 1,
       "note": "",
-      "skipped_reason": "Финансовая таблица разобрана частично"
+      "skipped_reason": ""
     },
     {
       "check_id": "C13_ACT_VS_FIN",
@@ -216,7 +570,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны акт и финансовая таблица"
+      "skipped_reason": "Финансовая таблица разобрана частично"
     },
     {
       "check_id": "C14_INVOICE_VS_ACT",
@@ -232,7 +586,7 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Нужны акт и калькуляция"
+      "skipped_reason": "Не удалось сопоставить позиции акта и калькуляции"
     },
     {
       "check_id": "C40_ACT_NAMES",
@@ -400,7 +754,79 @@
       "status": "skipped",
       "findings": 0,
       "note": "",
-      "skipped_reason": "Отчётный период не определён"
+      "skipped_reason": "Локальная VLM не подключена"
+    },
+    {
+      "check_id": "C43_SCAN_DATES",
+      "subject": "Даты и время на сканах отчёта",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужны отчёт и период"
+    },
+    {
+      "check_id": "C44_EVENT_PHOTOS",
+      "subject": "Даты на фотографиях и календарь мероприятия в ТЗ",
+      "status": "issues",
+      "findings": 1,
+      "note": "Сопоставлено подписей · 21",
+      "skipped_reason": ""
+    },
+    {
+      "check_id": "C45_DELIVERIES",
+      "subject": "Количество рассылок, детализация и акт",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет заявления о числе рассылок"
+    },
+    {
+      "check_id": "C46_STAFF_TOTAL",
+      "subject": "Затраты штатных сотрудников и расчёт справки",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет полной группы строк со ссылкой на справку"
+    },
+    {
+      "check_id": "C47_PAGE_REFERENCES",
+      "subject": "Страницы первичных документов в таблице",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет однозначных ссылок на страницы"
+    },
+    {
+      "check_id": "C48_TIMESHEET_ID",
+      "subject": "Номер табеля в реквизитах и в приложении",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нужен единственный табель с распознанным номером"
+    },
+    {
+      "check_id": "C49_PAYMENT_BASIS",
+      "subject": "Период платежей по справке и связанному табелю",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Не определён период"
+    },
+    {
+      "check_id": "C50_SPEC_EVIDENCE",
+      "subject": "Подтверждение оплачиваемых результатов ТЗ",
+      "status": "skipped",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": "Нет ТЗ, отчёта, финансовых строк или периода"
+    },
+    {
+      "check_id": "C51_COVERAGE",
+      "subject": "Полнота иллюстрации разделов ТЗ",
+      "status": "ok",
+      "findings": 0,
+      "note": "",
+      "skipped_reason": ""
     }
   ]
 }

@@ -1,6 +1,3 @@
-# Образ с локальной VLM для проверки изображений.
-# Веса модели не запекаются в образ (несколько гигабайт) — они монтируются
-# в /app/models при запуске, см. docker-compose.yml.
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -8,29 +5,20 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/src \
     LANG=C.UTF-8 \
     HF_HUB_OFFLINE=1 \
-    TRANSFORMERS_OFFLINE=1
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        tesseract-ocr tesseract-ocr-rus libgomp1 \
-    && rm -rf /var/lib/apt/lists/*
+    TRANSFORMERS_OFFLINE=1 \
+    REPORTAUDIT_CONTAINER=1
 
 WORKDIR /app
+COPY requirements.txt constraints.txt ./
+RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt -c constraints.txt
 
-RUN pip install --no-cache-dir pymupdf python-docx openpyxl pymorphy3 pymorphy3-dicts-ru \
-        pytesseract Pillow
-
-# CPU-сборки torch и torchvision — образ остаётся без CUDA.
-RUN pip install --no-cache-dir torch torchvision \
-        --index-url https://download.pytorch.org/whl/cpu \
-    && pip install --no-cache-dir transformers accelerate
-
-COPY src ./src
-COPY docs ./docs
-COPY README.md ./
-COPY docker-entrypoint.sh ./
-RUN chmod +x docker-entrypoint.sh
-
-RUN mkdir -p /app/out /app/data /app/models
-
-ENTRYPOINT ["./docker-entrypoint.sh"]
+# Необязательная VLM. Веса подключаются как том только для чтения.
+RUN python -m pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+COPY requirements-vlm.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-vlm.txt
+COPY src/reportaudit ./src/reportaudit
+COPY examples ./examples
+RUN mkdir -p /app/out /app/data && \
+    python -c "from reportaudit.io.pdf import ocr_available; from reportaudit.norm.semantics import _runtime; assert ocr_available() and _runtime()"
+ENTRYPOINT ["python", "-m", "reportaudit"]
 CMD ["analyze", "data/raw", "--out", "out", "--vlm"]

@@ -1,255 +1,157 @@
-"""Оценка качества аудита на эталонной разметке.
+"""Воспроизводимое покрытие тем экспертных замечаний.
 
-Считаются:
-* recall — доля эталонных замечаний, для которых система выдала замечание
-  в том же документе (и на той же странице, если она указана);
-* ложные срабатывания на заведомо корректных комплектах — главный
-  показатель аккуратности, поскольку приёмлемый уровень ошибок — единичный.
+Правила соответствия объявлены отдельно от аудитора. Они не используются
+при извлечении фактов, не добавляют замечаний и не меняют их порядок.
 """
-
 from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass, field
+import re
+from pathlib import Path
 
 from ..io.load import discover
-from ..norm.ru import content_tokens
-from ..runner import AuditReport, run_audit
+from ..norm.ru import normalize
+from ..runner import run_audit
 from .gold import GoldItem, GoldSet, load_gold
 
-ROLE_BY_KIND = {
-    "act": {"act"},
-    "upd": {"upd"},
-    "invoice": {"invoice"},
-    "content_report": {"content_report"},
-    "financial_report": {"financial_report"},
-}
+
+# Толкование проверяемых тем для выданного частичного эталона.
+# Одна составная запись засчитывается при обнаружении хотя бы одной её проблемы.
+# Простое совпадение документа, страницы, номера или цитаты баллов не даёт.
+TOPICS = (
+    (r"неверно указаны количество и, как следствие", ("C45_DELIVERIES",)),
+    (r"неверно указаны сумма, отчетный период", ("C14_INVOICE_VS_ACT", "C08_PERIOD", "C25_INVOICE_DATE")),
+    (r"отсутствует подтверждение выполнения пункта", ("C50_SPEC_EVIDENCE",)),
+    (r"количество рассылок", ("C45_DELIVERIES",)),
+    (r"скриншоте.*время", ("C43_SCAN_DATES", "C26_SCREENSHOT_DATES")),
+    (r"скриншоте.*(?:период|дат)", ("C43_SCAN_DATES", "C26_SCREENSHOT_DATES")),
+    (r"неверно указаны страницы размещения", ("C47_PAGE_REFERENCES",)),
+    (r"строка \d+.*стоимость фактических затрат", ("C28_PRIMARY_AMOUNT",)),
+    (r"дата бухгалтерской справки", ("C33_NOTE_DATE",)),
+    (r"не предусмотрена техническим заданием", ("C50_SPEC_EVIDENCE",)),
+    (r"сумма фактических затрат по строкам", ("C46_STAFF_TOTAL",)),
+    (r"табель.*за другой отчетный период", ("C29_TIMESHEET_PERIOD", "C18_ATTACHED_PERIOD")),
+    (r"разные номера заявок", ("C19_APPLICATION_IDS",)),
+    (r"прибыль", ("C20_PROFIT_ITEM",)),
+    (r"поручение по (?:зарплате|единому налоговому)", ("C49_PAYMENT_BASIS", "C18_ATTACHED_PERIOD")),
+    (r"неверный счет-оферта", ("C30_PRIMARY_REFS",)),
+    (r"отсутствует платежное поручение", ("C39_INVOICE_PAYMENT", "C27_PRIMARY_PRESENT")),
+    (r"комментариях платежного поручения", ("C34_PURPOSE_INVOICE",)),
+    (r"поручение по оплате подписки", ("C18_ATTACHED_PERIOD",)),
+    (r"в пояснительной записке", ("C31_EXPLANATORY",)),
+    (r"приложение.*в шапке", ("C24_ACT_HEADER",)),
+    (r"ошибка в наименовании услуги", ("C42_SERVICE_NAME",)),
+    (r"титульный лист", ("C23_REPORT_TITLE",)),
+    (r"п\. 4\.3\.1", ("C35_CONTENT_STRUCTURE",)),
+    (r"п\. 4\.4", ("C32_REPORT_IMAGES",)),
+    (r"п\. 4\.7", ("C51_COVERAGE",)),
+    (r"неверно указан номер табеля", ("C48_TIMESHEET_ID",)),
+    (r"наименование услуг, единицы измерения", ("C40_ACT_NAMES",)),
+    (r"фото.*неверно указана дата", ("C44_EVENT_PHOTOS",)),
+    (r"п\. 5\.3\.2", ("C12_FIN_POSITIONS",)),
+    (r"отсутствует курс валют", ("C22_CURRENCY_RATE",)),
+)
 
 
-@dataclass
-class MatchResult:
-    gold: GoldItem
-    matched: bool
-    finding_id: str = ""
-    score: float = 0.0
-    reason: str = ""
+def _topic(item):
+    return next((checks for pattern, checks in TOPICS if re.search(pattern, normalize(item.text))), ())
 
 
-@dataclass
-class PackageEval:
-    package_id: str
-    variant: str
-    findings: int
-    matches: list[MatchResult] = field(default_factory=list)
-    unmatched_findings: list[str] = field(default_factory=list)
-
-    @property
-    def recall(self) -> float:
-        if not self.matches:
-            return 0.0
-        return sum(1 for m in self.matches if m.matched) / len(self.matches)
-
-
-# Одно и то же понятие в разметке и в выводе системы называется по-разному:
-# «скриншот» и «изображение», «платёжка» и «платёжное поручение». Без приведения
-# к общему знаменателю метрика занижает полноту на ровном месте.
-CANON = {
-    "скриншот": "изображение", "скрин": "изображение", "фото": "изображение",
-    "картинка": "изображение", "фотоматериал": "изображение", "рисунок": "изображение",
-    "платежка": "пп", "платежное": "пп", "поручение": "пп", "поручения": "пп",
-    "пп": "пп", "поручение.": "пп",
-    "табельный": "табель", "табеля": "табель",
-    "записка": "пояснительный", "письмо": "пояснительный", "письме": "пояснительный",
-    "пояснительная": "пояснительный", "пояснительное": "пояснительный",
-    "оферта": "оферта", "оферты": "оферта",
-    "стоимость": "сумма", "стоимости": "сумма", "итог": "сумма", "итого": "сумма",
-    "месяц": "период", "месяца": "период", "периода": "период", "отчетный": "период",
-    "отчетного": "период", "срок": "период",
-    "заявка": "заявка", "заявке": "заявка", "заявки": "заявка",
-}
+def _fits(item: GoldItem, finding: dict) -> bool:
+    if finding["check_id"] not in _topic(item):
+        return False
+    evidence = [e for e in finding["evidence"] if e["role"] == item.doc_kind and e.get("quote")]
+    if not evidence:
+        return False
+    if finding["check_id"] == "C45_DELIVERIES":
+        # В одной проверке две самостоятельные проблемы: акт и перечисление работ.
+        if evidence[0] != finding["evidence"][0]:
+            return False
+    if finding["check_id"] == "C48_TIMESHEET_ID":
+        # В DOCX указана с. 2, но в PDF это оглавление. Реквизиты на с. 3,
+        # сам табель — с. 5. Требуем ссылку именно на указанный в эталоне бланк.
+        m = re.search(r"представленного на [сc]\.\s*(\d+)", normalize(item.text))
+        if m:
+            return any(e["page"] == int(m[1]) for e in evidence)
+    if finding["check_id"] == "C50_SPEC_EVIDENCE":
+        if "отсутствует подтверждение" in normalize(item.text):
+            if finding["category"] != "missing_item" or finding["values"]["section"] not in item.text:
+                return False
+        elif finding["category"] != "extra_item":
+            return False
+    if item.page and all(e["page"] != item.page for e in evidence):
+        return False
+    if "скриншоте" in normalize(item.text):
+        if ("время" in normalize(item.text)) != ("врем" in normalize(finding["title"])):
+            return False
+    return True
 
 
-def _canon(tokens: set[str]) -> set[str]:
-    return {CANON.get(token, token) for token in tokens}
-
-
-def _overlap(left: str, right: str) -> float:
-    a = _canon(set(content_tokens(left)))
-    b = _canon(set(content_tokens(right)))
-    if not a or not b:
-        return 0.0
-    return len(a & b) / len(a | b)
-
-
-def _finding_text(finding: dict) -> str:
-    parts = [finding.get("title", ""), finding.get("explanation", "")]
-    for evidence in finding.get("evidence", []):
-        parts.append(evidence.get("quote", ""))
-    return " ".join(parts)
-
-
-def _finding_parts(finding: dict) -> list[str]:
-    """Части замечания для сравнения: заголовок, объяснение, цитаты.
-
-    Сравнивать склеенный текст неверно: длинное объяснение размывает
-    совпадение, и точное по смыслу замечание не засчитывается.
-    """
-    parts = [finding.get("title", ""), finding.get("explanation", "")]
-    parts.extend(evidence.get("quote", "") for evidence in finding.get("evidence", []))
-    return [part for part in parts if part]
-
-
-def _finding_roles(finding: dict) -> set[str]:
-    return {e.get("role", "") for e in finding.get("evidence", [])}
-
-
-def _finding_pages(finding: dict) -> set[int]:
-    return {e.get("page", 0) for e in finding.get("evidence", [])}
-
-
-def match_gold(report_payload: dict, gold: GoldSet, contract: str, threshold: float = 0.12) -> PackageEval:
-    """Сопоставить замечания системы с эталонными пунктами.
-
-    Пары выбираются по убыванию близости, а не в порядке следования эталона:
-    иначе первое же замечание «забирает» не самый подходящий пункт разметки.
-    """
-    findings = report_payload.get("findings", [])
-    items = gold.for_contract(contract)
-    result = PackageEval(
-        package_id=report_payload.get("package_id", ""),
-        variant="errors" if "ошибками" in report_payload.get("package_id", "").lower() else "accepted",
-        findings=len(findings),
-    )
-
-    scored: list[tuple[float, int, int]] = []
-    for gold_index, item in enumerate(items):
-        roles = ROLE_BY_KIND.get(item.doc_kind, set())
-        for finding_index, finding in enumerate(findings):
-            if roles and not (roles & _finding_roles(finding)):
-                continue
-            score = max(
-                (_overlap(item.text, part) for part in _finding_parts(finding)), default=0.0
-            )
-            if item.page and item.page in _finding_pages(finding):
-                score += 0.15
-            if score > 0:
-                scored.append((score, gold_index, finding_index))
-    scored.sort(reverse=True)
-
-    used_gold: set[int] = set()
-    used_findings: set[int] = set()
-    matches: dict[int, MatchResult] = {}
-    for score, gold_index, finding_index in scored:
-        if gold_index in used_gold or finding_index in used_findings:
-            continue
-        if score < threshold:
-            continue
-        item = items[gold_index]
-        finding = findings[finding_index]
-        used_gold.add(gold_index)
-        used_findings.add(finding_index)
-        matches[gold_index] = MatchResult(
-            gold=item, matched=True, finding_id=finding["id"], score=round(score, 3)
-        )
-
-    for gold_index, item in enumerate(items):
-        if gold_index in matches:
-            continue
-        matches[gold_index] = MatchResult(gold=item, matched=False)
-    result.matches = [matches[i] for i in range(len(items))]
-    result.unmatched_findings = [f["id"] for i, f in enumerate(findings) if i not in used_findings]
-    return result
+def score_payloads(payloads: list[dict], gold: GoldSet) -> dict:
+    packages, matches = [], []
+    for p in payloads:
+        name = p["package_id"]
+        contract, _, variant = name.rpartition(" / ")
+        contract = contract.split(" / ")[-1]
+        role = {"с ошибками": "errors", "принятый": "accepted"}.get(normalize(variant), "unlabelled")
+        items = gold.for_contract(contract) if role == "errors" else []
+        used = set()
+        current = []
+        for item in items:
+            finding = next((f for f in p["findings"] if f["id"] not in used and _fits(item, f)), None)
+            status = "missed"
+            if finding:
+                used.add(finding["id"])
+                status = "indirect" if finding["values"].get("indirect") else "direct"
+            current.append({
+                "package": name, "gold": item.text, "role": item.doc_kind, "page": item.page,
+                "status": status, "matched": status == "direct",
+                "finding": finding["id"] if finding else None, "check": finding["check_id"] if finding else None,
+                "evidence_pages": [e["page"] for e in finding["evidence"]
+                                   if e["role"] == item.doc_kind] if finding else [],
+                "topic_known": bool(_topic(item)),
+            })
+        matches.extend(current)
+        packages.append({
+            "package": name, "variant": role, "findings": len(p["findings"]),
+            "gold": len(items), "found": sum(m["matched"] for m in current),
+            "indirect": sum(m["status"] == "indirect" for m in current),
+            "unmatched_findings": [f["id"] for f in p["findings"] if f["id"] not in used],
+        })
+    found = sum(m["matched"] for m in matches)
+    indirect = sum(m["status"] == "indirect" for m in matches)
+    return {
+        "method": "Тема + тип документа + место в источнике. Один сигнал на пункт. "
+                  "Для составного пункта достаточно одной подтверждаемой проблемы. "
+                  "Косвенные сигналы не входят в полноту. Разметка частичная, precision не оценивается.",
+        "gold_items": len(gold), "evaluated_gold_items": len(matches), "recall_found": found,
+        "recall": round(found / len(matches), 4) if matches else None,
+        "indirect": indirect, "missed": len(matches)-found-indirect,
+        "findings_total_errors": sum(p["findings"] for p in packages if p["variant"] == "errors"),
+        "findings_total_accepted": sum(p["findings"] for p in packages if p["variant"] == "accepted"),
+        "packages": packages, "matches": matches,
+    }
 
 
 def run_evaluation(root: str, gold_path: str, out_dir: str = "out", vision=None) -> dict:
-    """Полный прогон: аудит всех комплектов + сопоставление с эталоном.
-
-    `vision` — необязательная сессия локальной VLM: с ней включаются
-    проверки изображений, и метрики считаются для полного конвейера.
-    """
-    gold = load_gold(gold_path)
-    packages, reference = discover(root)
-    payloads: list[dict] = []
-    evaluations: list[PackageEval] = []
-
-    for package in packages:
-        report = run_audit(package, vision=vision)
-        payload = report.to_dict()
-        payloads.append(payload)
-        contract = package.meta.get("contract_dir", "")
-        contract_name = os.path.basename(contract) if contract else ""
-        evaluations.append(match_gold(payload, gold, contract_name))
-
-    errors = [e for e in evaluations if e.variant == "errors"]
-    accepted = [e for e in evaluations if e.variant == "accepted"]
-
-    gold_total = sum(len(e.matches) for e in errors)
-    gold_found = sum(1 for e in errors for m in e.matches if m.matched)
-    accepted_findings = sum(e.findings for e in accepted)
-    errors_findings = sum(e.findings for e in errors)
-
-    metrics = {
-        "gold_items": len(gold),
-        "evaluated_gold_items": gold_total,
-        "recall": round(gold_found / gold_total, 3) if gold_total else 0.0,
-        "recall_found": gold_found,
-        "findings_total_errors": errors_findings,
-        "findings_total_accepted": accepted_findings,
-        "precision_proxy": round(gold_found / errors_findings, 3) if errors_findings else 0.0,
-        "packages": [
-            {
-                "package": e.package_id,
-                "variant": e.variant,
-                "findings": e.findings,
-                "gold": len(e.matches),
-                "found": sum(1 for m in e.matches if m.matched),
-                "recall": round(e.recall, 3),
-                "unmatched_findings": e.unmatched_findings,
-                "missed": [m.gold.key for m in e.matches if not m.matched],
-            }
-            for e in evaluations
-        ],
-        "matches": [
-            {
-                "package": e.package_id,
-                "gold": m.gold.key,
-                "matched": m.matched,
-                "finding": m.finding_id,
-                "score": m.score,
-            }
-            for e in evaluations
-            for m in e.matches
-        ],
-    }
-
+    packages, _ = discover(root)
+    payloads = [run_audit(p, vision=vision).to_dict() for p in packages]
+    metrics = score_payloads(payloads, load_gold(gold_path))
+    if not metrics["evaluated_gold_items"]:
+        raise ValueError("Нет размеченных комплектов для сопоставления. Проверьте названия каталогов.")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "evaluation.json"), "w", encoding="utf-8") as fh:
-        json.dump(metrics, fh, ensure_ascii=False, indent=2)
-    with open(os.path.join(out_dir, "findings.json"), "w", encoding="utf-8") as fh:
-        json.dump(payloads, fh, ensure_ascii=False, indent=2)
+    for name, data in (("evaluation", metrics), ("findings", payloads)):
+        Path(out_dir, name + ".json").write_text(json.dumps(data, ensure_ascii=False, indent=2), "utf8")
     return metrics
 
 
 def print_metrics(metrics: dict) -> None:
-    print("=" * 78)
-    print("ОЦЕНКА КАЧЕСТВА НА ЭТАЛОННОЙ РАЗМЕТКЕ")
-    print(f"  эталонных замечаний: {metrics['gold_items']} (сопоставимо: {metrics['evaluated_gold_items']})")
-    print(f"  найдено: {metrics['recall_found']} → полнота {metrics['recall']:.0%}")
-    print(
-        f"  замечаний на комплектах с ошибками: {metrics['findings_total_errors']}, "
-        f"на корректных комплектах: {metrics['findings_total_accepted']}"
-    )
-    print(f"  точность (доля найденного эталона среди замечаний): {metrics['precision_proxy']:.0%}")
-    print("-" * 78)
-    for package in metrics["packages"]:
-        print(
-            f"  {package['package']:32} {package['variant']:9} "
-            f"замечаний {package['findings']:3} · эталон {package['found']}/{package['gold']}"
-        )
-    print("-" * 78)
-    missed = [m for m in metrics["matches"] if not m["matched"]]
-    if missed:
-        print("ПРОПУЩЕНО (эталонные замечания без ответа системы):")
-        for item in missed:
-            print(f"  · {item['gold']}")
+    print(metrics["method"])
+    print(f"Прямое покрытие {metrics['recall_found']}/{metrics['evaluated_gold_items']} "
+          f"({metrics['recall']:.1%}), косвенных сигналов {metrics['indirect']}, пропущено {metrics['missed']}")
+    for p in metrics["packages"]:
+        print(f"{p['package']} · замечаний {p['findings']} · прямое покрытие {p['found']}/{p['gold']}")
+    for item in metrics["matches"]:
+        if not item["matched"]:
+            print(f"{item['status']} · {item['package']} · {item['gold']}")

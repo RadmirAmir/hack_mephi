@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Iterable, Sequence
 
 
@@ -88,12 +89,12 @@ class Page:
     def has_text_layer(self) -> bool:
         return len(self.words) >= 10
 
-    @property
+    @cached_property
     def text(self) -> str:
         """Текст страницы в порядке строк (для чтения человеком и regex)."""
         return "\n".join(line.text for line in self.lines)
 
-    @property
+    @cached_property
     def lines(self) -> list[Line]:
         """Кластеризация слов в визуальные строки по координате y."""
         return cluster_lines(self.words)
@@ -123,6 +124,20 @@ class Anchor:
 
 
 @dataclass
+class Record:
+    """Строка таблицы или абзац со стабильным адресом в исходном документе."""
+    address: str
+    cells: tuple[str, ...]
+    table: str = ""
+    page: int = 0
+    bbox: tuple[float, float, float, float] | None = None
+
+    @property
+    def text(self) -> str:
+        return " | ".join(c for c in self.cells if c)
+
+
+@dataclass
 class Document:
     """Один документ комплекта."""
 
@@ -134,10 +149,14 @@ class Document:
     doc_type_confidence: float = 0.0
     kind: str = "pdf"  # pdf | docx | xlsx
     grouped_as: str = ""  # логическая роль в комплекте (например, "Содержательный отчёт")
+    records: list[Record] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    digest: str = ""
+    images: list[bytes] = field(default_factory=list, repr=False)
 
     @property
     def text(self) -> str:
-        return "\n".join(p.text for p in self.pages)
+        return "\n".join(p.text for p in self.pages) if self.pages else "\n".join(r.text for r in self.records)
 
     @property
     def page_count(self) -> int:

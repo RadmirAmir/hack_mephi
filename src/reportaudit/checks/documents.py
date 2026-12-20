@@ -179,7 +179,7 @@ def check_invoice_date(ctx: AuditContext) -> CheckResult:
     if ctx.inv is None or ctx.inv.invoice_date is None:
         result.skipped_reason = "Дата счёта не извлечена"
         return result
-    period = ctx.inv.period or ctx.period
+    period = ctx.period or ctx.inv.period
     if period is None or period.end is None:
         result.skipped_reason = "Отчётный период не определён"
         return result

@@ -14,6 +14,11 @@ from .checks.core import ALL_CHECKS
 from .checks.documents import ALL_DOCUMENT_CHECKS
 from .checks.primary import ALL_PRIMARY_CHECKS
 from .checks.vision import ALL_VISION_CHECKS
+from .checks.tasks import check_task_set
+from .checks.expenses import expense_checks
+from .checks.evidence import enrich
+from .checks.illustrations import ALL_ILLUSTRATION_CHECKS
+from .checks.reconcile import ALL_RECONCILIATION_CHECKS
 
 ALL_CHECKS = (
     ALL_CHECKS
@@ -21,6 +26,8 @@ ALL_CHECKS = (
     + ALL_DOCUMENT_CHECKS
     + ALL_PRIMARY_CHECKS
     + ALL_VISION_CHECKS
+    + ALL_ILLUSTRATION_CHECKS
+    + ALL_RECONCILIATION_CHECKS
 )
 from .findings import SEVERITY_LABEL, CheckResult, Finding
 from .model import Package
@@ -66,8 +73,12 @@ class AuditReport:
                     "name": d.name,
                     "path": d.path,
                     "role": d.grouped_as,
+                    "kind": d.kind,
+                    "sha256": d.digest,
+                    "records": len(d.records),
+                    "images": len(d.images) + sum(p.image_count for p in d.pages),
                     "pages": d.page_count,
-                    "has_text_layer": all(p.has_text_layer or p.ocr_used for p in d.pages),
+                    "has_text_layer": bool(d.pages) and all(p.has_text_layer and not p.ocr_used for p in d.pages),
                     "ocr_pages": sum(1 for p in d.pages if p.ocr_used),
                 }
                 for d in ctx.package.documents
@@ -80,6 +91,18 @@ class AuditReport:
                 "act_items": len(ctx.act.items) if ctx.act else 0,
                 "fin_rows": len(ctx.fin.rows) if ctx.fin else 0,
                 "invoice_amount": str(ctx.inv.amount) if ctx.inv and ctx.inv.amount else None,
+                "tasks": [row.to_dict() for row in ctx.tasks.rows],
+                "task_links": ctx.tasks.links,
+                "matching": ctx.tasks.mode,
+                "numbers": {k: [{"number": n, "source": s.to_dict()} for n, s in refs]
+                            for k, refs in ctx.tasks.numbers.items()},
+                "calculation": [_item(r) for r in ctx.calc.items] if ctx.calc else [],
+                "act": [_item(r) for r in ctx.act.items] if ctx.act else [],
+                "expenses": [_item(r) for r in ctx.fin.rows] if ctx.fin else [],
+                "primary": [{"kind": d.kind, "page": d.page, "number": d.number,
+                             "date": str(d.doc_date) if d.doc_date else None,
+                             "amount": str(d.amount) if d.amount is not None else None}
+                            for d in ctx.primary or [] if d.kind != "unknown"],
             },
             "summary": {
                 "findings": len(self.findings),
@@ -87,7 +110,7 @@ class AuditReport:
                 "checks_passed": self.ok_count,
                 "checks_skipped": self.skipped_count,
                 "checks_total": len(self.checks),
-                "warnings": ctx.warnings,
+                "warnings": list(dict.fromkeys(ctx.warnings + ctx.tasks.warnings)),
             },
             "findings": [f.to_dict() for f in self.findings],
             "checks": [
@@ -113,6 +136,12 @@ class AuditReport:
         return ", ".join(parts) if parts else "нарушений не найдено"
 
 
+def _item(row) -> dict:
+    from decimal import Decimal
+    return {k: val.to_dict() if k == "anchor" and val else str(val) if isinstance(val, Decimal) else val
+            for k, val in vars(row).items()}
+
+
 def run_audit(package: Package, vision: object | None = None) -> AuditReport:
     """Выполнить все проверки по комплекту.
 
@@ -125,7 +154,14 @@ def run_audit(package: Package, vision: object | None = None) -> AuditReport:
         context=context,
         generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
     )
-    for check in ALL_CHECKS:
+    report.checks.extend(check_task_set(context.tasks))
+    report.checks.extend(expense_checks(context))
+    has_formal_docs = any(
+        d.kind == "pdf" and (d.grouped_as in {"contract", "act", "upd", "financial_report", "invoice"}
+                             or d.grouped_as == "content_report" and not context.tasks.rows)
+        for d in package.documents
+    )
+    for check in ALL_CHECKS if has_formal_docs else ():
         try:
             report.checks.append(check(context))
         except Exception as exc:  # проверка не должна ронять весь аудит
@@ -143,5 +179,7 @@ def run_audit(package: Package, vision: object | None = None) -> AuditReport:
     findings.sort(key=lambda f: f.sort_key())
     for index, finding in enumerate(findings, start=1):
         finding.finding_id = f"F-{index:03d}"
+        finding.evidence = [e for e in finding.evidence if e]
+        enrich(context, finding)
     report.findings = findings
     return report
