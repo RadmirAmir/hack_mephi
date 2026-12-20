@@ -4,7 +4,7 @@
 
 **[Результаты работы](docs/RESULTS.md) · [Как устроен аудитор и почему выбраны эти решения](docs/ARCHITECTURE.md) · [Замечания JSON](out/findings.json) · [Оценка по пунктам](out/evaluation.json)**
 
-**Материалы к защите:** [итоговый отчёт](docs/defense/Сверка_итоговый_отчет.pdf) ([DOCX](docs/defense/Сверка_итоговый_отчет.docx)) · [презентация](docs/defense/Сверка_презентация.pdf) ([PPTX](docs/defense/Сверка_презентация.pptx)) · [демонстрация](docs/defense/Сверка_демо.mp4) · [список и статус материалов](docs/SUBMISSION.md)
+**Материалы к защите:** [итоговый отчёт](docs/defense/Сверка_итоговый_отчет.pdf) ([DOCX](docs/defense/Сверка_итоговый_отчет.docx)) · [презентация](docs/defense/Сверка_презентация.pdf) ([PPTX](docs/defense/Сверка_презентация.pptx)) · [доп. презентация по архитектуре](docs/defense/Сверка_архитектура.pdf) ([PPTX](docs/defense/Сверка_архитектура.pptx)) · [демонстрация](docs/defense/Сверка_демо.mp4) · [список и статус материалов](docs/SUBMISSION.md)
 
 ## Посмотреть без установки
 
