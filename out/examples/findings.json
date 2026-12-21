@@ -1,10 +1,10 @@
 [
   {
     "package_id": "Расходы",
-    "generated_at": "2026-12-20T13:44:13+00:00",
+    "generated_at": "2026-12-20T21:36:32+00:00",
     "tool": {
       "name": "reportaudit",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "environment": {
       "python": "3.12.4",
@@ -259,7 +259,7 @@
             "location": "Строка 3"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-002",
@@ -298,7 +298,7 @@
             "location": "Строка 4"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-003",
@@ -327,7 +327,7 @@
             "location": "Строка 5"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       }
     ],
     "checks": [
@@ -399,10 +399,10 @@
   },
   {
     "package_id": "Сверка задач",
-    "generated_at": "2026-12-20T13:44:14+00:00",
+    "generated_at": "2026-12-20T21:36:33+00:00",
     "tool": {
       "name": "reportaudit",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "environment": {
       "python": "3.12.4",
@@ -805,6 +805,16 @@
               "location": "Строка 3"
             },
             {
+              "doc_id": "ТЗ",
+              "doc_name": "ТЗ.txt",
+              "role": "specification",
+              "page": 0,
+              "quote": "Требование: Вывести поля: номер, дата, сумма и телефон",
+              "bbox": null,
+              "label": "Описание",
+              "location": "Строка 4"
+            },
+            {
               "doc_id": "Калькуляция",
               "doc_name": "Калькуляция.csv",
               "role": "calculation",
@@ -828,6 +838,12 @@
           "name": "DEV-12 Выгрузка заказов в CSV",
           "matched_name": "DEV-12 Экспорт заказов в CSV",
           "method": "Номер",
+          "features": {
+            "lexical": 1.0,
+            "cosine": 0.919,
+            "conflict": false
+          },
+          "threshold": 0.63,
           "similarity": 1.0
         },
         {
@@ -853,6 +869,16 @@
               "location": "Строка 5"
             },
             {
+              "doc_id": "ТЗ",
+              "doc_name": "ТЗ.txt",
+              "role": "specification",
+              "page": 0,
+              "quote": "Требование: Отправить сообщение на электронную почту",
+              "bbox": null,
+              "label": "Описание",
+              "location": "Строка 6"
+            },
+            {
               "doc_id": "Калькуляция",
               "doc_name": "Калькуляция.csv",
               "role": "calculation",
@@ -876,6 +902,12 @@
           "name": "DEV-13 Отправка уведомлений о смене статуса",
           "matched_name": "DEV-31 Оповещения об изменении статуса",
           "method": "Смысл",
+          "features": {
+            "lexical": 0.5,
+            "cosine": 0.898,
+            "conflict": false
+          },
+          "threshold": 0.63,
           "similarity": 0.818
         }
       ],
@@ -974,7 +1006,7 @@
             "location": "Строка 2"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-002",
@@ -1007,7 +1039,7 @@
             "location": "Строка 3"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-003",
@@ -1054,13 +1086,23 @@
             "doc_name": "Калькуляция.csv",
             "role": "calculation",
             "page": 0,
+            "quote": "DEV-13 | Уведомления о смене статуса | Разработка | 02.12.2026 | 5 | 2 | 15",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          {
+            "doc_id": "Калькуляция",
+            "doc_name": "Калькуляция.csv",
+            "role": "calculation",
+            "page": 0,
             "quote": "DEV-14 | Настройка прав доступа | Администрирование | 03.12.2026 | 101 | 2 | 202",
             "bbox": null,
             "label": "Строка таблицы",
             "location": "Строка 4"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-004",
@@ -1102,7 +1144,7 @@
             "location": "Строка 2"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-005",
@@ -1134,6 +1176,16 @@
             "location": "Строка 5"
           },
           {
+            "doc_id": "ТЗ",
+            "doc_name": "ТЗ.txt",
+            "role": "specification",
+            "page": 0,
+            "quote": "Требование: Отправить сообщение на электронную почту",
+            "bbox": null,
+            "label": "Описание",
+            "location": "Строка 6"
+          },
+          {
             "doc_id": "Отчёт",
             "doc_name": "Отчёт.csv",
             "role": "content",
@@ -1144,7 +1196,7 @@
             "location": "Строка 3"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-006",
@@ -1176,6 +1228,16 @@
             "location": "Строка 5"
           },
           {
+            "doc_id": "ТЗ",
+            "doc_name": "ТЗ.txt",
+            "role": "specification",
+            "page": 0,
+            "quote": "Требование: Отправить сообщение на электронную почту",
+            "bbox": null,
+            "label": "Описание",
+            "location": "Строка 6"
+          },
+          {
             "doc_id": "Отчёт",
             "doc_name": "Отчёт.csv",
             "role": "content",
@@ -1186,7 +1248,7 @@
             "location": "Строка 3"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-007",
@@ -1225,6 +1287,16 @@
             "location": "Строка 7"
           },
           {
+            "doc_id": "ТЗ",
+            "doc_name": "ТЗ.txt",
+            "role": "specification",
+            "page": 0,
+            "quote": "Требование: Ограничить редактирование данных для наблюдателя",
+            "bbox": null,
+            "label": "Описание",
+            "location": "Строка 8"
+          },
+          {
             "doc_id": "Калькуляция",
             "doc_name": "Калькуляция.csv",
             "role": "calculation",
@@ -1235,7 +1307,7 @@
             "location": "Строка 4"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-008",
@@ -1267,16 +1339,6 @@
             "location": "Строка 3"
           },
           {
-            "doc_id": "Отчёт",
-            "doc_name": "Отчёт.csv",
-            "role": "content",
-            "page": 0,
-            "quote": "DEV-12 | Экспорт заказов в CSV | Разработка | 03.12.2026 | 15 | Реализована выгрузка. Поля: номер, дата, сумма",
-            "bbox": null,
-            "label": "Строка таблицы",
-            "location": "Строка 2"
-          },
-          {
             "doc_id": "ТЗ",
             "doc_name": "ТЗ.txt",
             "role": "specification",
@@ -1285,9 +1347,19 @@
             "bbox": null,
             "label": "Описание",
             "location": "Строка 4"
+          },
+          {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "DEV-12 | Экспорт заказов в CSV | Разработка | 03.12.2026 | 15 | Реализована выгрузка. Поля: номер, дата, сумма",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 2"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-009",
@@ -1316,7 +1388,7 @@
             "location": "Строка 4"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-010",
@@ -1358,7 +1430,7 @@
             "location": "Строка 2"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       },
       {
         "id": "F-011",
@@ -1400,7 +1472,7 @@
             "location": "Строка 3"
           }
         ],
-        "rule_version": "1.0.0"
+        "rule_version": "1.1.0"
       }
     ],
     "checks": [
@@ -1458,6 +1530,559 @@
         "status": "issues",
         "findings": 6,
         "note": "Проверено объектов · 15",
+        "skipped_reason": ""
+      }
+    ]
+  },
+  {
+    "package_id": "Этапы",
+    "generated_at": "2026-12-20T21:36:34+00:00",
+    "tool": {
+      "name": "reportaudit",
+      "version": "1.1.0"
+    },
+    "environment": {
+      "python": "3.12.4",
+      "platform": "Windows-11-10.0.26300-SP0"
+    },
+    "documents": [
+      {
+        "doc_id": "Калькуляция",
+        "name": "Калькуляция.csv",
+        "path": "examples\\Этапы\\Калькуляция.csv",
+        "role": "calculation",
+        "kind": "csv",
+        "sha256": "f3c3e21b947a7005478d659eed5b7bc88528031a7877518de7459c445b096ae5",
+        "records": 4,
+        "images": 0,
+        "pages": 0,
+        "has_text_layer": false,
+        "ocr_pages": 0
+      },
+      {
+        "doc_id": "Отчёт",
+        "name": "Отчёт.csv",
+        "path": "examples\\Этапы\\Отчёт.csv",
+        "role": "content",
+        "kind": "csv",
+        "sha256": "8b2e8ab4ee20e409350a848f9d24649c273d3ac059c4ada132914773b07ef0d3",
+        "records": 6,
+        "images": 0,
+        "pages": 0,
+        "has_text_layer": false,
+        "ocr_pages": 0
+      }
+    ],
+    "extracted": {
+      "contract_number": "",
+      "contract_price": null,
+      "period": null,
+      "calculation_items": 0,
+      "act_items": 0,
+      "fin_rows": 0,
+      "invoice_amount": null,
+      "tasks": [
+        {
+          "role": "calculation",
+          "id": "А-17",
+          "name": "Выгрузка заявок",
+          "category": "",
+          "deadline": "до 15.11.2026",
+          "detail": "",
+          "hours": "12",
+          "rate": "2000",
+          "amount": "24000",
+          "receipt": "",
+          "source": {
+            "doc_id": "Калькуляция",
+            "doc_name": "Калькуляция.csv",
+            "role": "calculation",
+            "page": 0,
+            "quote": "А-17 | Выгрузка заявок | до 15.11.2026 | 12 | 2000 | 24000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 2"
+          },
+          "detail_sources": []
+        },
+        {
+          "role": "calculation",
+          "id": "А-18",
+          "name": "Настройка поиска",
+          "category": "",
+          "deadline": "до 15.11.2026",
+          "detail": "",
+          "hours": "8",
+          "rate": "2000",
+          "amount": "16000",
+          "receipt": "",
+          "source": {
+            "doc_id": "Калькуляция",
+            "doc_name": "Калькуляция.csv",
+            "role": "calculation",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          "detail_sources": []
+        },
+        {
+          "role": "content",
+          "id": "А-17",
+          "name": "Экспорт заявок",
+          "category": "",
+          "deadline": "10.11.2026",
+          "detail": "",
+          "hours": "7",
+          "rate": "2000",
+          "amount": "14000",
+          "receipt": "",
+          "source": {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-17 | Экспорт заявок | Разработка | 10.11.2026 | 7 | 2000 | 14000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 2"
+          },
+          "stage": "Разработка",
+          "detail_sources": []
+        },
+        {
+          "role": "content",
+          "id": "А-18",
+          "name": "Настройка поиска",
+          "category": "",
+          "deadline": "11.11.2026",
+          "detail": "",
+          "hours": "3",
+          "rate": "2000",
+          "amount": "6000",
+          "receipt": "",
+          "source": {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          "stage": "Индекс",
+          "detail_sources": []
+        },
+        {
+          "role": "content",
+          "id": "А-17",
+          "name": "Экспорт заявок",
+          "category": "",
+          "deadline": "14.11.2026",
+          "detail": "",
+          "hours": "5",
+          "rate": "2000",
+          "amount": "10000",
+          "receipt": "",
+          "source": {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-17 | Экспорт заявок | Тестирование | 14.11.2026 | 5 | 2000 | 10000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 4"
+          },
+          "stage": "Тестирование",
+          "detail_sources": []
+        },
+        {
+          "role": "content",
+          "id": "А-18",
+          "name": "Настройка поиска",
+          "category": "",
+          "deadline": "15.11.2026",
+          "detail": "",
+          "hours": "6",
+          "rate": "2000",
+          "amount": "12000",
+          "receipt": "",
+          "source": {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 5"
+          },
+          "stage": "Интерфейс",
+          "detail_sources": []
+        }
+      ],
+      "task_links": [
+        {
+          "plan": [
+            {
+              "doc_id": "Калькуляция",
+              "doc_name": "Калькуляция.csv",
+              "role": "calculation",
+              "page": 0,
+              "quote": "А-17 | Выгрузка заявок | до 15.11.2026 | 12 | 2000 | 24000",
+              "bbox": null,
+              "label": "Строка таблицы",
+              "location": "Строка 2"
+            }
+          ],
+          "report": {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-17 | Экспорт заявок | Разработка | 10.11.2026 | 7 | 2000 | 14000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 2"
+          },
+          "name": "А-17 Выгрузка заявок",
+          "matched_name": "А-17 Экспорт заявок",
+          "method": "Номер",
+          "features": {
+            "lexical": 1.0,
+            "cosine": 0.871,
+            "conflict": false
+          },
+          "threshold": 0.63,
+          "similarity": 1.0,
+          "stages": [
+            {
+              "role": "content",
+              "id": "А-17",
+              "name": "Экспорт заявок",
+              "category": "",
+              "deadline": "10.11.2026",
+              "detail": "",
+              "hours": "7",
+              "rate": "2000",
+              "amount": "14000",
+              "receipt": "",
+              "source": {
+                "doc_id": "Отчёт",
+                "doc_name": "Отчёт.csv",
+                "role": "content",
+                "page": 0,
+                "quote": "А-17 | Экспорт заявок | Разработка | 10.11.2026 | 7 | 2000 | 14000",
+                "bbox": null,
+                "label": "Строка таблицы",
+                "location": "Строка 2"
+              },
+              "stage": "Разработка",
+              "detail_sources": []
+            },
+            {
+              "role": "content",
+              "id": "А-17",
+              "name": "Экспорт заявок",
+              "category": "",
+              "deadline": "14.11.2026",
+              "detail": "",
+              "hours": "5",
+              "rate": "2000",
+              "amount": "10000",
+              "receipt": "",
+              "source": {
+                "doc_id": "Отчёт",
+                "doc_name": "Отчёт.csv",
+                "role": "content",
+                "page": 0,
+                "quote": "А-17 | Экспорт заявок | Тестирование | 14.11.2026 | 5 | 2000 | 10000",
+                "bbox": null,
+                "label": "Строка таблицы",
+                "location": "Строка 4"
+              },
+              "stage": "Тестирование",
+              "detail_sources": []
+            }
+          ],
+          "totals": {
+            "hours": "12",
+            "amount": "24000"
+          },
+          "deadline": "14.11.2026"
+        },
+        {
+          "plan": [
+            {
+              "doc_id": "Калькуляция",
+              "doc_name": "Калькуляция.csv",
+              "role": "calculation",
+              "page": 0,
+              "quote": "А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000",
+              "bbox": null,
+              "label": "Строка таблицы",
+              "location": "Строка 3"
+            }
+          ],
+          "report": {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          "name": "А-18 Настройка поиска",
+          "matched_name": "А-18 Настройка поиска",
+          "method": "Номер",
+          "features": {
+            "lexical": 1.0,
+            "cosine": null,
+            "conflict": false
+          },
+          "threshold": 0.63,
+          "similarity": 1.0,
+          "stages": [
+            {
+              "role": "content",
+              "id": "А-18",
+              "name": "Настройка поиска",
+              "category": "",
+              "deadline": "11.11.2026",
+              "detail": "",
+              "hours": "3",
+              "rate": "2000",
+              "amount": "6000",
+              "receipt": "",
+              "source": {
+                "doc_id": "Отчёт",
+                "doc_name": "Отчёт.csv",
+                "role": "content",
+                "page": 0,
+                "quote": "А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000",
+                "bbox": null,
+                "label": "Строка таблицы",
+                "location": "Строка 3"
+              },
+              "stage": "Индекс",
+              "detail_sources": []
+            },
+            {
+              "role": "content",
+              "id": "А-18",
+              "name": "Настройка поиска",
+              "category": "",
+              "deadline": "15.11.2026",
+              "detail": "",
+              "hours": "6",
+              "rate": "2000",
+              "amount": "12000",
+              "receipt": "",
+              "source": {
+                "doc_id": "Отчёт",
+                "doc_name": "Отчёт.csv",
+                "role": "content",
+                "page": 0,
+                "quote": "А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000",
+                "bbox": null,
+                "label": "Строка таблицы",
+                "location": "Строка 5"
+              },
+              "stage": "Интерфейс",
+              "detail_sources": []
+            }
+          ],
+          "totals": {
+            "hours": "9",
+            "amount": "18000"
+          },
+          "deadline": "15.11.2026"
+        }
+      ],
+      "matching": "RuBERT-tiny2 + словарь",
+      "numbers": {},
+      "calculation": [],
+      "act": [],
+      "expenses": [],
+      "primary": []
+    },
+    "summary": {
+      "findings": 2,
+      "by_severity": {
+        "high": 2
+      },
+      "checks_passed": 5,
+      "checks_skipped": 1,
+      "checks_total": 7,
+      "warnings": []
+    },
+    "findings": [
+      {
+        "id": "F-001",
+        "check_id": "T07_FIELDS",
+        "category": "hours_mismatch",
+        "category_label": "Расхождение объёма",
+        "title": "Расходятся часы · А-18 Настройка поиска",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.96,
+        "explanation": "В документе «Калькуляция.csv» указано 8 ч, в «Отчёт.csv» — 9 ч. Разница 1 ч. В отчёте учтено этапов: 2.",
+        "recommendation": "manual_review",
+        "review_hint": "Сверьте объём с табелем и согласованной калькуляцией.",
+        "values": {
+          "field": "hours",
+          "expected": "8",
+          "actual": "9",
+          "similarity": "1.0"
+        },
+        "evidence": [
+          {
+            "doc_id": "Калькуляция",
+            "doc_name": "Калькуляция.csv",
+            "role": "calculation",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 5"
+          }
+        ],
+        "rule_version": "1.1.0"
+      },
+      {
+        "id": "F-002",
+        "check_id": "T07_FIELDS",
+        "category": "amount_mismatch",
+        "category_label": "Расхождение сумм",
+        "title": "Различается стоимость · А-18 Настройка поиска",
+        "severity": "high",
+        "severity_label": "Высокая",
+        "confidence": 0.96,
+        "explanation": "В документе «Калькуляция.csv» указано 16 000,00 ₽, в «Отчёт.csv» — 18 000,00 ₽. Разница 2 000,00 ₽. В отчёте учтено этапов: 2.",
+        "recommendation": "manual_review",
+        "review_hint": "Сверьте суммы с первичными документами и запросите пояснение разницы.",
+        "values": {
+          "field": "amount",
+          "expected": "16000",
+          "actual": "18000",
+          "similarity": "1.0"
+        },
+        "evidence": [
+          {
+            "doc_id": "Калькуляция",
+            "doc_name": "Калькуляция.csv",
+            "role": "calculation",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 3"
+          },
+          {
+            "doc_id": "Отчёт",
+            "doc_name": "Отчёт.csv",
+            "role": "content",
+            "page": 0,
+            "quote": "А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000",
+            "bbox": null,
+            "label": "Строка таблицы",
+            "location": "Строка 5"
+          }
+        ],
+        "rule_version": "1.1.0"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "T01_PRODUCTS",
+        "subject": "Трудоёмкость × ставка",
+        "status": "ok",
+        "findings": 0,
+        "note": "Проверено объектов · 6",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "T02_TOTAL",
+        "subject": "Итоги по строкам и независимый пересчёт",
+        "status": "ok",
+        "findings": 0,
+        "note": "Проверено объектов · 2",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "T03_NUMBERS",
+        "subject": "Допустимость чисел и выбросы",
+        "status": "ok",
+        "findings": 0,
+        "note": "Проверено объектов · 18",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "T04_DOCUMENT_IDS",
+        "subject": "Номера договоров и заявок",
+        "status": "skipped",
+        "findings": 0,
+        "note": "",
+        "skipped_reason": "Одноимённых реквизитов меньше двух"
+      },
+      {
+        "check_id": "T05_DUPLICATES",
+        "subject": "Повторяющиеся задачи",
+        "status": "ok",
+        "findings": 0,
+        "note": "Проверено объектов · 6",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "T06_SCOPE",
+        "subject": "Состав работ по документам",
+        "status": "ok",
+        "findings": 0,
+        "note": "Проверено объектов · 2",
+        "skipped_reason": ""
+      },
+      {
+        "check_id": "T07_FIELDS",
+        "subject": "Реквизиты, сроки, стоимость и результат каждой задачи",
+        "status": "issues",
+        "findings": 2,
+        "note": "Проверено объектов · 2",
         "skipped_reason": ""
       }
     ]

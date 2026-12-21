@@ -3,17 +3,15 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
 from ..extract.tasks import PLAN, Task, TaskSet
 from ..findings import CheckResult, Finding, money, number
-from ..norm.dates import parse_date
+from .stages import date_value, merge_stages
 from ..norm.ru import normalize
 from ..norm.semantics import Similarity, assign, incompatible, negated, terms
 
-LABELS = {"application": "заявка", "specification": "ТЗ", "calculation": "калькуляция",
-          "content": "отчёт", "expenses": "расходы"}
+MATCH_THRESHOLD = .63
 
 
 def _id(value):
@@ -55,7 +53,7 @@ def math_checks(tasks: TaskSet):
                 _finding(arithmetic, "arithmetic", f"Ошибка в стоимости · {row.label}",
                          f"{number(row.hours)} ч × {money(row.rate)}/ч = {money(expected)}. "
                          f"В строке указано {money(row.amount)}. Разница {money(row.amount - expected)}.",
-                         [row.source], severity="critical", confidence=1., expected=expected,
+                         _sources(row), severity="critical", confidence=1., expected=expected,
                          actual=row.amount, delta=row.amount-expected, hours=row.hours, rate=row.rate)
         for field, title in (("hours", "Трудоёмкость"), ("rate", "Ставка"), ("amount", "Стоимость")):
             value = getattr(row, field)
@@ -66,7 +64,7 @@ def math_checks(tasks: TaskSet):
                 _finding(anomaly, "anomaly", f"{title} требует проверки · {row.label}",
                          f"{title} в строке «{row.label}» составляет {number(value)}. "
                          "Проверьте знак, единицу измерения и основание для корректировки.",
-                         [row.source], field=field, value=value)
+                         _sources(row), field=field, value=value)
     for rows in groups.values():
         positive = sorted(r.rate for r in rows if r.rate and r.rate > 0)
         if len(positive) >= 4:
@@ -90,7 +88,7 @@ def math_checks(tasks: TaskSet):
             if independent != written:
                 detail += f" С учётом произведений часов на ставки получается {money(independent)}."
             _finding(totals, "arithmetic", f"Требуется сверить итог · {source.doc_name}", detail,
-                     [source, rows[0].source] + ([rows[-1].source] if len(rows) > 1 else []),
+                     [source] + [s for row in rows for s in _sources(row)],
                      severity="critical", confidence=1., claimed=claimed, row_sum=written, expected=independent,
                      delta=claimed-independent, positions=len(rows))
     return [_finish(arithmetic, products, "Нет строк с часами, ставкой и стоимостью"),
@@ -98,11 +96,8 @@ def math_checks(tasks: TaskSet):
             _finish(anomaly, examined, "Числовые значения задач не найдены")]
 
 
-def _date_value(raw):
-    try:
-        return date.fromisoformat(raw)
-    except ValueError:
-        return parse_date(raw)
+def _sources(row: Task):
+    return [src for part in row.parts or (row,) for src in (part.source, *part.details)]
 
 
 def _different(left, right):
@@ -120,17 +115,29 @@ def _requirements(text: str):
     yield from re.findall(r"\b(?:pdf|docx|xlsx|csv|xml|json|xls)\b", text, re.I)
 
 
+def _excluded_fields(text: str):
+    """Отрицание наличия поля нельзя засчитать как подтверждение."""
+    for match in re.finditer(
+        r"\b(?:без|кроме|за исключением|отсутствует|нет)\s+(?:(?:поля|колонки|столбца)\s+)?"
+        r'["«]?([\w-]+)|\b([\w-]+)["»]?\s+(?:отсутствует|не включен\w*|не указан\w*)\b',
+        normalize(text),
+    ):
+        yield from terms(match[1] or match[2])
+
+
 def _compare(a: Task, b: Task, sim: Similarity, check: CheckResult, seen: set):
     score = sim.score(a.name, b.name)
-    sources = [a.source, b.source]
+    sources = _sources(a) + _sources(b)
     label = a.label[:130]
 
-    def issue(category, title, why, field, x, y, confidence=.96, severity="high", extras=None):
+    def issue(category, title, why, field, x, y, confidence=.96, severity="high"):
         key = (field, _id(a.key) or normalize(a.name), "" if field == "status" else str(x), str(y), b.source.doc_id)
         if key in seen:
             return
         seen.add(key)
-        _finding(check, category, f"{title} · {label}", why, sources + (extras or []),
+        if b.parts:
+            why += f" В отчёте учтено этапов: {len(b.parts)}."
+        _finding(check, category, f"{title} · {label}", why, sources,
                  severity=severity, confidence=confidence, field=field, expected=x, actual=y,
                  similarity=round(score, 3))
 
@@ -154,8 +161,18 @@ def _compare(a: Task, b: Task, sim: Similarity, check: CheckResult, seen: set):
         if x is not None and y is not None and x != y:
             issue(category, title, f"В документе «{a.source.doc_name}» указано {display(x)}, "
                   f"в «{b.source.doc_name}» — {display(y)}. Разница {display(y-x)}.", field, x, y)
+    if b.parts:
+        for part in b.parts:
+            if b.rate is None and a.rate is not None and part.rate is not None and part.rate != a.rate:
+                issue("rate_mismatch", "Расходятся ставки",
+                      f"По плану {money(a.rate)}/ч, на этапе «{part.stage}» указано {money(part.rate)}/ч.",
+                      "rate", a.rate, part.rate)
+            if not b.category and _different(a.category, part.category) and sim.score(a.category, part.category) < .77:
+                issue("category_mismatch", "Разные категории работ",
+                      f"По плану «{a.category}», на этапе «{part.stage}» указано «{part.category}».",
+                      "category", a.category, part.category, .87, "medium")
     if _different(a.deadline, b.deadline):
-        first, last = _date_value(a.deadline), _date_value(b.deadline)
+        first, last = date_value(a.deadline), date_value(b.deadline)
         if not (first and last and (first == last or (b.role == "content" and last < first and
                                                        re.match("до |не позднее", normalize(a.deadline))))):
             issue("deadline", "Различаются сроки", f"Указаны «{a.deadline}» и «{b.deadline}».",
@@ -164,25 +181,26 @@ def _compare(a: Task, b: Task, sim: Similarity, check: CheckResult, seen: set):
         return
     actual = b.name + " " + b.detail
     required = a.detail or a.name
-    missing = [t for t in dict.fromkeys(_requirements(required)) if not terms(t) <= terms(actual)]
-    if negated(actual) and not negated(required):
-        issue("content", "Нет подтверждения выполнения",
-              f"В описании результата указано ограничение или невыполнение работы «{label}».",
-              "status", required, actual, .9, extras=b.details)
-    elif missing:
+    present = terms(actual) - set(_excluded_fields(actual))
+    missing = [t for t in dict.fromkeys(_requirements(required)) if not terms(t) <= present]
+    if missing:
         issue("content", "В результате не найдены обязательные поля или форматы",
               "Проверьте наличие в результате следующих элементов — " + ", ".join(missing) + ".",
-              "requirements", ", ".join(missing), actual, .84, extras=a.details+b.details)
+              "requirements", ", ".join(missing), actual, .84)
+    elif negated(actual) and not negated(required):
+        issue("content", "Нет подтверждения выполнения",
+              f"В описании результата указано ограничение или невыполнение работы «{label}».",
+              "status", required, actual, .9)
     elif a.detail and not b.detail and a.role == "specification" and not terms(required) <= terms(b.name):
         issue("content", "Не описан результат по требованию",
               f"В постановке требуется «{required[:220]}». Отчёт содержит только название работы.",
-              "result", required, "", .74, "medium", a.details)
+              "result", required, "", .74, "medium")
     elif a.detail and b.detail and (incompatible(a.detail, b.detail) or
            (a.role == "specification" and sim.score(a.detail, b.detail) < .42
             and len(terms(a.detail)) >= 2 and not terms(a.detail) & terms(b.detail))):
         issue("content", "Результат расходится с постановкой",
               f"В ТЗ указано «{a.detail[:180]}». В отчёте — «{b.detail[:180]}».",
-              "result", a.detail, b.detail, .77, "medium", a.details+b.details)
+              "result", a.detail, b.detail, .77, "medium")
 
 
 def _links(left, right, sim):
@@ -192,7 +210,7 @@ def _links(left, right, sim):
         return sim.score(a.name, b.name)
 
     weights = [[weight(row, target) for target in right] for row in left]
-    return assign(weights, .63)
+    return assign(weights, MATCH_THRESHOLD)
 
 
 def check_task_set(tasks: TaskSet) -> list[CheckResult]:
@@ -216,23 +234,35 @@ def check_task_set(tasks: TaskSet) -> list[CheckResult]:
                 visited.add(_id(value))
     checks.append(_finish(numbers, count, "Одноимённых реквизитов меньше двух"))
     rows = defaultdict(list)
-    visited = {}
+    buckets = defaultdict(list)
     for row in tasks.rows:
         key = (row.role, row.group, _id(row.key) or normalize(row.name))
-        if key in visited:
-            previous = visited[key]
+        buckets[key].append(row)
+    for group in buckets.values():
+        previous = group[0]
+        merged = merge_stages(group, tasks.warnings)
+        if merged:
+            rows[merged.role].append(merged)
+            continue
+        rows[previous.role].append(previous)
+        for row in group[1:]:
             _finding(duplicates, "duplicate", f"Повтор позиции · {row.label}",
                      "В одной таблице повторяется номер или наименование позиции. "
                      "Проверьте, не задвоена ли стоимость.", [previous.source, row.source],
                      confidence=.88, task_id=row.key)
-        else:
-            visited[key] = row
-            rows[row.role].append(row)
     checks.append(_finish(duplicates, len(tasks.rows), "Нет задач"))
     if len(tasks.rows) > 1000:
         match.skipped_reason = "Для содержательного сопоставления разделите комплект на части до 1000 строк"
-        return checks + [match]
-    sim = Similarity([s for r in tasks.rows for s in (r.name, r.category, r.detail)])
+        comparison.skipped_reason = match.skipped_reason
+        return checks + [match, comparison]
+    labels = [s for group in rows.values() for r in group for s in (r.name, r.category, r.detail)]
+    try:
+        sim = Similarity(labels)
+    except Exception:
+        # Повреждение локальных весов или сбой ONNX не отменяет арифметику и проверку ID.
+        sim = Similarity(labels, use_model=False)
+    if not sim.vectors and any(labels) and any(rows[r] for r in PLAN):
+        tasks.warnings.append("RuBERT недоступен. Названия сопоставлены только по словарю и лексике.")
     tasks.mode = sim.mode
     plans, seen = [], set()
     pairs = 0
@@ -255,10 +285,16 @@ def check_task_set(tasks: TaskSet) -> list[CheckResult]:
         linked = _links(representatives, reports, sim)
         for i, j in linked:
             a, b = representatives[i], reports[j]
-            tasks.links.append({"plan": [r.source.to_dict() for r in plans[i]], "report": b.source.to_dict(),
+            tasks.links.append({"plan": [s.to_dict() for r in plans[i] for s in _sources(r)], "report": b.source.to_dict(),
                                 "name": a.label, "matched_name": b.label,
                                 "method": "Номер" if a.key and _id(a.key) == _id(b.key) else "Смысл",
+                                "features": sim.explain(a.name, b.name), "threshold": MATCH_THRESHOLD,
                                 "similarity": round(sim.score(a.name, b.name), 3)})
+            if b.parts:
+                tasks.links[-1].update(stages=[part.to_dict() for part in b.parts],
+                                       totals={k: str(v) if v is not None else None
+                                               for k, v in (("hours", b.hours), ("amount", b.amount))},
+                                       deadline=b.deadline)
             for source in sorted(plans[i], key=lambda t: t.role != "specification"):
                 _compare(source, b, sim, comparison, seen)
                 pairs += 1
@@ -266,13 +302,13 @@ def check_task_set(tasks: TaskSet) -> list[CheckResult]:
             if not any(k == i for k, _ in linked):
                 _finding(match, "missing_item", f"Не найдена в отчёте · {row.label}",
                          f"Среди {len(reports)} распознанных работ нет надёжного соответствия "
-                         f"для «{row.label}». Проверьте полноту описания.", [r.source for r in plans[i]],
+                         f"для «{row.label}». Проверьте полноту описания.", [s for r in plans[i] for s in _sources(r)],
                          confidence=.84, task_id=row.key)
         for j, row in enumerate(reports):
             if not any(k == j for _, k in linked):
                 _finding(match, "extra_item", f"Работа вне исходного перечня · {row.label}",
                          f"У работы нет надёжной пары среди {len(plans)} запланированных задач.",
-                         [row.source], confidence=.82, task_id=row.key)
+                         _sources(row), confidence=.82, task_id=row.key)
     checks.append(_finish(match, len(linked), "Нужны исходный перечень работ и распознанный отчёт"))
     checks.append(_finish(comparison, pairs, "Нет сопоставленных пар задач"))
     return checks

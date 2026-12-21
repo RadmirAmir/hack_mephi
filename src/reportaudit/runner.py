@@ -154,8 +154,16 @@ def run_audit(package: Package, vision: object | None = None) -> AuditReport:
         context=context,
         generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
     )
-    report.checks.extend(check_task_set(context.tasks))
-    report.checks.extend(expense_checks(context))
+    for family, subject, check, data in (
+        ("T", "Сверка задач", check_task_set, context.tasks),
+        ("E", "Расходы и изображения", expense_checks, context),
+    ):
+        try:
+            report.checks.extend(check(data))
+        except Exception as exc:
+            report.checks.append(CheckResult(
+                family, subject, skipped_reason=f"Ошибка выполнения проверки: {exc}",
+            ))
     has_formal_docs = any(
         d.kind == "pdf" and (d.grouped_as in {"contract", "act", "upd", "financial_report", "invoice"}
                              or d.grouped_as == "content_report" and not context.tasks.rows)

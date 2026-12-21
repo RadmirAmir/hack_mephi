@@ -1,9 +1,9 @@
 {
   "package_id": "Договор 1 / С ошибками",
-  "generated_at": "2026-12-20T16:10:04+00:00",
+  "generated_at": "2026-12-20T21:36:26+00:00",
   "tool": {
     "name": "reportaudit",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "environment": {
     "python": "3.12.4",
@@ -1323,7 +1323,7 @@
           "location": "Стр. 6"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-002",
@@ -1403,7 +1403,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-003",
@@ -1469,7 +1469,7 @@
           "location": "Стр. 8"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-004",
@@ -1550,7 +1550,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-005",
@@ -1611,7 +1611,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-006",
@@ -1672,7 +1672,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-007",
@@ -1722,7 +1722,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-008",
@@ -1772,7 +1772,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-009",
@@ -1809,7 +1809,7 @@
           "location": "Стр. 5"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-010",
@@ -1859,7 +1859,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-011",
@@ -1925,7 +1925,7 @@
           "location": "Стр. 13"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-012",
@@ -1985,7 +1985,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-013",
@@ -2050,7 +2050,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-014",
@@ -2100,7 +2100,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-015",
@@ -2160,7 +2160,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-016",
@@ -2215,7 +2215,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-017",
@@ -2265,7 +2265,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-018",
@@ -2376,7 +2376,7 @@
           "location": "Стр. 10"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-019",
@@ -2410,7 +2410,7 @@
           "location": "Стр. 11"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-020",
@@ -2486,7 +2486,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-021",
@@ -2557,7 +2557,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-022",
@@ -2635,7 +2635,7 @@
           "location": "Стр. 25"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-023",
@@ -2705,7 +2705,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-024",
@@ -2763,7 +2763,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-025",
@@ -2844,7 +2844,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-026",
@@ -2925,7 +2925,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-027",
@@ -2974,7 +2974,7 @@
           "location": "Стр. 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-028",
@@ -3009,7 +3009,7 @@
           "location": "Стр. 14"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     }
   ],
   "checks": [

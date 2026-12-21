@@ -113,11 +113,11 @@ def _runtime():
 
 class Similarity:
     """Векторы хранятся лишь в рамках текущего комплекта."""
-    def __init__(self, labels: list[str]):
+    def __init__(self, labels: list[str], *, use_model: bool = True):
         self.vectors: dict[str, np.ndarray] = {}
         self.mode = "Лексика и словарь"
         labels = sorted({label for label in labels if label}, key=lambda s: (len(s), s))
-        if not labels or not (runtime := _runtime()):
+        if not use_model or not labels or not (runtime := _runtime()):
             return
         self.mode = "RuBERT-tiny2 + словарь"
         tok, session = runtime
@@ -129,17 +129,29 @@ class Similarity:
             features = session.run(None, data)[0]
             self.vectors.update(zip(batch, features))
 
-    def score(self, a: str, b: str) -> float:
+    def explain(self, a: str, b: str) -> dict:
+        """Компоненты решения для уже выбранной пары в HTML и JSON."""
+        lexical, cosine, conflict = self._features(a, b)
+        return {"lexical": round(lexical, 3), "cosine": round(cosine, 3) if cosine is not None else None,
+                "conflict": conflict}
+
+    def _features(self, a: str, b: str):
         if not a or not b:
-            return 0.
+            return 0., None, False
         if normalize(a) == normalize(b):
-            return 1.
+            return 1., None, False
         t, u = terms(a), terms(b)
         lexical = 2 * len(t & u) / max(1, len(t) + len(u))
+        cosine = None
         if a in self.vectors and b in self.vectors:
             cosine = float(self.vectors[a] @ self.vectors[b])
+        return lexical, cosine, incompatible(a, b)
+
+    def score(self, a: str, b: str) -> float:
+        lexical, cosine, conflict = self._features(a, b)
+        if cosine is not None:
             lexical = max(lexical, .8 * cosine + .2 * lexical)
-        if incompatible(a, b):
+        if conflict:
             lexical *= .25
         return min(1., max(0., lexical))
 

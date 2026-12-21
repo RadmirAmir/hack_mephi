@@ -167,8 +167,17 @@ function records(pack){
   if(tab==='facts'){
     content=`<div class="facts">${[['Договор',d.contract_number],['Период',d.period?.label],['Цена договора',rub(d.contract_price)],['Счёт',rub(d.invoice_amount)]].map(([a,b])=>`<div><small>${a}</small>${esc(b||'—')}</div>`).join('')}</div>`;
     const block=(name,rows,headers,fn)=>!rows?.length?'':`<details class="data" open><summary>${esc(name)} <b>${rows.length}</b></summary>${table(headers,rows.map(fn))}</details>`;
-    content+=block('Сопоставление · '+d.matching,d.task_links,['В плане','В отчёте','Связь','Сходство'],r=>[r.name,r.matched_name,r.method,pc(r.similarity)]);
-    content+=block('Задачи',d.tasks,['Источник','Задача','Категория','Срок','Часы','Ставка','Стоимость','Результат или требование'],r=>[r.source.doc_name+' · '+loc(r.source),r.id+' '+r.name,r.category,r.deadline,r.hours,rub(r.rate),rub(r.amount),r.detail]);
+    const rationale=r=>{
+      if(!r.features)return r.method;
+      const parts=[r.method==='Номер'?'Совпал номер':'Сходство от '+pc(r.threshold),
+        'лексика '+pc(r.features.lexical)];
+      if(r.features.cosine!=null)parts.push('косинус RuBERT '+r.features.cosine.toFixed(3).replace('.',','));
+      if(r.features.conflict)parts.push('противоречие в названии, оценка снижена в 4 раза');
+      return parts.join(', ');
+    };
+    content+=block('Сопоставление · '+d.matching,d.task_links,['В плане','В отчёте','Основание связи','Сходство'],r=>[r.name,r.matched_name,rationale(r),pc(r.similarity)]);
+    content+=block('Задачи по этапам',d.task_links?.filter(r=>r.stages),['Задача','Этапы и строки отчёта','Всего часов','Всего к оплате','Последняя дата'],r=>[r.matched_name,r.stages.map(a=>a.stage+' ('+loc(a.source)+')').join(', '),r.totals.hours,rub(r.totals.amount),r.deadline||'—']);
+    content+=block('Задачи',d.tasks,['Источник','Задача','Категория','Срок','Часы','Ставка','Стоимость','Результат или требование'],r=>[r.source.doc_name+' · '+loc(r.source),r.id+' '+r.name+(r.stage?' · '+r.stage:''),r.category,r.deadline,r.hours,rub(r.rate),rub(r.amount),r.detail]);
     for(const [key,name] of [['calculation','Калькуляция'],['act','Акт или УПД']]){
       content+=block(name,d[key],['Пункт','Наименование','Ед.','Объём','Цена','Сумма','Стр.'],r=>[r.number,r.name,r.unit,key==='act'?r.qty_fact:r.qty,rub(key==='act'?r.price_fact:r.price),rub(key==='act'?r.cost_fact:r.cost),r.page]);
     }
@@ -196,7 +205,7 @@ function home(){
   <div class="demo"><div class="demo-icon">${icon('box',23)}</div><div><b>Демонстрационные комплекты</b>
   <p>${demo?'Три договора в двух версиях. Откройте готовый отчёт или запустите проверку заново.':'Попробуйте сверку часов, ставок и требований на примере из четырёх документов.'}</p></div>
   <div class="actions">${demo?btn('demo','Открыть отчёт','arrow','outline'):''}
-  ${btn('example','Часы и ставки','play','ghost')}${btn('expenses','Расходы и чеки','play','ghost')}${demo?btn('rerun','Пересчитать','undo','ghost'):''}</div></div>
+  ${btn('example','Часы и ставки','play','ghost')}${btn('expenses','Расходы и чеки','play','ghost')}${btn('stages','Этапы работ','play','ghost')}${demo?btn('rerun','Пересчитать','undo','ghost'):''}</div></div>
   <p class="caption">${icon('shield',17)} Без передачи во внешние сервисы. Для аудита на новом комплекте положите документы одного периода в одну папку.</p></main>`;
   showFiles();
   const drop=$('#drop');
@@ -314,6 +323,7 @@ document.addEventListener('click',e=>{
     case 'rerun':start('demo');break;
     case 'example':start('example');break;
     case 'expenses':start('expenses');break;
+    case 'stages':start('stages');break;
     case 'json':case 'csv':case 'html':case 'print':menu.open=false;save(d.do);break;
     case 'close':b.closest('dialog')?.close();break;
     case 'previous':case 'next':{

@@ -154,7 +154,7 @@ def create_app(data="data/raw", examples="examples", demo_report="out/report.htm
 
     @app.post("/api/check/<mode>")
     def start(mode):
-        if mode not in ("demo", "upload", "example", "expenses"):
+        if mode not in ("demo", "upload", "example", "expenses", "stages"):
             return jsonify(error="Неизвестный режим"), 404
         with lock:
             if any("finished" not in job for job in jobs.values()):
@@ -171,7 +171,9 @@ def create_app(data="data/raw", examples="examples", demo_report="out/report.htm
                 _receive(root, request.files.getlist("file"))
             else:
                 root = Path(data if mode == "demo" else examples)
-                if mode == "expenses":
+                if mode == "stages":
+                    root = root / "Этапы"
+                elif mode == "expenses":
                     root = root / "Расходы"
                 elif mode == "example" and (root / "Сверка задач").is_dir():
                     root = root / "Сверка задач"

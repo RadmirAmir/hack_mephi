@@ -9,13 +9,14 @@ from decimal import Decimal
 from ..findings import Evidence
 from ..io.load import role_for_path
 from ..model import Document, Package, Record
-from ..norm.money import parse_money_with_units
+from ..norm.money import MULTIPLIERS, parse_money_with_units
 from ..norm.ru import normalize, prepare
 from .tables import build_grid
 
 PLAN = ("application", "specification", "calculation")
 ROLES = PLAN + ("content", "expenses")
 HEADERS = (
+    ("stage", r"^(?:(?:номер|№|название|наименование)\s*)?(?:этап[аы]?|част[ьи]|подзадач[аи])(?: работ[ы]?)?$"),
     ("rate", r"ставк|тариф|цена.*(?:час|ед)|стоимость.*(?:часа|ч/ч|1 ч\b)|руб\W*/\W*ч|^цена$"),
     ("hours", r"трудоем|чел[./ -]*ч|часы|часов|час[аы]?$|^ч$|^кол-?во ч"),
     ("category", r"категор|тип работ|вид работ|направлени|специализац"),
@@ -48,6 +49,8 @@ class Task:
     receipt: str = ""
     group: str = ""
     details: list[Evidence] = field(default_factory=list)
+    stage: str = ""
+    parts: tuple[Task, ...] = ()
 
     @property
     def label(self):
@@ -60,6 +63,7 @@ class Task:
             **{k: str(v) if v is not None else None for k, v in
                (("hours", self.hours), ("rate", self.rate), ("amount", self.amount))},
             "receipt": self.receipt, "source": self.source.to_dict(),
+            **({"stage": self.stage} if self.stage else {}),
             "detail_sources": [s.to_dict() for s in self.details],
         }
 
@@ -81,14 +85,15 @@ def _source(doc: Document, row: Record, label: str) -> Evidence:
 
 def _num(raw: str, header: str = "") -> Decimal | None:
     s = normalize(raw)
-    s = re.sub(r"\s*(?:ч(?:ас(?:а|ов|ы)?)?\.?|/час|/ч|чел[./ -]*ч)\s*$", "", s)
+    s = re.sub(r"\s*(?:/ч(?:ас)?|чел[./ -]*ч|ч(?:ас(?:а|ов|ы)?)?)\.?\s*$", "", s)
     neg = s.startswith("-") or (s.startswith("(") and s.endswith(")"))
     s = s.strip("-() ")
     val = parse_money_with_units(s)
     if val is None or not val.is_finite() or abs(val) >= Decimal("1e18"):
         return None
-    if "тыс" in header and "тыс" not in s:
-        val *= 1000
+    unit = re.search(r"\b(тыс|млн|млрд)\b", header)
+    if unit and not re.search(r"(тыс|млн|млрд)\b", s):
+        val *= MULTIPLIERS[unit[1]]
     return -val if neg else val
 
 
@@ -148,7 +153,7 @@ def _text_tasks(doc: Document, recs: list[Record], role: str, result: TaskSet):
             if sep and (name := next((k for k, pat in HEADERS if re.search(pat, normalize(key))), None)):
                 if name in ("rate", "hours", "amount"):
                     setattr(last, name, _num(value, normalize(key)))
-                elif name in ("deadline", "category", "receipt", "name"):
+                elif name in ("deadline", "category", "receipt", "name", "stage"):
                     setattr(last, name, value.strip())
                 else:
                     last.detail = (last.detail + " " + value.strip()).strip()
@@ -189,7 +194,7 @@ def _table(doc: Document, table: str, rows: list[Record], role: str, result: Tas
             last.detail = f"{last.detail} {values['detail']}".strip()
             last.details.append(_source(doc, row, "Продолжение"))
             continue
-        kwargs = {attr: values.get(attr, "") for attr in ("category", "deadline", "detail", "receipt")}
+        kwargs = {attr: values.get(attr, "") for attr in ("category", "deadline", "detail", "receipt", "stage")}
         for attr in ("hours", "rate", "amount"):
             if attr not in columns:
                 continue

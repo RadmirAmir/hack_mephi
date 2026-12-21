@@ -1,9 +1,9 @@
 {
   "package_id": "Договор 2 / С ошибками",
-  "generated_at": "2026-12-20T16:10:07+00:00",
+  "generated_at": "2026-12-20T21:36:29+00:00",
   "tool": {
     "name": "reportaudit",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "environment": {
     "python": "3.12.4",
@@ -534,7 +534,7 @@
           "location": "Стр. 36"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-002",
@@ -584,7 +584,7 @@
           "location": "Стр. 5"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-003",
@@ -613,7 +613,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-004",
@@ -685,7 +685,7 @@
           "location": "Стр. 36"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-005",
@@ -779,7 +779,7 @@
           "location": "Стр. 17"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-006",
@@ -829,7 +829,7 @@
           "location": "Стр. 1"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-007",
@@ -876,7 +876,7 @@
           "location": "Стр. 35"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-008",
@@ -922,7 +922,7 @@
           "location": "Стр. 36"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     }
   ],
   "checks": [

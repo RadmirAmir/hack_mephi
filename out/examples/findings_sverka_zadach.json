@@ -1,9 +1,9 @@
 {
   "package_id": "Сверка задач",
-  "generated_at": "2026-12-20T13:44:14+00:00",
+  "generated_at": "2026-12-20T21:36:33+00:00",
   "tool": {
     "name": "reportaudit",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "environment": {
     "python": "3.12.4",
@@ -406,6 +406,16 @@
             "location": "Строка 3"
           },
           {
+            "doc_id": "ТЗ",
+            "doc_name": "ТЗ.txt",
+            "role": "specification",
+            "page": 0,
+            "quote": "Требование: Вывести поля: номер, дата, сумма и телефон",
+            "bbox": null,
+            "label": "Описание",
+            "location": "Строка 4"
+          },
+          {
             "doc_id": "Калькуляция",
             "doc_name": "Калькуляция.csv",
             "role": "calculation",
@@ -429,6 +439,12 @@
         "name": "DEV-12 Выгрузка заказов в CSV",
         "matched_name": "DEV-12 Экспорт заказов в CSV",
         "method": "Номер",
+        "features": {
+          "lexical": 1.0,
+          "cosine": 0.919,
+          "conflict": false
+        },
+        "threshold": 0.63,
         "similarity": 1.0
       },
       {
@@ -454,6 +470,16 @@
             "location": "Строка 5"
           },
           {
+            "doc_id": "ТЗ",
+            "doc_name": "ТЗ.txt",
+            "role": "specification",
+            "page": 0,
+            "quote": "Требование: Отправить сообщение на электронную почту",
+            "bbox": null,
+            "label": "Описание",
+            "location": "Строка 6"
+          },
+          {
             "doc_id": "Калькуляция",
             "doc_name": "Калькуляция.csv",
             "role": "calculation",
@@ -477,6 +503,12 @@
         "name": "DEV-13 Отправка уведомлений о смене статуса",
         "matched_name": "DEV-31 Оповещения об изменении статуса",
         "method": "Смысл",
+        "features": {
+          "lexical": 0.5,
+          "cosine": 0.898,
+          "conflict": false
+        },
+        "threshold": 0.63,
         "similarity": 0.818
       }
     ],
@@ -575,7 +607,7 @@
           "location": "Строка 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-002",
@@ -608,7 +640,7 @@
           "location": "Строка 3"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-003",
@@ -655,13 +687,23 @@
           "doc_name": "Калькуляция.csv",
           "role": "calculation",
           "page": 0,
+          "quote": "DEV-13 | Уведомления о смене статуса | Разработка | 02.12.2026 | 5 | 2 | 15",
+          "bbox": null,
+          "label": "Строка таблицы",
+          "location": "Строка 3"
+        },
+        {
+          "doc_id": "Калькуляция",
+          "doc_name": "Калькуляция.csv",
+          "role": "calculation",
+          "page": 0,
           "quote": "DEV-14 | Настройка прав доступа | Администрирование | 03.12.2026 | 101 | 2 | 202",
           "bbox": null,
           "label": "Строка таблицы",
           "location": "Строка 4"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-004",
@@ -703,7 +745,7 @@
           "location": "Строка 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-005",
@@ -735,6 +777,16 @@
           "location": "Строка 5"
         },
         {
+          "doc_id": "ТЗ",
+          "doc_name": "ТЗ.txt",
+          "role": "specification",
+          "page": 0,
+          "quote": "Требование: Отправить сообщение на электронную почту",
+          "bbox": null,
+          "label": "Описание",
+          "location": "Строка 6"
+        },
+        {
           "doc_id": "Отчёт",
           "doc_name": "Отчёт.csv",
           "role": "content",
@@ -745,7 +797,7 @@
           "location": "Строка 3"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-006",
@@ -777,6 +829,16 @@
           "location": "Строка 5"
         },
         {
+          "doc_id": "ТЗ",
+          "doc_name": "ТЗ.txt",
+          "role": "specification",
+          "page": 0,
+          "quote": "Требование: Отправить сообщение на электронную почту",
+          "bbox": null,
+          "label": "Описание",
+          "location": "Строка 6"
+        },
+        {
           "doc_id": "Отчёт",
           "doc_name": "Отчёт.csv",
           "role": "content",
@@ -787,7 +849,7 @@
           "location": "Строка 3"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-007",
@@ -826,6 +888,16 @@
           "location": "Строка 7"
         },
         {
+          "doc_id": "ТЗ",
+          "doc_name": "ТЗ.txt",
+          "role": "specification",
+          "page": 0,
+          "quote": "Требование: Ограничить редактирование данных для наблюдателя",
+          "bbox": null,
+          "label": "Описание",
+          "location": "Строка 8"
+        },
+        {
           "doc_id": "Калькуляция",
           "doc_name": "Калькуляция.csv",
           "role": "calculation",
@@ -836,7 +908,7 @@
           "location": "Строка 4"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-008",
@@ -868,16 +940,6 @@
           "location": "Строка 3"
         },
         {
-          "doc_id": "Отчёт",
-          "doc_name": "Отчёт.csv",
-          "role": "content",
-          "page": 0,
-          "quote": "DEV-12 | Экспорт заказов в CSV | Разработка | 03.12.2026 | 15 | Реализована выгрузка. Поля: номер, дата, сумма",
-          "bbox": null,
-          "label": "Строка таблицы",
-          "location": "Строка 2"
-        },
-        {
           "doc_id": "ТЗ",
           "doc_name": "ТЗ.txt",
           "role": "specification",
@@ -886,9 +948,19 @@
           "bbox": null,
           "label": "Описание",
           "location": "Строка 4"
+        },
+        {
+          "doc_id": "Отчёт",
+          "doc_name": "Отчёт.csv",
+          "role": "content",
+          "page": 0,
+          "quote": "DEV-12 | Экспорт заказов в CSV | Разработка | 03.12.2026 | 15 | Реализована выгрузка. Поля: номер, дата, сумма",
+          "bbox": null,
+          "label": "Строка таблицы",
+          "location": "Строка 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-009",
@@ -917,7 +989,7 @@
           "location": "Строка 4"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-010",
@@ -959,7 +1031,7 @@
           "location": "Строка 2"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     },
     {
       "id": "F-011",
@@ -1001,7 +1073,7 @@
           "location": "Строка 3"
         }
       ],
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     }
   ],
   "checks": [

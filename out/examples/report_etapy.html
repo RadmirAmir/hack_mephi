@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Сверка · Аудит отчётности</title>
+<style>:root{--ink:#17253c;--muted:#576b83;--light:#72839b;--border:#dce3ec;--bg:#f2f5fa;--primary:#244fd3;--accent:#2458e6;--blue:#eaf0ff;--green:#127761;--red:#b73332;--amber:#98600c;--navy:#14233e;--r:14px;font:15px/1.48 "Segoe UI",Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,blockquote,figure{margin:0}
+body{min-width:320px}
+button,input,select,textarea,summary{font:inherit;color:inherit}
+button,summary{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;font-weight:600;gap:8px;transition:background-color .15s,border-color .15s,color .15s}
+button{padding:0}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #5789f3;outline-offset:3px}
+button:not(:disabled):active{transform:translateY(1px)}
+svg{flex-shrink:0}
+p,blockquote,h1,h2,h3,b,strong,td,small,button{overflow-wrap:anywhere}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.24}
+h1{font-size:clamp(24px,2.1vw,34px);font-weight:670}
+h2{font-size:23px;font-weight:650}
+h3{font-size:17px;margin:24px 0 13px}
+small{font-size:12px;color:var(--muted)}
+input,select,textarea{background:#fff;border:1px solid var(--border);border-radius:9px;min-width:0}
+.grow{flex:1}
+.primary,.outline,.ghost,.square,.menu summary,.actions button{border-radius:9px;font-size:14px;line-height:20px;min-height:38px;padding:8px 13px}
+.primary{background:var(--primary);color:white;padding:11px 19px;box-shadow:0 2px 3px #20368215}
+.primary:hover{background:#173eb5}
+.outline,.menu summary{background:white;border:1px solid #ced8e6;color:#2c4160}
+.outline:hover,.menu summary:hover,.ghost:hover,.square:hover,.arrows button:hover{background:#e9eef7}
+.ghost{color:var(--muted)}
+.square{padding:7px;color:var(--muted)}
+.square span{display:none}
+.actions,.split,.labels,.meta,.source-head,.arrows,.counter,.card>div,.rail-title,.rail-end>div,.filelist>div{display:flex;align-items:center;gap:9px}
+.actions{flex-wrap:wrap}
+.split,.rail-title,.rail-end>div{justify-content:space-between}
+.skip{position:absolute;left:-300px;top:10px;background:white;padding:10px;z-index:20}
+.skip:focus{left:8px}
+header{height:68px;display:flex;align-items:center;background:white;border-bottom:1px solid var(--border);gap:18px;padding:0 28px;position:relative;z-index:5}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.045em;font-weight:720}
+.logo svg{color:var(--primary)}
+.product{font-size:14px;color:var(--muted);border-left:1px solid var(--border);padding-left:17px}
+.local,.caption,.kicker{display:flex;align-items:center;gap:7px}
+.local{color:var(--green);font-size:13px;font-weight:600}
+.menu{position:relative}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;top:45px;right:0;background:white;box-shadow:0 12px 50px #14244624;border:1px solid var(--border);padding:6px;border-radius:12px;width:210px}
+.menu button{width:100%;justify-content:flex-start}
+.shell{display:grid;grid-template-columns:clamp(220px,18vw,290px) minmax(0,1fr);height:calc(100dvh - 68px)}
+aside{background:#fbfcfe;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:25px 15px 22px;gap:5px;min-height:0}
+.rail-title{text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--muted);font-weight:700;padding:7px 12px 10px}
+.rail-title b{color:var(--light);font-size:13px}
+.new{margin:0 3px 16px}
+.pack{display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;text-align:left;justify-content:start;font-size:14px;gap:11px;border-radius:10px;padding:11px 12px;width:100%;color:#374963}
+.pack small{font-size:12px;font-weight:400;display:block;margin-top:2px}
+.pack:hover{background:#eef2f8}
+.pack.chosen{color:#1946cc;background:#e6edff}
+.pack.chosen small{color:#395db8}
+.pack b,nav b,h3 b,.data summary b,.search b{font-size:12px;display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 6px;border-radius:7px;background:#eaf0f7;color:#4a607d;font-weight:650}
+.pack.chosen b{background:white;color:var(--primary)}
+.pack b.zero{color:var(--green);background:#e2f5ee}
+.package-list{overflow-y:auto;min-height:50px}
+.rail-end{padding:14px 10px 0;margin-top:auto;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.rail-end strong{color:var(--ink)}
+.rail-end p{color:var(--light);font-size:12px;margin-top:9px}
+progress{height:6px;border:0;border-radius:6px;width:100%;background:#e6ebf4;accent-color:var(--green);margin-top:9px}
+progress::-webkit-progress-bar{background:#e6ebf4;border-radius:6px}
+progress::-webkit-progress-value{background:var(--green);border-radius:6px}
+main{min-width:0}
+.shell main{padding:24px clamp(18px,2.2vw,42px);display:flex;flex-direction:column;min-height:0;overflow:auto}
+.page-head,.detail-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.page-head p{margin-top:5px;font-size:14px;color:var(--muted)}
+.page-head p span{padding:0 6px}
+.counter{font-size:12px;color:var(--muted);line-height:1.2}
+.counter strong{font-size:33px;font-weight:600;letter-spacing:-.05em;color:var(--ink)}
+nav{display:flex;gap:26px;border-bottom:1px solid #d4dee9;margin:9px 0 19px;flex-shrink:0;overflow:auto}
+nav button{padding:11px 0 12px;color:var(--muted);font-size:15px;border-bottom:3px solid transparent}
+nav button.active,nav button:hover{color:var(--primary)}
+nav button.active{border-color:var(--primary)}
+nav button.active b{color:var(--primary);background:#dce6ff}
+.warnings{margin:0 0 12px;max-height:130px;overflow:auto;background:#fff7e4;color:#865508;padding:7px 12px;border:1px solid #f2e1b9;border-radius:9px;font-size:13px;flex-shrink:0}
+.warnings p{padding:6px 0}
+.workspace{flex:1;display:grid;grid-template-columns:minmax(324px,39%) minmax(0,1fr);gap:18px;min-height:390px}
+.inbox,#detail,.sheet,.empty-package{background:#fff;border:1px solid var(--border);border-radius:var(--r);min-width:0;box-shadow:0 2px 3px #19284d03}
+.inbox{display:flex;flex-direction:column;overflow:hidden}
+.filters{padding:15px;display:grid;gap:10px;border-bottom:1px solid var(--border)}
+.filters>div{display:flex;gap:6px}
+.filters select{font-size:12px;color:#394e6b;padding:7px 4px;max-width:39%;flex:1;cursor:pointer;background:#fcfdff}
+.filters #severity{flex:1.3}
+.filters #category{flex:.75}
+.search{display:flex;align-items:center;gap:9px;border:1px solid var(--border);padding:0 9px 0 12px;border-radius:9px;color:var(--muted)}
+.search input{width:100%;border:0;padding:9px 0;font-size:14px;color:var(--ink);outline:none}
+.search:focus-within{border-color:#7899ef;box-shadow:0 0 0 2px #e5edff}
+.search b{height:20px;font-size:11px}
+#cards,#detail,.sheets{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#c7d2e4 transparent}
+.card{padding:17px 16px;display:block;text-align:left;width:100%;border-bottom:1px solid #e4eaf2;border-left:3px solid transparent}
+.card:hover{background:#f6f9ff}
+.card.focus{background:#eef3ff;border-left-color:var(--accent)}
+.level{display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:12px;padding:3px 8px;font-weight:600;white-space:nowrap;background:#e5efff;color:#2549a4}
+.level i,.kicker i{width:6px;height:6px;background:currentColor;border-radius:50%}
+.critical,.high{color:#b22e32;background:#feebec}
+.medium{color:#945609;background:#fff1d9}
+.low{color:#1f6b68;background:#e4f5f4}
+.identifier,.meta{color:var(--light);font:12px/1.5 "Cascadia Mono",Consolas,monospace}
+.card small{margin-left:auto;color:var(--green)}
+.card strong{font-size:15px;display:block;line-height:1.36;margin:8px 0 6px;font-weight:600}
+.card p{font-size:12px;color:var(--muted);font-weight:400}
+#detail{padding:22px clamp(19px,2vw,34px);min-height:0}
+.detail-head{margin-bottom:15px}
+.meta{font-family:inherit;font-weight:550;letter-spacing:.02em}
+.arrows{white-space:nowrap;gap:6px;font-size:12px;color:var(--muted)}
+.arrows button{border-radius:7px;border:1px solid var(--border);width:28px;height:28px}
+.arrows span{margin-right:4px}
+.labels{margin:13px 0 16px;font-size:13px;color:var(--muted);gap:12px}
+.why{font-size:15px;color:#35455f;line-height:1.62}
+.compare,.facts{display:flex;flex-wrap:wrap;border-radius:11px;padding:14px 0;background:#f3f6fb;margin:15px 0;gap:9px 0}
+.compare>div,.facts>div{border-left:1px solid #d9e2ee;padding:0 16px;flex:1;min-width:120px}
+.compare>div:first-child,.facts>div:first-child{border:0}
+.compare b{font-size:19px;font-weight:600;letter-spacing:-.03em}
+.compare small,.facts small{display:block;margin-bottom:3px}
+.hint{display:flex;gap:10px;margin:17px 0;background:#eef7f5;border:1px solid #dceee9;padding:13px 14px;border-radius:10px;color:#285c55;font-size:14px}
+.hint svg{margin-top:2px}
+.hint b{display:block;margin-bottom:3px}
+h3 b{vertical-align:2px;margin-left:5px}
+.source{padding:15px;border-radius:11px;border:1px solid var(--border);margin-top:12px}
+.source-head{font-size:14px;font-weight:600}
+.source-head svg,.source-head b{color:var(--primary)}
+.source-head b{margin-left:auto;text-align:right;font-weight:600;font-size:13px}
+.source p{font-size:12px;color:var(--muted);margin:5px 0 10px}
+blockquote{color:#30415e;font-size:14px;white-space:pre-line}
+.preview{width:100%;border-radius:7px;border:1px solid #e3e6ed;margin-top:12px;overflow:hidden;position:relative;background:#f8f9fb;cursor:zoom-in}
+.preview img{max-width:100%;max-height:235px;display:block;object-fit:contain}
+.preview i{position:absolute;right:6px;top:6px;display:flex;background:#fff;border:1px solid #dce2ee;padding:4px;border-radius:6px}
+.review{border-top:1px solid var(--border);margin-top:22px}
+.review .actions button{border:1px solid var(--border);padding:6px 10px;min-height:32px;font-size:13px;font-weight:500}
+.review .actions button.selected{border-color:#749dfd;color:var(--primary);background:var(--blue)}
+textarea{width:100%;resize:vertical;padding:10px;margin-top:10px;min-height:70px;font-size:14px}
+footer{padding:20px 0;color:var(--light);font-size:12px}
+.sheets{display:flex;flex-direction:column;gap:18px}
+.sheet{padding:22px}
+.sheet h2{margin-bottom:18px;font-size:21px}
+.data summary{padding:10px 0 14px;font-size:16px}
+.data summary:before{content:"›";transform:rotate(0);color:var(--muted)}
+.data[open] summary:before{transform:rotate(90deg)}
+.table{overflow:auto;margin-bottom:12px;border:1px solid var(--border);border-radius:10px}
+table{font-size:13px;width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:12px;text-align:left;vertical-align:top;min-width:84px}
+td{border-top:1px solid var(--border);max-width:520px}
+th{background:#f4f7fb;color:#526a88;font-weight:600}
+tr:hover{background:#f8faff}
+.sheet h2+div:not(.facts) td:first-child{min-width:170px}
+.data td{min-width:102px}
+.data td:nth-child(2){min-width:172px}
+.home{width:min(920px,94%);margin:0 auto;padding:clamp(32px,7vh,84px) 15px 36px}
+.welcome{margin:0 auto 30px;text-align:center;max-width:670px}
+.welcome h1{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.045em;margin-bottom:12px}
+.welcome p,.home p,.working small{color:var(--muted)}
+.welcome p{font-size:17px;line-height:1.6}
+.kicker{font-weight:600;justify-content:center;color:var(--green);margin-bottom:12px;font-size:13px}
+.drop{display:flex;flex-direction:column;gap:10px;align-items:center;padding:40px 20px 38px;background:#fff;box-shadow:0 8px 30px #254d8a07;outline:1.5px dashed #a5b8d6;outline-offset:-10px;border-radius:20px;text-align:center}
+.drop.over{outline-color:var(--primary);background:#f0f5ff}
+.drop-icon,.demo-icon{height:60px;width:60px;flex-shrink:0;border-radius:17px;display:grid;place-items:center;color:var(--accent);background:var(--blue);margin-bottom:7px}
+.drop .actions{margin-top:14px;justify-content:center}
+.drop .actions button{min-height:44px;padding:11px 20px}
+.demo,.selection,.working{background:#fff;border-radius:16px;margin-top:18px;display:flex;align-items:center;gap:16px;border:1px solid var(--border);padding:20px 22px}
+.demo-icon{height:44px;width:44px;background:#e2f6f0;color:var(--green);border-radius:12px;margin:0}
+.demo p{font-size:14px;margin-top:4px}
+.demo .actions{justify-content:flex-end;gap:4px;min-width:300px}
+.demo .actions button{font-size:13px;padding:6px 9px}
+.demo .actions .outline{color:var(--primary)}
+.caption{font-size:13px;margin-top:23px;justify-content:center;gap:8px}
+.selection{display:block}
+.filelist{max-height:185px;overflow:auto;margin:10px 0 16px}
+.filelist>div{padding:8px 4px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.filelist span{margin-right:auto;overflow-wrap:anywhere}
+.start{width:100%}
+.working,.empty{display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;gap:14px;padding:48px 24px}
+.working{min-height:360px}
+.working p,.empty{color:var(--muted)}
+.empty-package{flex:1}
+.empty-package svg{color:var(--green)}
+.empty-package button svg{color:white}
+.spinner{height:48px;width:48px;border-radius:50%;border:4px solid #d5e1fa;border-top-color:var(--accent);animation:turn .95s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+dialog{max-width:min(95vw,1250px);max-height:93dvh;border:0;border-radius:16px;padding:44px 20px 20px;color:var(--ink)}
+dialog::backdrop{background:#0c183db8}
+dialog .square{position:absolute;right:9px;top:5px}
+dialog img{max-width:100%;display:block}
+#help{width:min(530px,96vw);padding:32px}
+#help p{margin-top:14px}
+#toast{position:fixed;bottom:24px;left:50%;border-radius:12px;padding:12px 20px;color:white;background:var(--navy);transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:.2s;max-width:95vw;z-index:30}
+#toast.visible{transform:translate(-50%,0);opacity:1}
+#print{display:none}
+@media(max-width:1150px){
+.shell{grid-template-columns:210px minmax(0,1fr)}
+.workspace{grid-template-columns:minmax(286px,38%) minmax(0,1fr);gap:12px}
+.shell main{padding:20px 14px}
+aside{padding-left:10px;padding-right:10px}
+.filters{padding:12px}
+.detail-head{gap:6px}
+}
+@media(max-width:970px){
+.shell{display:block;height:auto}
+aside{padding:9px 15px;flex-direction:row;align-items:center;overflow:auto;gap:7px;border-bottom:1px solid var(--border)}
+.rail-title,.rail-end{display:none}
+.pack{min-width:175px;padding:7px 9px}
+.new{white-space:nowrap;margin:0}
+.package-list{display:contents}
+.workspace{height:calc(100dvh - 310px);min-height:520px}
+.product{display:none}
+}
+@media(max-width:760px){
+header{padding:0 14px;gap:6px;height:58px}
+.local,.counter{display:none}
+.logo{font-size:20px}
+.logo svg{width:29px}
+.menu summary{font-size:13px}
+.workspace{display:flex;flex-direction:column;height:auto;min-height:0}
+.inbox{max-height:440px}
+.shell main{padding:17px 11px}
+nav{margin-bottom:12px;gap:18px}
+nav button{font-size:14px}
+#detail,.sheet{padding:16px}
+#detail:empty{display:none}
+#detail h2{font-size:21px}
+.home{padding:28px 0}
+.welcome p{font-size:15px}
+.demo{flex-wrap:wrap;padding:18px}
+.demo .actions{justify-content:start;min-width:0}
+.drop p,.page-head p{font-size:13px}
+.facts>div{width:45%;flex:auto}
+.actions button{font-size:13px}
+.caption{align-items:flex-start}
+#toast{min-width:80vw}
+}
+@media print{
+body{background:white;color:#000}
+#root,#toast,dialog,.skip{display:none}
+#print{display:block}
+#print section{break-inside:avoid;border-top:1px solid #cdd6e2;padding:12pt 0}
+#print p{margin:5pt 0;font-size:10pt}
+#print h2{font-size:13pt;margin:6pt 0}
+}
+.filters{grid-template-columns:minmax(0,1fr);min-width:0}
+.filters>div{min-width:0;display:grid;grid-template-columns:minmax(110px,1.35fr) minmax(80px,1fr) minmax(65px,.8fr)}
+.filters select{width:100%;max-width:100%;text-overflow:ellipsis}
+.search{min-width:0}
+.search b{white-space:nowrap;flex-shrink:0;min-width:27px}
+.search input{min-width:0;flex:1}
+@media(max-width:380px){.filters>div{gap:4px;grid-template-columns:1.3fr 1fr .7fr}.filters select{font-size:11px}.product{display:none}.menu summary{font-size:12px;gap:5px;padding:6px}.logo{font-size:18px}.labels{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">К результатам</a>
+<div id="root"></div>
+<div id="print"></div>
+<div id="toast" role="status"></div>
+<dialog id="zoom" aria-label="Фрагмент документа"></dialog>
+<dialog id="help" aria-label="О проверке"></dialog>
+<noscript>Откройте отчёт в браузере с включённым JavaScript. Для машинной обработки используйте findings.json.</noscript>
+<script type="application/json" id="data">{"reports":[{"package_id":"Этапы","generated_at":"2026-12-20T21:36:34+00:00","tool":{"name":"reportaudit","version":"1.1.0"},"environment":{"python":"3.12.4","platform":"Windows-11-10.0.26300-SP0"},"documents":[{"doc_id":"Калькуляция","name":"Калькуляция.csv","role":"calculation","kind":"csv","sha256":"f3c3e21b947a7005478d659eed5b7bc88528031a7877518de7459c445b096ae5","records":4,"images":0,"pages":0,"has_text_layer":false,"ocr_pages":0},{"doc_id":"Отчёт","name":"Отчёт.csv","role":"content","kind":"csv","sha256":"8b2e8ab4ee20e409350a848f9d24649c273d3ac059c4ada132914773b07ef0d3","records":6,"images":0,"pages":0,"has_text_layer":false,"ocr_pages":0}],"extracted":{"contract_number":"","contract_price":null,"period":null,"calculation_items":0,"act_items":0,"fin_rows":0,"invoice_amount":null,"tasks":[{"role":"calculation","id":"А-17","name":"Выгрузка заявок","category":"","deadline":"до 15.11.2026","detail":"","hours":"12","rate":"2000","amount":"24000","receipt":"","source":{"doc_id":"Калькуляция","doc_name":"Калькуляция.csv","role":"calculation","page":0,"quote":"А-17 | Выгрузка заявок | до 15.11.2026 | 12 | 2000 | 24000","bbox":null,"label":"Строка таблицы","location":"Строка 2"},"detail_sources":[]},{"role":"calculation","id":"А-18","name":"Настройка поиска","category":"","deadline":"до 15.11.2026","detail":"","hours":"8","rate":"2000","amount":"16000","receipt":"","source":{"doc_id":"Калькуляция","doc_name":"Калькуляция.csv","role":"calculation","page":0,"quote":"А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},"detail_sources":[]},{"role":"content","id":"А-17","name":"Экспорт заявок","category":"","deadline":"10.11.2026","detail":"","hours":"7","rate":"2000","amount":"14000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-17 | Экспорт заявок | Разработка | 10.11.2026 | 7 | 2000 | 14000","bbox":null,"label":"Строка таблицы","location":"Строка 2"},"stage":"Разработка","detail_sources":[]},{"role":"content","id":"А-18","name":"Настройка поиска","category":"","deadline":"11.11.2026","detail":"","hours":"3","rate":"2000","amount":"6000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},"stage":"Индекс","detail_sources":[]},{"role":"content","id":"А-17","name":"Экспорт заявок","category":"","deadline":"14.11.2026","detail":"","hours":"5","rate":"2000","amount":"10000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-17 | Экспорт заявок | Тестирование | 14.11.2026 | 5 | 2000 | 10000","bbox":null,"label":"Строка таблицы","location":"Строка 4"},"stage":"Тестирование","detail_sources":[]},{"role":"content","id":"А-18","name":"Настройка поиска","category":"","deadline":"15.11.2026","detail":"","hours":"6","rate":"2000","amount":"12000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000","bbox":null,"label":"Строка таблицы","location":"Строка 5"},"stage":"Интерфейс","detail_sources":[]}],"task_links":[{"plan":[{"doc_id":"Калькуляция","doc_name":"Калькуляция.csv","role":"calculation","page":0,"quote":"А-17 | Выгрузка заявок | до 15.11.2026 | 12 | 2000 | 24000","bbox":null,"label":"Строка таблицы","location":"Строка 2"}],"report":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-17 | Экспорт заявок | Разработка | 10.11.2026 | 7 | 2000 | 14000","bbox":null,"label":"Строка таблицы","location":"Строка 2"},"name":"А-17 Выгрузка заявок","matched_name":"А-17 Экспорт заявок","method":"Номер","features":{"lexical":1.0,"cosine":0.871,"conflict":false},"threshold":0.63,"similarity":1.0,"stages":[{"role":"content","id":"А-17","name":"Экспорт заявок","category":"","deadline":"10.11.2026","detail":"","hours":"7","rate":"2000","amount":"14000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-17 | Экспорт заявок | Разработка | 10.11.2026 | 7 | 2000 | 14000","bbox":null,"label":"Строка таблицы","location":"Строка 2"},"stage":"Разработка","detail_sources":[]},{"role":"content","id":"А-17","name":"Экспорт заявок","category":"","deadline":"14.11.2026","detail":"","hours":"5","rate":"2000","amount":"10000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-17 | Экспорт заявок | Тестирование | 14.11.2026 | 5 | 2000 | 10000","bbox":null,"label":"Строка таблицы","location":"Строка 4"},"stage":"Тестирование","detail_sources":[]}],"totals":{"hours":"12","amount":"24000"},"deadline":"14.11.2026"},{"plan":[{"doc_id":"Калькуляция","doc_name":"Калькуляция.csv","role":"calculation","page":0,"quote":"А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000","bbox":null,"label":"Строка таблицы","location":"Строка 3"}],"report":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},"name":"А-18 Настройка поиска","matched_name":"А-18 Настройка поиска","method":"Номер","features":{"lexical":1.0,"cosine":null,"conflict":false},"threshold":0.63,"similarity":1.0,"stages":[{"role":"content","id":"А-18","name":"Настройка поиска","category":"","deadline":"11.11.2026","detail":"","hours":"3","rate":"2000","amount":"6000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},"stage":"Индекс","detail_sources":[]},{"role":"content","id":"А-18","name":"Настройка поиска","category":"","deadline":"15.11.2026","detail":"","hours":"6","rate":"2000","amount":"12000","receipt":"","source":{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000","bbox":null,"label":"Строка таблицы","location":"Строка 5"},"stage":"Интерфейс","detail_sources":[]}],"totals":{"hours":"9","amount":"18000"},"deadline":"15.11.2026"}],"matching":"RuBERT-tiny2 + словарь","numbers":{},"calculation":[],"act":[],"expenses":[],"primary":[]},"summary":{"findings":2,"by_severity":{"high":2},"checks_passed":5,"checks_skipped":1,"checks_total":7,"warnings":[]},"findings":[{"id":"F-001","check_id":"T07_FIELDS","category":"hours_mismatch","category_label":"Расхождение объёма","title":"Расходятся часы · А-18 Настройка поиска","severity":"high","severity_label":"Высокая","confidence":0.96,"explanation":"В документе «Калькуляция.csv» указано 8 ч, в «Отчёт.csv» — 9 ч. Разница 1 ч. В отчёте учтено этапов: 2.","recommendation":"manual_review","review_hint":"Сверьте объём с табелем и согласованной калькуляцией.","values":{"field":"hours","expected":"8","actual":"9","similarity":"1.0"},"evidence":[{"doc_id":"Калькуляция","doc_name":"Калькуляция.csv","role":"calculation","page":0,"quote":"А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000","bbox":null,"label":"Строка таблицы","location":"Строка 5"}],"rule_version":"1.1.0"},{"id":"F-002","check_id":"T07_FIELDS","category":"amount_mismatch","category_label":"Расхождение сумм","title":"Различается стоимость · А-18 Настройка поиска","severity":"high","severity_label":"Высокая","confidence":0.96,"explanation":"В документе «Калькуляция.csv» указано 16 000,00 ₽, в «Отчёт.csv» — 18 000,00 ₽. Разница 2 000,00 ₽. В отчёте учтено этапов: 2.","recommendation":"manual_review","review_hint":"Сверьте суммы с первичными документами и запросите пояснение разницы.","values":{"field":"amount","expected":"16000","actual":"18000","similarity":"1.0"},"evidence":[{"doc_id":"Калькуляция","doc_name":"Калькуляция.csv","role":"calculation","page":0,"quote":"А-18 | Настройка поиска | до 15.11.2026 | 8 | 2000 | 16000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Индекс | 11.11.2026 | 3 | 2000 | 6000","bbox":null,"label":"Строка таблицы","location":"Строка 3"},{"doc_id":"Отчёт","doc_name":"Отчёт.csv","role":"content","page":0,"quote":"А-18 | Настройка поиска | Интерфейс | 15.11.2026 | 6 | 2000 | 12000","bbox":null,"label":"Строка таблицы","location":"Строка 5"}],"rule_version":"1.1.0"}],"checks":[{"check_id":"T01_PRODUCTS","subject":"Трудоёмкость × ставка","status":"ok","findings":0,"note":"Проверено объектов · 6","skipped_reason":""},{"check_id":"T02_TOTAL","subject":"Итоги по строкам и независимый пересчёт","status":"ok","findings":0,"note":"Проверено объектов · 2","skipped_reason":""},{"check_id":"T03_NUMBERS","subject":"Допустимость чисел и выбросы","status":"ok","findings":0,"note":"Проверено объектов · 18","skipped_reason":""},{"check_id":"T04_DOCUMENT_IDS","subject":"Номера договоров и заявок","status":"skipped","findings":0,"note":"","skipped_reason":"Одноимённых реквизитов меньше двух"},{"check_id":"T05_DUPLICATES","subject":"Повторяющиеся задачи","status":"ok","findings":0,"note":"Проверено объектов · 6","skipped_reason":""},{"check_id":"T06_SCOPE","subject":"Состав работ по документам","status":"ok","findings":0,"note":"Проверено объектов · 2","skipped_reason":""},{"check_id":"T07_FIELDS","subject":"Реквизиты, сроки, стоимость и результат каждой задачи","status":"issues","findings":2,"note":"Проверено объектов · 2","skipped_reason":""}]}],"images":{},"live":false,"demo":false}</script>
+<script>"use strict";
+const {reports, images, live, demo} = JSON.parse(document.querySelector('#data').textContent);
+const root = document.querySelector('#root');
+const initial = document.documentElement.cloneNode(true);
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths = {
+  home:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',
+  file:'M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6',
+  files:'M8 6h12v15H8zM4 17V2h12M11 11h6m-6 4h4',
+  folder:'M3 5h7l2 2h9v13H3zM3 10h18',
+  cloud:'M12 17V3m-5 5 5-5 5 5M4 14v6h16v-6',
+  close:'m6 6 12 12M6 18 18 6', check:'m4 12 5 5L20 6',
+  arrow:'M4 12h16m-6-6 6 6-6 6',prev:'m14 6-6 6 6 6',next:'m10 6 6 6-6 6',
+  down:'m6 9 6 6 6-6', fold:'M3 4h18v16H3zM9 4v16',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',
+  note:'M4 4h16v13H9l-5 4zM8 9h8m-8 4h5',
+  plus:'M4 12h16M12 4v16', box:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.3',
+  shield:'m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 5-5',
+  alert:'M12 4 2 21h20zM12 10v4m0 3v.5',
+  expand:'M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6',
+  save:'M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5',
+  filter:'M4 6h16m-13 6h10m-7 6h4', graph:'M4 19v-6m5 6V9m6 10V4m5 15v-9',
+  list:'M4 6h.1M8 6h12M4 12h.1M8 12h12M4 18h.1M8 18h12',
+  print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 6v6l4 2',
+  play:'m7 4 12 8-12 8z', link:'M10 14l4-4M8 11l-3 3a4 4 0 1 0 6 6l3-3m2-4 3-3a4 4 0 1 0-6-6l-3 3',
+  undo:'M4 4v6h6M4 10a9 9 0 1 1 .7 7',
+};
+const icon = (name,size=18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.file}"/></svg>`;
+const logo = `<span class="logo"><svg viewBox="0 0 38 38" width="35" height="35" fill="none" aria-hidden="true"><rect width="38" height="38" rx="11" fill="currentColor"/><path d="M8 13 19 7l11 6-11 6z" fill="white"/><path d="m8 19 11 6 11-6M8 25l11 6 11-6" stroke="#98f5db" stroke-width="3" stroke-linejoin="round"/></svg>Сверка</span>`;
+const roles = {contract:'Договор',act:'Акт',upd:'УПД',invoice:'Счёт',content_report:'Содержательный отчёт',financial_report:'Финансовый отчёт',calculation:'Калькуляция',content:'Отчёт',expenses:'Расходы',application:'Заявка',specification:'Техническое задание',receipt:'Подтверждение',other:'Прочее'};
+const levels = {critical:'Критично',high:'Высокая',medium:'Средняя',low:'Низкая',info:'Справочно'};
+const statuses = {new:'К проверке',confirm:'Подтверждено',dismiss:'Снято',hold:'Уточнить'};
+const fmt = n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
+const rub = n=>n===null||n===undefined?'—':fmt(n)+' ₽';
+const bytes = n=>n>1048576?(n/1048576).toFixed(1)+' МБ':Math.ceil(n/1024)+' КБ';
+const pc = n=>Math.round(n*100)+'%';
+const loc = e=>e.location||(e.page?'Стр. '+e.page:'');
+const tag = f=>`<span class="level ${esc(f.severity)}"><i></i>${esc(f.severity_label||levels[f.severity])}</span>`;
+const notify = msg=>{let t=$('#toast');t.textContent=msg;t.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('visible'),2600)};
+const btn = (action, title, ic, cls='ghost')=>`<button class="${cls}" data-do="${action}" title="${esc(title)}">${icon(ic)}<span>${esc(title)}</span></button>`;
+function dialogClose(){return btn('close','Закрыть','close','square')}
+function topbar(home=false){
+  return `<header>${logo}<span class="product">Аудит отчётности</span><div class="grow"></div>
+    <span class="local">${icon('shield',16)} Локальный режим</span>
+    ${home ? '' : `<details class="menu"><summary>${icon('save',16)} Экспорт ${icon('down',14)}</summary><div>
+    ${btn('json','Все данные JSON','file')}${btn('csv','Реестр CSV','list')}${btn('print','Печать / PDF','print')}${live?btn('html','Отчёт HTML','save'):''}</div></details>`}
+    ${btn('help','Справка','info','square')}</header>`;
+}
+const all = reports.flatMap((p,i)=>p.findings.map(f=>({...f,pack:i,key:i+'-'+f.id})));
+let scope=-1, tab='queue', search='', severity='', status='', category='', current='', reviews={}, files=[], busy=false;
+for(const f of all) if(f.review)reviews[f.key]=f.review;
+const packs=()=>reports.map((p,i)=>({...p,index:i})).filter(p=>scope===-1||p.index===scope);
+const queue=()=>all.filter(f=>scope===-1||scope===f.pack);
+const state=f=>reviews[f.key]?.status||'new';
+const reviewed=f=>['confirm','dismiss'].includes(state(f));
+function filtered(){
+  return queue().filter(f=>(!search||[f.id,f.title,f.explanation,f.category_label,f.check_id,reports[f.pack].package_id,...f.evidence.map(e=>e.doc_name+' '+e.quote)].join(' ').toLowerCase().includes(search.toLowerCase()))
+    &&(!severity||severity===f.severity)&&(!status||state(f)===status)&&(!category||category===f.category_label));
+}
+function sidebar(){
+  let done=queue().filter(reviewed).length, total=queue().length;
+  return `<aside id="rail">
+    ${live?btn('home','Новая проверка','plus','primary new'):''}
+    <div class="rail-title">Комплекты <b>${reports.length}</b></div>
+    <button class="pack ${scope===-1?'chosen':''}" data-pack="-1">${icon('home')}<span>Все комплекты</span><b>${all.length}</b></button>
+    <div class="package-list">${reports.map((p,i)=>{
+      let parts=p.package_id.split(' / '), title=parts.shift();
+      return `<button class="pack ${i===scope?'chosen':''}" data-pack="${i}">${icon('folder')}<span>${esc(title)}<small>${esc(parts.join(' / ')||p.extracted?.period?.label||'Комплект документов')}</small></span><b class="${p.findings.length?'':'zero'}">${p.findings.length||icon('check',15)}</b></button>`
+    }).join('')}</div>
+    <div class="rail-end"><div>Разобрано <strong>${done} из ${total}</strong></div><progress max="${total||1}" value="${done}"></progress>
+    <p>Решение по каждому замечанию принимает специалист.</p></div></aside>`;
+}
+function header(){
+  let selected=packs(), items=queue(), n=items.filter(f=>!reviewed(f)).length;
+  const count=new Set(selected.flatMap(p=>p.documents.map(d=>d.sha256||d.path||d.name))).size;
+  const skip=selected.reduce((s,p)=>s+p.checks.filter(c=>c.status==='skipped').length,0);
+  const ran=selected.reduce((s,p)=>s+p.checks.length,0)-skip;
+  const title=scope===-1?'Сводка проверки':reports[scope].package_id;
+  return `<div class="page-head"><div><h1>${esc(title)}</h1>
+    <p>${count} док. <span>·</span> Проверок выполнено ${ran} из ${ran+skip}${scope>=0&&selected[0].extracted?.period?' <span>·</span> '+esc(selected[0].extracted.period.label):''}</p></div>
+    <div class="counter"><strong>${n}</strong><div>Осталось<br>проверить</div></div></div>
+    <nav>${[['queue','Замечания',items.length],['facts','Данные'],['docs','Документы'],['checks','Проверки']].map(([id,name,total])=>`<button class="${tab===id?'active':''}" data-tab="${id}">${name}${total!==undefined?`<b>${total}</b>`:''}</button>`).join('')}</nav>`;
+}
+function select(id,label,options,selected){
+  return `<select aria-label="${label}" id="${id}"><option value="">${label}</option>${Object.entries(options).map(([k,v])=>`<option value="${esc(k)}" ${k===selected?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
+}
+
+function source(e){
+  return `<section class="source">
+    <div class="source-head">${icon('file',17)}<span>${esc(e.label||roles[e.role]||'Источник')}</span><b>${esc(loc(e))}</b></div>
+    <p>${esc(e.doc_name)}</p>
+    <blockquote>${esc(e.quote)}</blockquote>
+    ${e.preview?`<figure class="frag"><button class="preview" data-zoom="${esc(e.preview)}" title="Увеличить фрагмент"><img alt="Фрагмент документа" src="${images[e.preview]}"><i>${icon('expand',15)}</i></button></figure>`:''}</section>`;
+}
+function values(f){
+  const v=f.values||{};
+  const names={hours:'ч',rate:'₽/ч',amount:'₽'};
+  const moneyField=['arithmetic','amount_mismatch','rate_mismatch'].includes(f.category);
+  const show=value=>esc(moneyField&&!isNaN(Number(value))?rub(value):value+(names[v.field]?' '+names[v.field]:''));
+  let pairs=[];
+  if(v.claimed!==undefined) pairs=[['Заявлено',rub(v.claimed)],['Сумма строк',rub(v.row_sum)],['Пересчёт',rub(v.expected)]];
+  else if(v.documented!==undefined) pairs=[['Заявлено',v.declared||v.quantity],['Подтверждений',v.documented]];
+  else if(v.sheet) pairs=[['Таблица',rub(v.table)],['Справка',rub(v.sheet)]];
+  else if(v.actual!==undefined&&v.expected!==undefined&&v.actual!==''&&v.expected!==''&&Math.max(String(v.actual).length,String(v.expected).length)<36) pairs=[['Ожидается',show(v.expected)],['Указано',show(v.actual)]];
+  if(!pairs.length)return '';
+  return `<div class="compare">${pairs.map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('')}</div>`;
+}
+function detail(f,list){
+  const index=list.indexOf(f);
+  return `<div class="detail-head"><div class="meta">${esc(f.id)} <span>·</span> ${esc(f.category_label)}</div>
+    <div class="arrows"><span>${index+1} / ${list.length}</span>
+    <button aria-label="Предыдущее" data-do="previous" ${!index?'disabled':''}>${icon('prev',16)}</button>
+    <button aria-label="Следующее" data-do="next" ${index+1===list.length?'disabled':''}>${icon('next',16)}</button></div></div>
+    <h2>${esc(f.title)}</h2>
+    <div class="labels">${tag(f)}<span title="Оценка правила, без статистической калибровки">Уверенность ${pc(f.confidence)}</span></div>
+    ${values(f)}<p class="why">${esc(f.explanation)}</p>
+    <div class="hint">${icon('info',18)}<div><b>Ручная проверка</b>${esc(f.review_hint||'Проверьте расхождение по оригиналу документа.')}</div></div>
+    <h3>Основания <b>${f.evidence.length}</b></h3>
+    ${f.evidence.map(source).join('')}
+    <div class="review"><h3>Решение специалиста</h3>
+    <div class="actions">${Object.entries(statuses).map(([key,v])=>`<button data-review="${key}" class="${key===state(f)?'selected':''}">${v}</button>`).join('')}</div>
+    <textarea id="note" maxlength="3000" aria-label="Комментарий" placeholder="Комментарий к решению">${esc(reviews[f.key]?.note)}</textarea>
+    <small>Пометки действуют до закрытия страницы. Сохраните их через экспорт.</small></div>
+    <footer>${esc(f.check_id)} · ${esc(reports[f.pack].package_id)}</footer>`;
+}
+function renderQueue(){
+  const list=filtered();
+  const f=list.find(x=>x.key===current)||list[0];
+  current=f?.key||'';
+  const items=$('#cards'), details=$('#detail');
+  if(!items||!details)return;
+  $('#found').textContent=list.length;
+  items.innerHTML=list.map(x=>`<button class="card ${x===f?'focus':''}" data-card="${x.key}" aria-current="${x===f}">
+    <div>${tag(x)} <span class="identifier">${esc(x.id)}</span>${state(x)!=='new'?`<small>${statuses[state(x)]}</small>`:''}</div>
+    <strong>${esc(x.title)}</strong>
+    <p>${esc(scope===-1?reports[x.pack].package_id.split(' / ')[0]+' · ':'')}${esc(roles[x.evidence[0]?.role]||x.category_label)} · ${esc(loc(x.evidence[0]||{}))}</p>
+    </button>`).join('')||`<div class="empty">${icon('search',25)}<b>Нет совпадений</b>${btn('clear','Сбросить фильтры','undo')}</div>`;
+  details.innerHTML=f?detail(f,list):'';
+  details.scrollTop=0;
+}
+function pane(){
+  const categories=[...new Set(queue().map(f=>f.category_label))].sort();
+  const warnings=packs().flatMap(p=>p.summary.warnings||[]);
+  const warning=warnings.length?`<details class="warnings"><summary>${icon('alert',16)} Ограничения извлечения · ${warnings.length}</summary>${warnings.map(w=>`<p>${esc(w)}</p>`).join('')}</details>`:'';
+  if(tab!=='queue')return warning+`<div class="sheets">${packs().map(records).join('')}</div>`;
+  if(!queue().length){
+    const complete=packs().some(p=>p.checks.some(c=>c.status==='ok'));
+    return warning+`<div class="empty empty-package">${icon(complete?'check':'info',38)}<h2>${complete?'Нет замечаний по выполненным проверкам':'Не хватило данных для проверки'}</h2>
+    <p>Откройте список проверок, чтобы увидеть пропуски и их причины.</p><button class="primary" data-tab="checks">Что проверялось ${icon('arrow')}</button></div>`;
+  }
+  return warning+`<div class="workspace"><div class="inbox"><div class="filters">
+  <label class="search">${icon('search',17)}<input type="search" aria-label="Поиск" id="search" placeholder="Поиск по замечаниям" value="${esc(search)}"><b id="found"></b></label>
+  <div>${select('severity','Критичность',levels,severity)}${select('status','Статус',statuses,status)}${select('category','Тип',Object.fromEntries(categories.map(c=>[c,c])),category)}</div></div>
+  <div id="cards"></div></div><article id="detail" tabindex="-1"></article></div>`;
+}
+function table(heads,rows){
+  return `<div class="table"><table><thead><tr>${heads.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function records(pack){
+  const d=pack.extracted||{};
+  let content='';
+  if(tab==='checks')content=table(['Проверка','Статус','Комментарий'],pack.checks.map(c=>[c.subject||c.check_id,({skipped:'Пропущено',issues:'Сигналы · '+c.findings,ok:'Пройдено'})[c.status],c.skipped_reason||c.note||c.check_id]));
+  if(tab==='docs')content=table(['Документ','Тип','Объём','Изображения','Страниц OCR'],pack.documents.map(doc=>[doc.name,roles[doc.role]||doc.role,doc.pages?doc.pages+' стр.':doc.records+' строк',doc.images,doc.ocr_pages]));
+  if(tab==='facts'){
+    content=`<div class="facts">${[['Договор',d.contract_number],['Период',d.period?.label],['Цена договора',rub(d.contract_price)],['Счёт',rub(d.invoice_amount)]].map(([a,b])=>`<div><small>${a}</small>${esc(b||'—')}</div>`).join('')}</div>`;
+    const block=(name,rows,headers,fn)=>!rows?.length?'':`<details class="data" open><summary>${esc(name)} <b>${rows.length}</b></summary>${table(headers,rows.map(fn))}</details>`;
+    const rationale=r=>{
+      if(!r.features)return r.method;
+      const parts=[r.method==='Номер'?'Совпал номер':'Сходство от '+pc(r.threshold),
+        'лексика '+pc(r.features.lexical)];
+      if(r.features.cosine!=null)parts.push('косинус RuBERT '+r.features.cosine.toFixed(3).replace('.',','));
+      if(r.features.conflict)parts.push('противоречие в названии, оценка снижена в 4 раза');
+      return parts.join(', ');
+    };
+    content+=block('Сопоставление · '+d.matching,d.task_links,['В плане','В отчёте','Основание связи','Сходство'],r=>[r.name,r.matched_name,rationale(r),pc(r.similarity)]);
+    content+=block('Задачи по этапам',d.task_links?.filter(r=>r.stages),['Задача','Этапы и строки отчёта','Всего часов','Всего к оплате','Последняя дата'],r=>[r.matched_name,r.stages.map(a=>a.stage+' ('+loc(a.source)+')').join(', '),r.totals.hours,rub(r.totals.amount),r.deadline||'—']);
+    content+=block('Задачи',d.tasks,['Источник','Задача','Категория','Срок','Часы','Ставка','Стоимость','Результат или требование'],r=>[r.source.doc_name+' · '+loc(r.source),r.id+' '+r.name+(r.stage?' · '+r.stage:''),r.category,r.deadline,r.hours,rub(r.rate),rub(r.amount),r.detail]);
+    for(const [key,name] of [['calculation','Калькуляция'],['act','Акт или УПД']]){
+      content+=block(name,d[key],['Пункт','Наименование','Ед.','Объём','Цена','Сумма','Стр.'],r=>[r.number,r.name,r.unit,key==='act'?r.qty_fact:r.qty,rub(key==='act'?r.price_fact:r.price),rub(key==='act'?r.cost_fact:r.cost),r.page]);
+    }
+    content+=block('Затраты',d.expenses,['Пункт','Наименование','План','Факт','Первичные документы','Стр.'],r=>[r.number,r.name,rub(r.calc_cost),r.currency!=='RUB'&&r.currency?fmt(r.fact_cost)+' '+r.currency:rub(r.fact_cost),r.docs,r.page]);
+    const types={payment_order:'Платёжное поручение',timesheet:'Табель',act:'Акт',invoice_offer:'Счёт-оферта',invoice:'Счёт',upd:'УПД',accounting_note:'Справка',explanatory:'Пояснение',calculation_sheet:'Расчёт'};
+    content+=block('Приложения к финансовому отчёту',d.primary,['Вид','Номер','Дата','Сумма','Стр.'],r=>[types[r.kind]||r.kind,r.number,r.date,rub(r.amount),r.page]);
+  }
+  return `<section class="sheet"><h2>${esc(pack.package_id)}</h2>${content}</section>`;
+}
+function render(){
+  root.innerHTML=topbar()+`<div class="shell">${sidebar()}<main id="main">${header()}${pane()}</main></div>`;
+  if(tab==='queue')renderQueue();
+}
+
+
+function home(){
+  root.innerHTML=topbar(true)+`<main class="home" id="main"><div class="welcome"><div class="kicker"><i></i> Локальная проверка</div>
+  <h1>Проверка отчётности</h1><p>Сопоставьте заявку, калькуляцию, техническое задание и отчёт подрядчика. Документы остаются на этом компьютере.</p></div>
+  <div class="drop" id="drop"><div class="drop-icon">${icon('cloud',30)}</div><h2>Перетащите документы сюда</h2>
+  <p>PDF, DOCX, XLSX, CSV, TXT, PNG, JPG или ZIP · до 250 МБ</p>
+  <div class="actions">${btn('files','Выбрать файлы','files','primary')}${btn('folder','Открыть папку','folder','outline')}</div>
+  <input id="picker" type="file" hidden multiple accept=".pdf,.docx,.xlsx,.txt,.md,.csv,.tsv,.zip,.png,.jpg,.jpeg,.tif,.tiff">
+  <input id="folder" type="file" webkitdirectory multiple hidden></div>
+  <div id="files"></div>
+  <div class="demo"><div class="demo-icon">${icon('box',23)}</div><div><b>Демонстрационные комплекты</b>
+  <p>${demo?'Три договора в двух версиях. Откройте готовый отчёт или запустите проверку заново.':'Попробуйте сверку часов, ставок и требований на примере из четырёх документов.'}</p></div>
+  <div class="actions">${demo?btn('demo','Открыть отчёт','arrow','outline'):''}
+  ${btn('example','Часы и ставки','play','ghost')}${btn('expenses','Расходы и чеки','play','ghost')}${btn('stages','Этапы работ','play','ghost')}${demo?btn('rerun','Пересчитать','undo','ghost'):''}</div></div>
+  <p class="caption">${icon('shield',17)} Без передачи во внешние сервисы. Для аудита на новом комплекте положите документы одного периода в одну папку.</p></main>`;
+  showFiles();
+  const drop=$('#drop');
+  for(const name of ['dragover','dragenter']) drop.addEventListener(name,e=>{e.preventDefault();drop.classList.add('over')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files)});
+  for(const id of ['picker','folder'])$('#'+id).onchange=e=>{addFiles(e.target.files);e.target.value=''};
+}
+function addFiles(list){
+  let skipped=0;
+  for(const f of list){
+    if(!/\.(?:pdf|docx|xlsx|txt|md|csv|tsv|zip|png|jpe?g|tiff?)$/i.test(f.name)||f.name.startsWith('~$')){
+      skipped++;continue;
+    }
+    const path=f.webkitRelativePath||f.name;
+    if(!files.some(x=>(x.webkitRelativePath||x.name)===path))files.push(f);
+  }
+  if(skipped)notify('Пропущено неподдерживаемых файлов · '+skipped);
+  showFiles();
+}
+function showFiles(){
+  const total=files.reduce((n,f)=>n+f.size,0);
+  const holder=$('#files');
+  holder.innerHTML=files.length?`<div class="selection"><div class="split"><b>Выбрано файлов · ${files.length} / ${bytes(total)}</b>${btn('removeAll','Очистить','close')}</div>
+  <div class="filelist">${files.map((f,i)=>`<div>${icon('file',16)}<span>${esc(f.webkitRelativePath||f.name)}</span>${bytes(f.size)}<button aria-label="Убрать файл" data-remove="${i}">${icon('close',16)}</button></div>`).join('')}</div>
+  ${total>250*1024**2?'<p>Разделите комплект на части до 250 МБ.</p>':btn('start','Запустить проверку','arrow','primary start')}</div>`:'';
+}
+async function start(mode){
+  if(busy)return;
+  busy=true;
+  const fd=new FormData();
+  if(mode==='upload')for(const f of files)fd.append('file',f,f.webkitRelativePath||f.name);
+  root.innerHTML=topbar(true)+`<main class="home" id="main"><section class="working"><div class="spinner"></div>
+    <h2>Проверяем документы</h2><p role="status" id="progress">Готовим комплект…</p>
+    <p id="timer"></p><small>Сканы читаются локально. Первое распознавание большого комплекта может занять несколько минут.</small></section></main>`;
+  const t=Date.now();
+  const interval=setInterval(()=>{if($('#timer'))$('#timer').textContent=Math.floor((Date.now()-t)/1000)+' с'},1000);
+  const response=async r=>{const body=await r.json();if(!r.ok)throw Error(body.error||'Не удалось обработать комплект');return body};
+  try{
+    const job=await fetch('/api/check/'+mode,{method:'POST',headers:{'X-Sverka':'local'},body:fd}).then(response);
+    for(;;){
+      const state=await fetch('/api/jobs/'+job.id,{cache:'no-store'}).then(response);
+      if(state.error)throw Error(state.error);
+      if(state.done){location.href='/reports/'+job.id;break}
+      $('#progress').textContent=state.message;
+      await new Promise(resolve=>setTimeout(resolve,650));
+    }
+  }catch(e){home();notify(e.message)}
+  finally{clearInterval(interval);busy=false}
+}
+function download(text,name,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function save(kind){
+  const list=filtered();
+  if(kind==='csv'){
+    const cell=t=>{
+      const s=String(t??'').replaceAll('"','""');
+      return '"'+(/^\s*[=@+\-]/.test(s)?"'":"")+s+'"';
+    };
+    const rows=[['Комплект','ID','Проверка','Тип','Критичность','Уверенность','Замечание','Объяснение','Документы','Рекомендация','Статус','Комментарий'],
+      ...list.map(f=>[reports[f.pack].package_id,f.id,f.check_id,f.category_label,f.severity_label,pc(f.confidence),f.title,f.explanation,f.evidence.map(e=>e.doc_name+' · '+loc(e)+' · '+e.quote).join('\n'),f.review_hint,statuses[state(f)],reviews[f.key]?.note])];
+    download('\ufeff'+rows.map(row=>row.map(cell).join(';')).join('\r\n'),'сверка.csv','text/csv;charset=utf-8');
+  }else if(kind==='json'){
+    const data=reports.map((p,i)=>({...p,findings:p.findings.map(f=>({...f,review:reviews[i+'-'+f.id]||{status:'new',note:''},evidence:f.evidence.map(({preview,...e})=>e)}))}));
+    download(JSON.stringify(data,null,2),'сверка.json','application/json');
+  }else if(kind==='html'){
+    const copy=initial.cloneNode(true);
+    const saved=reports.map((p,i)=>({...p,findings:p.findings.map(f=>({...f,review:reviews[i+'-'+f.id]}))}));
+    copy.querySelector('#data').textContent=JSON.stringify({reports:saved,images,live:false,demo:false}).replaceAll('<','\\u003c');
+    download('<!doctype html>'+copy.outerHTML,'сверка.html','text/html;charset=utf-8');
+  }else{
+    $('#print').innerHTML=`<h1>Сверка · заключение специалиста</h1><p>Сигналы для ручной проверки. В выборке ${list.length}.</p>`+
+    list.map(f=>`<section><small>${esc(reports[f.pack].package_id)} · ${f.id} · ${esc(f.severity_label)} · ${pc(f.confidence)}</small><h2>${esc(f.title)}</h2><p>${esc(f.explanation)}</p>${f.evidence.map(e=>`<p><b>${esc(e.doc_name)} · ${esc(loc(e))}</b><br>${esc(e.quote)}</p>`).join('')}<p>${esc(f.review_hint)}</p><b>${statuses[state(f)]}</b> ${esc(reviews[f.key]?.note)}</section>`).join('');
+    window.print();$('#print').innerHTML='';
+  }
+}
+
+function resetFilters(){search=severity=status=category=current=''}
+function goCard(key){
+  current=key;renderQueue();
+  const active=$('.card.focus');
+  active?.scrollIntoView({block:'nearest'});
+  if(window.innerWidth<850)$('#detail')?.scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+  const menu=$('.menu');if(menu&&!menu.contains(e.target))menu.open=false;
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if(d.pack!==undefined){scope=Number(d.pack);resetFilters();render();return}
+  if(d.card){goCard(d.card);return}
+  if(d.tab){tab=d.tab;render();return}
+  if(d.remove!==undefined){files.splice(Number(d.remove),1);showFiles();return}
+  if(d.zoom){
+    $('#zoom').innerHTML=dialogClose()+`<img src="${images[d.zoom]}" alt="Фрагмент оригинала">`;
+    $('#zoom').showModal();return;
+  }
+  if(d.review){
+    reviews[current]={...reviews[current],status:d.review};
+    const pos=$('#detail').scrollTop,scroll=$('#cards').scrollTop;
+    render();$('#cards').scrollTop=scroll;$('#detail').scrollTop=pos;
+    notify('Статус сохранён · '+statuses[d.review]);return;
+  }
+  switch(d.do){
+    case 'clear':resetFilters();render();break;
+    case 'home':location.assign('/');break;
+    case 'demo':location.assign('/demo');break;
+    case 'files':$('#picker').click();break;
+    case 'folder':$('#folder').click();break;
+    case 'removeAll':files=[];showFiles();break;
+    case 'start':start('upload');break;
+    case 'rerun':start('demo');break;
+    case 'example':start('example');break;
+    case 'expenses':start('expenses');break;
+    case 'stages':start('stages');break;
+    case 'json':case 'csv':case 'html':case 'print':menu.open=false;save(d.do);break;
+    case 'close':b.closest('dialog')?.close();break;
+    case 'previous':case 'next':{
+      const list=filtered(), pos=list.findIndex(f=>f.key===current)+(d.do==='next'?1:-1);
+      if(list[pos])goCard(list[pos].key);break;
+    }
+    case 'help':
+      $('#help').innerHTML=dialogClose()+`<h2>Как работать со Сверкой</h2>
+      <p>Соберите документы одного периода в отдельной папке. Подпишите файлы по их роли, например «Заявка», «ТЗ», «Калькуляция» и «Отчёт». В таблицах нужна строка заголовков.</p>
+      <p>Каждое замечание можно сверить с цитатой и местом в документе. Нажмите на изображение, чтобы увеличить. Для перехода между сигналами используйте кнопки со стрелками.</p>
+      <p>Критичность отражает возможное влияние на приёмку. Уверенность — оценка правила, без калибровки вероятности. Пропущенные проверки перечислены отдельно.</p>
+      <p>JSON содержит все комплекты и решения. В CSV и печать попадёт текущая выборка. Сохраняйте пометки перед выходом.</p>`;
+      $('#help').showModal();
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='note'){reviews[current]={status:'new',...reviews[current],note:t.value};return}
+  if(t.id==='search'){search=t.value;renderQueue()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='severity')severity=t.value;
+  else if(t.id==='status')status=t.value;
+  else if(t.id==='category')category=t.value;
+  else return;
+  renderQueue();
+});
+document.addEventListener('keydown',e=>{
+  if($('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select'))return;
+  if(e.key==='/'&&$('#search')){e.preventDefault();$('#search').focus()}
+  if(e.key==='ArrowRight')$('[data-do=next]')?.click();
+  if(e.key==='ArrowLeft')$('[data-do=previous]')?.click();
+});
+for(const modal of document.querySelectorAll('dialog'))modal.onclick=e=>{if(e.target===modal)modal.close()};
+if(reports.length)render();else home();
+</script>
+</body>
+</html>

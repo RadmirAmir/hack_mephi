@@ -1,6 +1,6 @@
 x-core: &core
   build: .
-  image: reportaudit:1.0
+  image: reportaudit:1.1
   pull_policy: never
 
 x-cli: &cli

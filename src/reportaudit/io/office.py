@@ -140,10 +140,23 @@ def _plain(doc: Document, raw: bytes):
             if line.strip():
                 doc.records.append(Record(f"Строка {i}", (line.strip(),)))
         return
-    try:
-        delim = csv.Sniffer().sniff(text[:8192], delimiters=";\t,|").delimiter
-    except csv.Error:
-        delim = max(";\t,|", key=lambda c: text.partition("\n")[0].count(c))
+    # Sniffer предпочитает запятую даже при совпадении запятой в шапке
+    # с десятичной запятой в каждой строке. Оцениваем ширину с учётом кавычек.
+    sample = text[:32768]
+
+    def score(delimiter):
+        rows = csv.reader(io.StringIO(sample), delimiter=delimiter)
+        widths = [len(row) for row in rows if any(row)]
+        if not widths or widths[0] < 2:
+            return (0, 0)
+        return (widths.count(widths[0]), widths[0])
+
+    delim = max(";\t,|", key=score)
+    if score(delim) == (0, 0):
+        try:
+            delim = csv.Sniffer().sniff(sample, delimiters=";\t,|").delimiter
+        except csv.Error:
+            delim = max(";\t,|", key=sample.count)
     reader = csv.reader(io.StringIO(text), delimiter=delim)
     for row in reader:
         if any(row):

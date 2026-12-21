@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-RULE_VERSION = "1.0.0"
+RULE_VERSION = "1.1.0"
 
 # Критичность: насколько сильно замечание влияет на приёмку отчётности.
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
